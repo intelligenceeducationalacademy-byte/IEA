@@ -1,0 +1,137 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { results } from '../data/results';
+import ResultCard from '../components/ResultCard';
+import { Trophy, Star, CheckCircle, GraduationCap, Users } from 'lucide-react';
+
+const Results = () => {
+  // Extract unique years for the tabs in descending order
+  const availableYears = [...new Set(results.map(r => r.year))].sort((a, b) => b - a); 
+  
+  const [selectedYear, setSelectedYear] = useState(availableYears[0]);
+  
+  // Filter datasets for the selected year
+  const datasets = results.filter(r => r.year === selectedYear);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 12 } }
+  };
+
+  return (
+    <section id="results" className="py-20 lg:py-28 bg-white relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
+        <div className="text-center mb-16 relative">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center justify-center w-20 h-20 bg-gold/10 rounded-full mb-6 relative"
+          >
+            <Trophy size={40} className="text-gold relative z-10" />
+            <div className="absolute inset-0 bg-gold/20 rounded-full blur-xl animate-pulse"></div>
+          </motion.div>
+          <h2 className="text-3xl md:text-5xl lg:text-6xl font-heading font-black text-navy-dark mb-4 tracking-tight">
+            100% FBISE <span className="text-gold">2026</span> Result <br className="hidden md:block" />
+            <span className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy-light">— SSC 1 & 2 —</span>
+          </h2>
+          <p className="text-lg md:text-xl text-gray-600 font-medium max-w-3xl mx-auto bg-offwhite py-2 px-6 rounded-full inline-block shadow-sm border border-gray-100">
+            Heartiest Congratulations to all our students, parents & teachers!
+          </p>
+        </div>
+        
+        {/* Year Selector Tabs */}
+        {availableYears.length > 1 && (
+          <div className="flex justify-center mb-12">
+            <div className="inline-flex bg-offwhite p-1 rounded-full shadow-inner border border-gray-200">
+              {availableYears.map(year => (
+                <button
+                  key={year}
+                  onClick={() => setSelectedYear(year)}
+                  className={`px-8 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+                    selectedYear === year 
+                      ? 'bg-navy text-white shadow-md' 
+                      : 'text-gray-500 hover:text-navy hover:bg-gray-200/50'
+                  }`}
+                >
+                  {year} Results
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Display Datasets for the Selected Year */}
+        {datasets.map((dataset, idx) => (
+          <div key={dataset.id} className={idx > 0 ? "mt-24" : ""}>
+            <div className="flex items-center gap-4 mb-8">
+              <h3 className="text-2xl font-heading font-bold text-navy-dark">{dataset.examBoard} - {dataset.class}</h3>
+              <div className="h-px bg-gray-200 flex-1"></div>
+              <span className="text-sm font-semibold text-gold bg-gold/10 px-4 py-1 rounded-full">{dataset.description}</span>
+            </div>
+
+            {dataset.topPositions && dataset.topPositions.length > 0 ? (
+              <motion.div 
+                key={dataset.id + selectedYear} // Force re-animation on tab change
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 pt-6"
+                variants={containerVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                {dataset.topPositions.map((pos) => (
+                  <ResultCard 
+                    key={`${dataset.id}-${pos.position}-${pos.rollNo}`} 
+                    position={pos.position} 
+                    rollNo={pos.rollNo} 
+                    marks={pos.marks} 
+                    variants={itemVariants}
+                  />
+                ))}
+              </motion.div>
+            ) : (
+              <div className="bg-offwhite rounded-2xl py-16 text-center border border-dashed border-gray-300">
+                <Star size={48} className="text-gray-300 mx-auto mb-4" />
+                <h4 className="text-xl font-heading font-bold text-gray-500 mb-2">Results Upcoming</h4>
+                <p className="text-gray-400">The results for this category will be published here once announced.</p>
+              </div>
+            )}
+          </div>
+        ))}
+
+        {/* Stat Strip Below Grid */}
+        <div className="mt-24 bg-navy rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden">
+          {/* Decorative background vectors */}
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
+          
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+            {[
+              { icon: <CheckCircle className="text-gold" size={32} />, label: "100% Result" },
+              { icon: <GraduationCap className="text-gold" size={32} />, label: "All Students Passed with Excellence" },
+              { icon: <Trophy className="text-gold" size={32} />, label: "Higher Achievement, Better Future" },
+              { icon: <Users className="text-gold" size={32} />, label: "Dedicated Teachers" }
+            ].map((stat, i) => (
+              <div key={i} className="flex flex-col items-center text-center group">
+                <div className="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-gold/20 group-hover:scale-110 transition-all duration-300">
+                  {stat.icon}
+                </div>
+                <h5 className="text-white font-medium text-sm lg:text-base leading-snug">{stat.label}</h5>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+export default Results;

@@ -1,0 +1,148 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { siteInfo } from '../data/siteInfo';
+import logo from '../assets/LOGO.jpeg';
+import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#academics' },
+  { name: 'Results', href: '#results' },
+  { name: 'Events', href: '#events' },
+  { name: 'Tuition', href: '#tuition' },
+  { name: 'Contact', href: '#contact' },
+];
+
+const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      <nav 
+        className={`fixed top-0 w-full z-40 transition-all duration-300 ${
+          isScrolled 
+            ? 'bg-navy-dark/95 backdrop-blur-md shadow-lg py-2' 
+            : 'bg-transparent py-4'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center">
+            {/* Logo & Name */}
+            <div className="flex items-center gap-3">
+              <img 
+                src={logo} 
+                alt="IEA Logo" 
+                className={`rounded-full border-2 border-gold transition-all duration-300 ${
+                  isScrolled ? 'h-10 w-10' : 'h-14 w-14'
+                }`} 
+              />
+              <div className={`transition-all duration-300 ${isScrolled ? 'hidden md:block' : 'block'}`}>
+                <h1 className="text-lg md:text-xl font-heading font-bold text-gold tracking-wide">IEA</h1>
+              </div>
+            </div>
+
+            {/* Desktop Nav */}
+            <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href}
+                  className="text-offwhite hover:text-gold transition-colors font-medium text-sm relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
+                </a>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="hidden lg:block">
+              <a 
+                href="#contact" 
+                className="bg-gold hover:bg-gold-light text-navy-dark font-semibold py-2.5 px-6 rounded-full shadow-md transition-transform hover:-translate-y-0.5 inline-block"
+              >
+                Enroll Now
+              </a>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <div className="lg:hidden">
+              <button 
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="text-offwhite hover:text-gold transition-colors p-2"
+                aria-label="Open Menu"
+              >
+                <Menu size={28} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Nav Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <>
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-navy-dark/80 backdrop-blur-sm z-50 lg:hidden"
+              onClick={() => setIsMobileMenuOpen(false)}
+            />
+            <motion.div 
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+              className="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-navy border-l border-white/10 z-50 lg:hidden shadow-2xl flex flex-col"
+            >
+              <div className="p-4 flex justify-end">
+                <button 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-white hover:text-gold p-2 bg-white/5 rounded-full transition-colors"
+                >
+                  <X size={24} />
+                </button>
+              </div>
+              <div className="px-6 py-4 flex-1 flex flex-col gap-2">
+                <div className="flex items-center gap-3 mb-8 pb-6 border-b border-white/10">
+                  <img src={logo} alt="IEA" className="h-12 w-12 rounded-full border border-gold" />
+                  <span className="text-gold font-heading font-bold text-lg">IEA Rawalpindi</span>
+                </div>
+                {navLinks.map((link) => (
+                  <a 
+                    key={link.name} 
+                    href={link.href}
+                    className="block text-lg text-offwhite hover:text-gold font-medium pb-4 mb-2 border-b border-white/5"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {link.name}
+                  </a>
+                ))}
+                <a 
+                  href="#contact" 
+                  className="block text-center mt-6 bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-4 rounded-xl shadow-md"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  Enroll Now
+                </a>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default Navbar;

@@ -1,0 +1,181 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Target, Lightbulb, ChevronRight, Quote } from 'lucide-react';
+import { aboutData } from '../data/about';
+
+const About = () => {
+  return (
+    <section id="about" className="py-20 bg-offwhite">
+      <div className="container mx-auto px-4 max-w-7xl">
+        
+        {/* 1. OUR SUCCESS STORY */}
+        <div className="flex flex-col lg:flex-row gap-12 items-center mb-24">
+          <motion.div 
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="w-full lg:w-1/2"
+          >
+            <div className="flex items-center gap-2 mb-4">
+              <span className="w-8 h-1 bg-gold rounded-full"></span>
+              <span className="text-gold-dark font-semibold tracking-wider uppercase text-sm">About</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-navy mb-6">
+              Our Success Story
+            </h2>
+            <p className="text-gray-700 leading-relaxed mb-8 text-lg">
+              {aboutData.successStory}
+            </p>
+            <button className="flex items-center gap-2 text-navy-light font-semibold hover:text-gold transition-colors duration-300 group">
+              Read More
+              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="w-full lg:w-1/2 relative mt-10 lg:mt-0"
+          >
+            {/* Layered photo composition */}
+            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
+              <img 
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop" 
+                alt="Students studying" 
+                className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
+              />
+            </div>
+            
+            {/* Background decorative elements */}
+            <div className="absolute -bottom-8 -right-8 w-64 h-64 bg-gold rounded-full opacity-20 -z-10 blur-3xl"></div>
+            <div className="absolute -top-8 -left-8 w-48 h-48 bg-navy rounded-full opacity-10 -z-10 blur-2xl"></div>
+
+            {/* Offset achievement card */}
+            <div className="absolute -bottom-6 left-6 md:-left-8 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-4 border border-gray-100 w-max">
+              <div className="bg-gold/20 p-3 rounded-full shrink-0">
+                <Target className="w-8 h-8 text-gold-dark" />
+              </div>
+              <div>
+                <p className="font-bold text-navy text-xl">100%</p>
+                <p className="text-sm text-gray-600 font-medium">FBISE 2026 Result</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* 2. VISION & MISSION */}
+        <div className="grid md:grid-cols-2 gap-8 mb-24">
+          {/* Vision */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-white p-8 md:p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition-transform duration-300 border-t-4 border-gold group"
+          >
+            <div className="w-16 h-16 bg-navy/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+              <Lightbulb className="w-8 h-8 text-navy group-hover:text-gold-dark transition-colors" />
+            </div>
+            <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Vision</h3>
+            <p className="text-gray-600 leading-relaxed text-lg">
+              {aboutData.vision}
+            </p>
+          </motion.div>
+          
+          {/* Mission */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="bg-white p-8 md:p-10 rounded-2xl shadow-lg hover:-translate-y-2 transition-transform duration-300 border-t-4 border-navy group"
+          >
+            <div className="w-16 h-16 bg-gold/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-navy/15 transition-colors">
+              <Target className="w-8 h-8 text-gold-dark group-hover:text-navy transition-colors" />
+            </div>
+            <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Mission</h3>
+            <p className="text-gray-600 leading-relaxed text-lg">
+              {aboutData.mission}
+            </p>
+          </motion.div>
+        </div>
+
+        {/* 3. CORE VALUES */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.98 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="bg-navy text-white rounded-3xl p-8 md:p-12 lg:p-16 shadow-2xl mb-24 relative overflow-hidden"
+        >
+          {/* Background decoration */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-navy-light/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3"></div>
+          
+          <div className="relative z-10 flex flex-col md:flex-row gap-12 items-center">
+            <div className="w-full md:w-1/3">
+              <h3 className="text-3xl md:text-4xl font-heading font-bold text-gold mb-4">Core Values</h3>
+              <p className="text-offwhite/80">The principles that guide our academic excellence and community building.</p>
+            </div>
+            <div className="w-full md:w-2/3">
+              <ul className="space-y-6 text-lg md:text-xl">
+                {aboutData.coreValues.map((value, index) => (
+                  <li key={index} className="flex items-start gap-4 bg-white/5 p-4 md:p-6 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div className="mt-2 w-3 h-3 bg-gold rounded-full shrink-0 shadow-[0_0_10px_rgba(212,160,23,0.5)]"></div>
+                    <p className="text-offwhite/95 leading-relaxed font-light">{value}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 4. FOUNDER'S MESSAGE */}
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-navy-dark rounded-3xl overflow-hidden shadow-2xl"
+        >
+          <div className="flex flex-col lg:flex-row">
+            {/* Founder Photo */}
+            <div className="w-full lg:w-5/12 relative min-h-[400px] lg:min-h-full">
+              <img 
+                src={aboutData.founder.photo} 
+                alt={aboutData.founder.name}
+                className="absolute inset-0 w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-dark to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-dark"></div>
+            </div>
+            
+            {/* Message Content */}
+            <div className="w-full lg:w-7/12 p-8 md:p-12 lg:p-16 text-white flex flex-col justify-center relative">
+              <Quote className="absolute top-8 left-8 md:top-12 md:left-12 w-16 h-16 text-gold/10 -scale-x-100" />
+              <div className="relative z-10 pl-4 md:pl-8">
+                <h3 className="text-xl md:text-2xl font-heading text-gold mb-6 font-semibold tracking-widest uppercase">
+                  Message from the Founder
+                </h3>
+                <p className="text-xl md:text-2xl text-offwhite leading-relaxed italic mb-10 font-light">
+                  "{aboutData.founder.message}"
+                </p>
+                <div className="h-px w-24 bg-gold/40 mb-8"></div>
+                <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-light">
+                  {aboutData.founder.bio}
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-1 bg-gold rounded-full"></div>
+                  <div>
+                    <h4 className="text-xl font-bold font-heading tracking-wide">{aboutData.founder.name}</h4>
+                    <p className="text-gold/90 text-sm font-semibold tracking-wider uppercase mt-1">{aboutData.founder.title}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+      </div>
+    </section>
+  );
+};
+
+export default About;
