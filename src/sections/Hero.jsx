@@ -49,11 +49,11 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-2">
               {siteInfo.tagline.split('·').map((word, index, array) => (
                 <React.Fragment key={index}>
                   <span className={index === array.length - 1 ? "text-gold" : ""}>{word.trim()}</span>
-                  {index < array.length - 1 && <span className="text-gold opacity-50 mx-2">·</span>}
+                  {index < array.length - 1 && <span className="text-gold opacity-50">·</span>}
                 </React.Fragment>
               ))}
             </h1>
