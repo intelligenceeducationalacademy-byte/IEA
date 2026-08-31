@@ -23,16 +23,29 @@ const useTypewriter = (text, speed = 80) => {
   return displayedText;
 };
 
-const Hero = () => {
-  const typedTagline = useTypewriter(siteInfo.tagline, 80);
+const TypewriterText = ({ text, speed = 80 }) => {
+  const typedText = useTypewriter(text, speed);
   
-  // Pre-calculate colors for each character to avoid layout shifts during typing
-  const lastDotIndex = siteInfo.tagline.lastIndexOf('·');
+  const lastDotIndex = text.lastIndexOf('·');
   const getCharClass = (char, index) => {
     if (char === '·') return "text-gold opacity-50 px-1 md:px-2";
     if (index > lastDotIndex) return "text-gold";
     return "text-white";
   };
+
+  return (
+    <>
+      {typedText.split('').map((char, index) => (
+        <span key={index} className={getCharClass(char, index)}>{char}</span>
+      ))}
+      {typedText.length < text.length && (
+        <span className="w-1 h-9 sm:h-10 md:h-14 lg:h-16 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
+      )}
+    </>
+  );
+};
+
+const Hero = () => {
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -55,8 +68,15 @@ const Hero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop" 
-          alt="Classroom" 
+          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop" 
+          srcSet="
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop 600w,
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop 1200w,
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2000&auto=format&fit=crop 2000w
+          "
+          sizes="100vw"
+          alt="Classroom"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         {/* Navy gradient overlay */}
@@ -81,12 +101,7 @@ const Hero = () => {
           {/* Headline */}
           <motion.div variants={itemVariants}>
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-4 md:mb-6 min-h-[80px] sm:min-h-[100px] md:min-h-0">
-              {typedTagline.split('').map((char, index) => (
-                <span key={index} className={getCharClass(char, index)}>{char}</span>
-              ))}
-              {typedTagline.length < siteInfo.tagline.length && (
-                <span className="w-1 h-9 sm:h-10 md:h-14 lg:h-16 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
-              )}
+              <TypewriterText text={siteInfo.tagline} speed={80} />
             </h1>
           </motion.div>
 
