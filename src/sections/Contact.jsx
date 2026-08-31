@@ -18,30 +18,35 @@ const TikTok = ({ size = 24, className = "" }) => (
 const Contact = () => {
   const [formStatus, setFormStatus] = useState(null);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setFormStatus('submitting');
     
     const formData = new FormData(e.target);
-    // Replace this placeholder key with actual Web3Forms key when ready
-    formData.append("access_key", "YOUR_WEB3FORMS_ACCESS_KEY_HERE");
+    const name = formData.get('name');
+    const contactInfo = formData.get('contact');
+    const message = formData.get('message');
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-      const data = await response.json();
-      
-      if (data.success) {
-        setFormStatus('success');
-        e.target.reset();
-      } else {
-        setFormStatus('error');
-      }
-    } catch (error) {
-      setFormStatus('error');
+    // Format the message
+    const text = `*New Message from Website*
+*Name:* ${name}
+*Contact:* ${contactInfo}
+*Message:* ${message}`;
+
+    // Append text to the existing WhatsApp link
+    let whatsappUrl = siteInfo.socialLinks.whatsapp;
+    if (whatsappUrl.includes('?')) {
+      whatsappUrl += `&text=${encodeURIComponent(text)}`;
+    } else {
+      whatsappUrl += `?text=${encodeURIComponent(text)}`;
     }
+
+    // Open WhatsApp in a new tab
+    window.open(whatsappUrl, '_blank');
+    
+    // Show success message and reset form
+    setFormStatus('success');
+    e.target.reset();
 
     setTimeout(() => setFormStatus(null), 5000); // clear toast after 5s
   };
