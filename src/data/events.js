@@ -1,3 +1,5 @@
+import caligraphyImg from '../assets/Caligraphy Workshop 1.jpeg';
+
 export const events = [
   // CATEGORY: activity
   { id: 1, category: "activity", title: "Annual Sports Day", date: "2026-11-15", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&q=80&w=800", description: "Annual sports day featuring various athletic competitions." },
@@ -7,11 +9,7 @@ export const events = [
   { id: 5, category: "activity", title: "Tree Plantation Drive", date: "2026-03-20", image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800", description: "Green initiative by students to plant trees in the campus." },
 
   // CATEGORY: workshop
-  { id: 6, category: "workshop", title: "Career Counseling", date: "2026-10-05", image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800", description: "Expert guidance for students to choose the right career path." },
-  { id: 7, category: "workshop", title: "IT & Coding Bootcamp", date: "2026-08-15", image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800", description: "Introduction to programming and web development basics." },
-  { id: 8, category: "workshop", title: "Time Management", date: "2026-07-20", image: "https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?auto=format&fit=crop&q=80&w=800", description: "Seminar on effective study habits and exam preparation." },
-  { id: 9, category: "workshop", title: "Public Speaking", date: "2026-06-12", image: "https://images.unsplash.com/photo-1475721028070-281ce13d7426?auto=format&fit=crop&q=80&w=800", description: "Workshop to build confidence and communication skills." },
-  { id: 10, category: "workshop", title: "Mental Health Awareness", date: "2026-05-18", image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=800", description: "Promoting student well-being and stress management techniques." },
+  { id: 6, category: "workshop", title: "Calligraphy Workshop", date: "2026-10-05", image: caligraphyImg, description: "Learn the art of beautiful writing in our interactive workshop." },
 
   // CATEGORY: result
   { id: 11, category: "result", title: "FBISE SSC Results", date: "2026-08-20", image: "https://images.unsplash.com/photo-1523580494112-071d4571596e?auto=format&fit=crop&q=80&w=800", description: "100% board results with top 6 positions secured by our students." },
