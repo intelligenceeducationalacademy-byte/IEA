@@ -10,6 +10,7 @@ import Trail5Trip from './pages/Trail5Trip';
 import ResultDetails from './pages/ResultDetails';
 import CourseCalligraphy from './pages/CourseCalligraphy';
 import CourseFineArts from './pages/CourseFineArts';
+import CourseComputer from './pages/CourseComputer';
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -41,6 +42,7 @@ function App() {
         <Route path="/events/results/:id" element={<ResultDetails />} />
         <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
         <Route path="/courses/fine-arts" element={<CourseFineArts />} />
+        <Route path="/courses/computer" element={<CourseComputer />} />
       </Routes>
       <Footer />
       <FloatingWhatsApp />
