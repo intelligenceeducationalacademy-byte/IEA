@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Home from './pages/Home';
 import EventDetails from './pages/EventDetails';
+import CalligraphyCompetition from './pages/CalligraphyCompetition';
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -31,6 +32,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/events/calligraphy" element={<EventDetails />} />
+        <Route path="/events/calligraphy-competition" element={<CalligraphyCompetition />} />
       </Routes>
       <Footer />
       <FloatingWhatsApp />

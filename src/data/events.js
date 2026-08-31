@@ -10,6 +10,7 @@ export const events = [
 
   // CATEGORY: workshop
   { id: 6, category: "workshop", title: "Calligraphy Workshop", date: "2026-08-14", image: caligraphyImg, description: "14 August Special. Learn the art of beautiful writing in our interactive workshop." },
+  { id: 7, category: "workshop", title: "Calligraphy Competition", date: "2026-08-22", image: caligraphyImg, description: "Watch our students showcase their calligraphy skills in our latest competition." },
 
   // CATEGORY: result
   { id: 11, category: "result", title: "FBISE SSC Results", date: "2026-08-20", image: "https://images.unsplash.com/photo-1523580494112-071d4571596e?auto=format&fit=crop&q=80&w=800", description: "100% board results with top 6 positions secured by our students." },
