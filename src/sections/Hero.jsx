@@ -2,37 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 
-const useTypewriter = (text, speed = 80, delay = 1000) => {
-  const [displayedText, setDisplayedText] = useState('');
-  
-  useEffect(() => {
-    let i = 0;
-    setDisplayedText('');
-    let timer;
-    const initialDelay = setTimeout(() => {
-      timer = setInterval(() => {
-        if (i < text.length) {
-          const char = text.charAt(i);
-          setDisplayedText((prev) => prev + char);
-          i++;
-        } else {
-          clearInterval(timer);
-        }
-      }, speed);
-    }, delay);
-
-    return () => {
-      clearTimeout(initialDelay);
-      if (timer) clearInterval(timer);
-    };
-  }, [text, speed, delay]);
-  
-  return displayedText;
-};
+// Typewriter logic removed to prevent main-thread thrashing
 
 const Hero = () => {
-  const typedTagline = useTypewriter(siteInfo.tagline, 80);
-  
   // Pre-calculate colors for each character to avoid layout shifts during typing
   const lastDotIndex = siteInfo.tagline.lastIndexOf('·');
   const getCharClass = (char, index) => {
@@ -62,7 +34,13 @@ const Hero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop" 
+          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop" 
+          srcSet="
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop 600w,
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop 1200w,
+            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2000&auto=format&fit=crop 2000w
+          "
+          sizes="100vw"
           alt="Classroom" 
           fetchPriority="high"
           className="w-full h-full object-cover"
@@ -89,12 +67,23 @@ const Hero = () => {
           {/* Headline */}
           <motion.div variants={itemVariants}>
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-4 md:mb-6 min-h-[80px] sm:min-h-[100px] md:min-h-0">
-              {typedTagline.split('').map((char, index) => (
-                <span key={index} className={getCharClass(char, index)}>{char}</span>
+              {siteInfo.tagline.split('').map((char, index) => (
+                <motion.span 
+                  key={index} 
+                  className={getCharClass(char, index)}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  {char}
+                </motion.span>
               ))}
-              {typedTagline.length < siteInfo.tagline.length && (
-                <span className="w-1 h-9 sm:h-10 md:h-14 lg:h-16 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
-              )}
+              <motion.span 
+                initial={{ opacity: 1 }}
+                animate={{ opacity: 0 }}
+                transition={{ duration: 0.8, repeat: Infinity, repeatType: "reverse", delay: siteInfo.tagline.length * 0.05 }}
+                className="w-1 h-9 sm:h-10 md:h-14 lg:h-16 bg-gold ml-2 inline-block align-middle"
+              ></motion.span>
             </h1>
           </motion.div>
 
