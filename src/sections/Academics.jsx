@@ -29,7 +29,7 @@ const Academics = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <span className="text-gold font-bold tracking-widest text-sm uppercase mb-3 block">ACADEMICS</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark">
             Explore Our Classes
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mt-6 rounded-full"></div>
@@ -48,19 +48,19 @@ const Academics = () => {
               <motion.div 
                 key={course.id}
                 variants={itemVariants}
-                className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30"
+                className="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30"
               >
                 {/* Hover Glassmorphism Effect Background */}
                 <div className="absolute inset-0 bg-navy/5 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                 
                 {/* Icon */}
-                <div className="w-14 h-14 bg-navy/5 text-navy rounded-xl flex items-center justify-center mb-6 group-hover:bg-navy group-hover:text-gold transition-colors duration-300 relative z-10 shadow-inner">
-                  <IconComponent size={28} />
+                <div className="w-12 h-12 md:w-14 md:h-14 bg-navy/5 text-navy rounded-xl flex items-center justify-center mb-4 md:mb-6 group-hover:bg-navy group-hover:text-gold transition-colors duration-300 relative z-10 shadow-inner">
+                  <IconComponent className="w-6 h-6 md:w-7 md:h-7" />
                 </div>
                 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h3 className="text-xl font-heading font-bold text-navy-dark mb-3 group-hover:text-navy transition-colors">
+                  <h3 className="text-lg md:text-xl font-heading font-bold text-navy-dark mb-2 md:mb-3 group-hover:text-navy transition-colors">
                     {course.name}
                   </h3>
                   <p className="text-gray-600 leading-relaxed text-sm">

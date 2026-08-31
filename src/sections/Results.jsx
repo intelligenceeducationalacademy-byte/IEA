@@ -33,16 +33,16 @@ const Results = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="inline-flex items-center justify-center w-20 h-20 bg-gold/10 rounded-full mb-6 relative"
+            className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-gold/10 rounded-full mb-4 md:mb-6 relative"
           >
-            <Trophy size={40} className="text-gold relative z-10" />
+            <Trophy className="text-gold relative z-10 w-8 h-8 md:w-10 md:h-10" />
             <div className="absolute inset-0 bg-gold/20 rounded-full blur-xl animate-pulse"></div>
           </motion.div>
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-heading font-black text-navy-dark mb-4 tracking-tight">
+          <h2 className="text-2xl md:text-5xl lg:text-6xl font-heading font-black text-navy-dark mb-2 md:mb-4 tracking-tight">
             100% FBISE <span className="text-gold">2026</span> Result <br className="hidden md:block" />
-            <span className="text-2xl md:text-3xl lg:text-4xl font-bold text-navy-light">— SSC 1 & 2 —</span>
+            <span className="text-xl md:text-3xl lg:text-4xl font-bold text-navy-light">— SSC 1 & 2 —</span>
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 font-medium max-w-3xl mx-auto bg-offwhite py-2 px-6 rounded-full inline-block shadow-sm border border-gray-100">
+          <p className="text-sm md:text-xl text-gray-600 font-medium max-w-3xl mx-auto bg-offwhite py-2 px-4 md:px-6 rounded-3xl md:rounded-full inline-block shadow-sm border border-gray-100">
             Heartiest Congratulations to all our students, parents & teachers!
           </p>
         </div>
@@ -50,12 +50,12 @@ const Results = () => {
         {/* Year Selector Tabs */}
         {availableYears.length > 1 && (
           <div className="flex justify-center mb-12">
-            <div className="flex flex-wrap justify-center gap-2 bg-offwhite p-1.5 rounded-2xl sm:rounded-full shadow-inner border border-gray-200">
+            <div className="flex flex-wrap justify-center gap-1.5 md:gap-2 bg-offwhite p-1 md:p-1.5 rounded-2xl sm:rounded-full shadow-inner border border-gray-200">
               {availableYears.map(year => (
                 <button
                   key={year}
                   onClick={() => setSelectedYear(year)}
-                  className={`px-6 py-2 sm:px-8 sm:py-2.5 rounded-full text-sm font-bold transition-all duration-300 flex-grow sm:flex-grow-0 ${
+                  className={`px-4 py-1.5 sm:px-8 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 flex-grow sm:flex-grow-0 ${
                     selectedYear === year 
                       ? 'bg-navy text-white shadow-md' 
                       : 'text-gray-500 hover:text-navy hover:bg-gray-200/50'
@@ -70,7 +70,7 @@ const Results = () => {
 
         {/* Display Datasets for the Selected Year */}
         {datasets.map((dataset, idx) => (
-          <div key={dataset.id} className={idx > 0 ? "mt-24" : ""}>
+          <div key={dataset.id} className={idx > 0 ? "mt-16 md:mt-24" : ""}>
             <div className="flex items-center gap-4 mb-8">
               <h3 className="text-2xl font-heading font-bold text-navy-dark">{dataset.examBoard} - {dataset.class}</h3>
               <div className="h-px bg-gray-200 flex-1"></div>

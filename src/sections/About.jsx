@@ -155,7 +155,7 @@ const About = () => {
                 {aboutData.coreValues.map((value, index) => (
                   <li key={index} className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 md:p-6 rounded-2xl backdrop-blur-sm border border-white/10">
                     <div className="mt-1.5 md:mt-2 w-2.5 h-2.5 md:w-3 md:h-3 bg-gold rounded-full shrink-0 shadow-[0_0_10px_rgba(212,160,23,0.5)]"></div>
-                    <p className="text-offwhite/95 leading-relaxed font-light text-justify">{value}</p>
+                    <p className="text-offwhite/95 leading-relaxed font-light text-left md:text-justify">{value}</p>
                   </li>
                 ))}
               </ul>
