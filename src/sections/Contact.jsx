@@ -9,6 +9,12 @@ const Facebook = ({ size = 24, className = "" }) => (
   </svg>
 );
 
+const TikTok = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+  </svg>
+);
+
 const Contact = () => {
   const [formStatus, setFormStatus] = useState(null);
 
@@ -101,6 +107,16 @@ const Contact = () => {
                   <div>
                     <p className="text-sm text-gray-500 font-medium">Follow on Facebook</p>
                     <p className="text-lg font-bold text-navy-dark group-hover:text-[#1877F2] transition-colors">Intelligence Educational Academy</p>
+                  </div>
+                </a>
+
+                <a href={siteInfo.socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                  <div className="w-12 h-12 bg-black/10 text-black rounded-full flex items-center justify-center group-hover:bg-black group-hover:text-white transition-colors">
+                    <TikTok size={20} />
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500 font-medium">Follow on TikTok</p>
+                    <p className="text-lg font-bold text-navy-dark group-hover:text-black transition-colors">@adeel_shah1d</p>
                   </div>
                 </a>
               </div>

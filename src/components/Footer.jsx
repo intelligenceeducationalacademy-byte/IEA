@@ -9,6 +9,12 @@ const Facebook = ({ size = 24, className = "" }) => (
   </svg>
 );
 
+const TikTok = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+  </svg>
+);
+
 const Footer = () => {
   return (
     <footer className="bg-navy-dark text-white pt-16 pb-8 border-t-[6px] border-gold">
@@ -29,6 +35,9 @@ const Footer = () => {
             <div className="flex gap-4">
               <a href={siteInfo.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all shadow-sm">
                 <Facebook size={18} />
+              </a>
+              <a href={siteInfo.socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm">
+                <TikTok size={18} />
               </a>
               <a href={siteInfo.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all shadow-sm">
                 <MessageCircle size={18} />
