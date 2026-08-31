@@ -73,7 +73,7 @@ const About = () => {
             {/* Layered photo composition */}
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
               <img 
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop" 
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800" 
                 alt="Students studying" 
                 className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
               />
