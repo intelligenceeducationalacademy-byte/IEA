@@ -2,23 +2,30 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 
-const useTypewriter = (text, speed = 80) => {
+const useTypewriter = (text, speed = 80, delay = 1000) => {
   const [displayedText, setDisplayedText] = useState('');
   
   useEffect(() => {
     let i = 0;
     setDisplayedText('');
-    const timer = setInterval(() => {
-      if (i < text.length) {
-        const char = text.charAt(i);
-        setDisplayedText((prev) => prev + char);
-        i++;
-      } else {
-        clearInterval(timer);
-      }
-    }, speed);
-    return () => clearInterval(timer);
-  }, [text, speed]);
+    let timer;
+    const initialDelay = setTimeout(() => {
+      timer = setInterval(() => {
+        if (i < text.length) {
+          const char = text.charAt(i);
+          setDisplayedText((prev) => prev + char);
+          i++;
+        } else {
+          clearInterval(timer);
+        }
+      }, speed);
+    }, delay);
+
+    return () => {
+      clearTimeout(initialDelay);
+      if (timer) clearInterval(timer);
+    };
+  }, [text, speed, delay]);
   
   return displayedText;
 };
@@ -57,6 +64,7 @@ const Hero = () => {
         <img 
           src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop" 
           alt="Classroom" 
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         {/* Navy gradient overlay */}
