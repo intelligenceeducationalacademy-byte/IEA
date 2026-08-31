@@ -164,18 +164,64 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right Column: Google Map Iframe */}
-          <div className="h-[500px] lg:h-auto rounded-3xl overflow-hidden shadow-xl border-[6px] border-offwhite bg-offwhite">
-            <iframe 
-              src="https://maps.google.com/maps?q=33.595652,73.012588&z=16&output=embed" 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen="" 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Google Map Rawalpindi Placeholder"
-            ></iframe>
+          {/* Right Column: Location Card */}
+          <div className="h-[500px] lg:h-auto rounded-3xl overflow-hidden shadow-xl border-[6px] border-offwhite bg-offwhite flex flex-col">
+            {/* Static Map Image via OpenStreetMap tiles */}
+            <div className="flex-1 relative bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center overflow-hidden">
+              {/* Map Background Pattern */}
+              <div className="absolute inset-0 opacity-10" style={{
+                backgroundImage: `repeating-linear-gradient(0deg, #1a3a5c 0px, transparent 1px, transparent 40px),
+                                  repeating-linear-gradient(90deg, #1a3a5c 0px, transparent 1px, transparent 40px)`,
+              }}></div>
+
+              {/* Roads pattern */}
+              <div className="absolute inset-0 opacity-5">
+                <div className="absolute top-1/3 left-0 right-0 h-6 bg-gray-500"></div>
+                <div className="absolute top-2/3 left-0 right-0 h-4 bg-gray-500"></div>
+                <div className="absolute left-1/3 top-0 bottom-0 w-5 bg-gray-500"></div>
+                <div className="absolute left-2/3 top-0 bottom-0 w-3 bg-gray-500"></div>
+              </div>
+
+              {/* Pin + Info */}
+              <div className="relative z-10 flex flex-col items-center gap-3">
+                <div className="relative">
+                  <div className="w-16 h-16 rounded-full bg-navy flex items-center justify-center shadow-2xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                  </div>
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-navy rotate-45 shadow-md"></div>
+                </div>
+                <div className="bg-white rounded-2xl px-5 py-3 shadow-xl text-center mt-2">
+                  <p className="font-heading font-bold text-navy-dark text-sm">Intelligence Educational Academy</p>
+                  <p className="text-xs text-gray-500 mt-1">Rawalpindi, Pakistan</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Action */}
+            <div className="p-5 bg-white border-t border-gray-100 flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-navy/5 flex items-center justify-center flex-shrink-0">
+                  <MapPin size={18} className="text-navy" />
+                </div>
+                <div>
+                  <p className="text-xs text-gray-400 font-medium">Our Location</p>
+                  <p className="text-sm font-bold text-navy-dark">{siteInfo.address}</p>
+                </div>
+              </div>
+              <a
+                href="https://maps.app.goo.gl/6XyMxu4if49s1UHZA"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Open in Google Maps
+              </a>
+            </div>
           </div>
 
         </div>
