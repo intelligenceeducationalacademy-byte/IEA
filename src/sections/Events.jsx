@@ -94,6 +94,11 @@ const Events = () => {
                           <h4 className="text-navy-dark font-heading font-bold text-[15px] leading-tight mb-1 group-hover:text-navy transition-colors line-clamp-1">
                             {event.title}
                           </h4>
+                          {event.subtitle && (
+                            <div className="text-gold font-bold text-[11px] uppercase tracking-wider mb-1 -mt-0.5">
+                              {event.subtitle}
+                            </div>
+                          )}
                           <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
                             {event.description}
                           </p>
