@@ -3,14 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 import logo from '../assets/LOGO.jpeg';
 import { Menu, X, Home, Info, Award, Phone } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const navLinks = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#academics' },
-  { name: 'Results', href: '#results' },
-  { name: 'Events', href: '#events' },
-  { name: 'Tuition', href: '#tuition' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', to: '/#home' },
+  { name: 'About', to: '/#academics' },
+  { name: 'Results', to: '/#results' },
+  { name: 'Events', to: '/#events' },
+  { name: 'Tuition', to: '/#tuition' },
+  { name: 'Contact', to: '/#contact' },
 ];
 
 const Navbar = () => {
@@ -53,25 +54,25 @@ const Navbar = () => {
             {/* Desktop Nav */}
             <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
               {navLinks.map((link) => (
-                <a 
+                <Link 
                   key={link.name} 
-                  href={link.href}
+                  to={link.to}
                   className="text-offwhite hover:text-gold transition-colors font-medium text-sm relative group"
                 >
                   {link.name}
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
-                </a>
+                </Link>
               ))}
             </div>
 
             {/* CTA */}
             <div className="hidden lg:block">
-              <a 
-                href="#contact" 
+              <Link 
+                to="/#contact" 
                 className="bg-gold hover:bg-gold-light text-navy-dark font-semibold py-2.5 px-6 rounded-full shadow-md transition-transform hover:-translate-y-0.5 inline-block"
               >
                 Enroll Now
-              </a>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -120,22 +121,22 @@ const Navbar = () => {
                   <span className="text-gold font-heading font-bold text-lg">IEA Rawalpindi</span>
                 </div>
                 {navLinks.map((link) => (
-                  <a 
+                  <Link 
                     key={link.name} 
-                    href={link.href}
+                    to={link.to}
                     className="block text-lg text-offwhite hover:text-gold font-medium pb-4 mb-2 border-b border-white/5"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}
-                  </a>
+                  </Link>
                 ))}
-                <a 
-                  href="#contact" 
+                <Link 
+                  to="/#contact" 
                   className="block text-center mt-6 bg-gold hover:bg-gold-light text-navy-dark font-bold py-4 px-4 rounded-xl shadow-md"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Enroll Now
-                </a>
+                </Link>
               </div>
             </motion.div>
           </>
@@ -143,22 +144,22 @@ const Navbar = () => {
       </AnimatePresence>
       {/* Sticky Bottom Nav for Mobile */}
       <div className="fixed bottom-0 left-0 right-0 bg-navy/95 backdrop-blur-lg border-t border-white/10 z-40 flex justify-around items-center py-2 lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.15)] pb-safe">
-        <a href="#home" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+        <Link to="/#home" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
           <Home size={22} />
           <span className="text-[10px] font-medium mt-1">Home</span>
-        </a>
-        <a href="#about" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+        </Link>
+        <Link to="/#about" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
           <Info size={22} />
           <span className="text-[10px] font-medium mt-1">About</span>
-        </a>
-        <a href="#results" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+        </Link>
+        <Link to="/#results" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
           <Award size={22} />
           <span className="text-[10px] font-medium mt-1">Results</span>
-        </a>
-        <a href="#contact" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+        </Link>
+        <Link to="/#contact" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
           <Phone size={22} />
           <span className="text-[10px] font-medium mt-1">Contact</span>
-        </a>
+        </Link>
       </div>
     </>
   );

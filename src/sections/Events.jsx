@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { events } from '../data/events';
+import { useNavigate } from 'react-router-dom';
 
 const Events = () => {
+  const navigate = useNavigate();
   const [expanded, setExpanded] = useState({
     workshop: false,
     activity: false,
@@ -71,6 +73,9 @@ const Events = () => {
                         initial="hidden"
                         animate="visible"
                         exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+                        onClick={() => {
+                          if (event.id === 6) navigate('/events/calligraphy');
+                        }}
                         className="group flex gap-4 items-start p-3 -mx-3 rounded-xl hover:bg-navy/5 transition-colors cursor-pointer"
                       >
                         {/* Thumbnail */}
@@ -127,6 +132,9 @@ const Events = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
+                onClick={() => {
+                  if (event.id === 6) navigate('/events/calligraphy');
+                }}
                 className={`relative rounded-2xl overflow-hidden shadow-sm group cursor-pointer ${
                   idx === 0 || idx === 5 ? 'md:col-span-2 md:row-span-2' : ''
                 }`}
