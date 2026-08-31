@@ -11,6 +11,7 @@ import ResultDetails from './pages/ResultDetails';
 import CourseCalligraphy from './pages/CourseCalligraphy';
 import CourseFineArts from './pages/CourseFineArts';
 import CourseComputer from './pages/CourseComputer';
+import CourseEnglish from './pages/CourseEnglish';
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -43,6 +44,7 @@ function App() {
         <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
         <Route path="/courses/fine-arts" element={<CourseFineArts />} />
         <Route path="/courses/computer" element={<CourseComputer />} />
+        <Route path="/courses/english" element={<CourseEnglish />} />
       </Routes>
       <Footer />
       <FloatingWhatsApp />
