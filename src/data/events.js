@@ -4,11 +4,6 @@ import trip1Img from '../assets/Trip/Trip1.jpeg';
 export const events = [
   // CATEGORY: activity
   { id: 8, category: "activity", title: "Trail 5 Hiking Trip", subtitle: "Grade 9-12 Boys", date: "2025-11-01", image: trip1Img, description: "An adventurous hiking trip to Trail 5 Islamabad to build teamwork and stamina." },
-  { id: 1, category: "activity", title: "Annual Sports Day", date: "2026-11-15", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&q=80&w=800", description: "Annual sports day featuring various athletic competitions." },
-  { id: 2, category: "activity", title: "Science Exhibition", date: "2026-10-22", image: "https://images.unsplash.com/photo-1564325724739-bae0bd08762c?auto=format&fit=crop&q=80&w=800", description: "Students showcase innovative science models and projects." },
-  { id: 3, category: "activity", title: "Debate Competition", date: "2026-09-10", image: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800", description: "Inter-class debate competition on current global affairs." },
-  { id: 4, category: "activity", title: "Spring Festival", date: "2026-04-05", image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&q=80&w=800", description: "Celebrating the arrival of spring with cultural events." },
-  { id: 5, category: "activity", title: "Tree Plantation Drive", date: "2026-03-20", image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800", description: "Green initiative by students to plant trees in the campus." },
 
   // CATEGORY: workshop
   { id: 6, category: "workshop", title: "Calligraphy Workshop", subtitle: "14 August Special", date: "2026-08-14", image: caligraphyImg, description: "Learn the art of beautiful writing in our interactive workshop." },
