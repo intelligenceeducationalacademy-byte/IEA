@@ -98,7 +98,7 @@ const Hero = () => {
           {/* CTAs */}
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-4 w-full max-w-sm sm:max-w-none">
             <a 
-              href="#enroll" 
+              href="#contact" 
               className="w-full sm:w-auto text-center bg-gold hover:bg-gold-light text-navy-dark font-bold text-lg py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1"
             >
               Enroll Now
