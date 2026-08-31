@@ -9,7 +9,7 @@ export const events = [
   { id: 5, category: "activity", title: "Tree Plantation Drive", date: "2026-03-20", image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800", description: "Green initiative by students to plant trees in the campus." },
 
   // CATEGORY: workshop
-  { id: 6, category: "workshop", title: "Calligraphy Workshop", date: "2026-10-05", image: caligraphyImg, description: "Learn the art of beautiful writing in our interactive workshop." },
+  { id: 6, category: "workshop", title: "Calligraphy Workshop", date: "2026-08-14", image: caligraphyImg, description: "14 August Special. Learn the art of beautiful writing in our interactive workshop." },
 
   // CATEGORY: result
   { id: 11, category: "result", title: "FBISE SSC Results", date: "2026-08-20", image: "https://images.unsplash.com/photo-1523580494112-071d4571596e?auto=format&fit=crop&q=80&w=800", description: "100% board results with top 6 positions secured by our students." },
