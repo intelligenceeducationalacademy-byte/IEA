@@ -23,10 +23,10 @@ const About = () => {
               <span className="w-8 h-1 bg-gold rounded-full"></span>
               <span className="text-gold-dark font-semibold tracking-wider uppercase text-sm">About</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold text-navy mb-6">
+            <h2 className="text-2xl md:text-4xl font-heading font-bold text-navy mb-4 md:mb-6">
               Our Success Story
             </h2>
-            <p className="text-gray-700 leading-relaxed mb-8 text-lg whitespace-pre-line text-justify">
+            <p className="text-gray-700 leading-relaxed mb-6 md:mb-8 text-base md:text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.successStory.split('\n')[0]}</span>
               {aboutData.successStory.split('\n').slice(1).join('\n')}
             </p>
@@ -108,8 +108,8 @@ const About = () => {
             <div className="w-16 h-16 bg-navy/15 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
               <Lightbulb className="w-8 h-8 text-navy group-hover:text-gold-dark transition-colors" />
             </div>
-            <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Vision</h3>
-            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line text-justify">
+            <h3 className="text-xl md:text-2xl font-heading font-bold text-navy mb-3 md:mb-4">Our Vision</h3>
+            <p className="text-gray-600 leading-relaxed text-base md:text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.vision.split('\n')[0]}</span>
               {aboutData.vision.split('\n').slice(1).join('\n')}
             </p>
@@ -126,8 +126,8 @@ const About = () => {
             <div className="w-16 h-16 bg-gold/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-navy/15 transition-colors">
               <Target className="w-8 h-8 text-gold-dark group-hover:text-navy transition-colors" />
             </div>
-            <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Mission</h3>
-            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line text-justify">
+            <h3 className="text-xl md:text-2xl font-heading font-bold text-navy mb-3 md:mb-4">Our Mission</h3>
+            <p className="text-gray-600 leading-relaxed text-base md:text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.mission.split('\n')[0]}</span>
               {aboutData.mission.split('\n').slice(1).join('\n')}
             </p>
