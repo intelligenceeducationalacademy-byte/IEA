@@ -1,6 +1,11 @@
 import caligraphyImg from '../assets/Caligraphy Workshop 1.jpeg';
 import trip1Img from '../assets/Trip/Trip1.jpeg';
 
+import resultHSSC1_2025 from '../assets/Results/2025 hssc1.jpeg';
+import resultSSC_2026 from '../assets/Results/2026result.jpeg';
+import resultSSC1_23_24 from '../assets/Results/23-24 ssc1.jpeg';
+import resultSSC2_23_24 from '../assets/Results/23-24 ssc2.jpeg';
+
 export const events = [
   // CATEGORY: activity
   { id: 8, category: "activity", title: "Trail 5 Hiking Trip", subtitle: "Grade 9-12 Boys", date: "2025-11-01", image: trip1Img, description: "An adventurous hiking trip to Trail 5 Islamabad to build teamwork and stamina." },
@@ -10,9 +15,8 @@ export const events = [
   { id: 7, category: "workshop", title: "Calligraphy Competition", date: "2026-08-22", image: caligraphyImg, description: "Watch our students showcase their calligraphy skills in our latest competition." },
 
   // CATEGORY: result
-  { id: 11, category: "result", title: "FBISE SSC Results", date: "2026-08-20", image: "https://images.unsplash.com/photo-1523580494112-071d4571596e?auto=format&fit=crop&q=80&w=800", description: "100% board results with top 6 positions secured by our students." },
-  { id: 12, category: "result", title: "Mid-Term Assessments", date: "2026-12-10", image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800", description: "Outstanding performance across all grades in mid-terms." },
-  { id: 13, category: "result", title: "Mock Exam Results", date: "2026-02-15", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800", description: "Excellent readiness demonstrated in final mock examinations." },
-  { id: 14, category: "result", title: "Best Student Awards", date: "2026-01-25", image: "https://images.unsplash.com/photo-1565022536102-f7645c84354a?auto=format&fit=crop&q=80&w=800", description: "Honoring students for academic and extracurricular excellence." },
-  { id: 15, category: "result", title: "Scholarship Announcements", date: "2026-03-10", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=800", description: "Merit-based scholarships awarded to our brightest minds." }
+  { id: 11, category: "result", title: "SSC Results 2026", date: "2026-08-01", image: resultSSC_2026, description: "Outstanding performance by our students in the 2026 SSC Board Examinations." },
+  { id: 12, category: "result", title: "HSSC-1 Results 2025", date: "2025-08-01", image: resultHSSC1_2025, description: "Exceptional achievements in the HSSC-1 Board Examinations of 2025." },
+  { id: 13, category: "result", title: "SSC-1 Results 2023-24", date: "2024-08-01", image: resultSSC1_23_24, description: "Stellar results secured by the SSC-1 batch for the academic year 2023-24." },
+  { id: 14, category: "result", title: "SSC-2 Results 2023-24", date: "2024-08-01", image: resultSSC2_23_24, description: "Brilliant performance by the SSC-2 batch in their final board exams." }
 ];

@@ -75,8 +75,9 @@ const Events = () => {
                         exit={{ opacity: 0, height: 0, overflow: "hidden" }}
                         onClick={() => {
                           if (event.id === 6) navigate('/events/calligraphy');
-                          if (event.id === 7) navigate('/events/calligraphy-competition');
-                          if (event.id === 8) navigate('/events/trail-5-hike');
+                          else if (event.id === 7) navigate('/events/calligraphy-competition');
+                          else if (event.id === 8) navigate('/events/trail-5-hike');
+                          else if (event.category === 'result') navigate(`/events/results/${event.id}`);
                         }}
                         className="group flex gap-4 items-start p-3 -mx-3 rounded-xl hover:bg-navy/5 transition-colors cursor-pointer"
                       >
@@ -141,8 +142,9 @@ const Events = () => {
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
                 onClick={() => {
                   if (event.id === 6) navigate('/events/calligraphy');
-                  if (event.id === 7) navigate('/events/calligraphy-competition');
-                  if (event.id === 8) navigate('/events/trail-5-hike');
+                  else if (event.id === 7) navigate('/events/calligraphy-competition');
+                  else if (event.id === 8) navigate('/events/trail-5-hike');
+                  else if (event.category === 'result') navigate(`/events/results/${event.id}`);
                 }}
                 className={`relative rounded-2xl overflow-hidden shadow-sm group cursor-pointer ${
                   idx === 0 || idx === 5 ? 'md:col-span-2 md:row-span-2' : ''
