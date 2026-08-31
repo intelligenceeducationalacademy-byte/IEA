@@ -1,7 +1,9 @@
 import caligraphyImg from '../assets/Caligraphy Workshop 1.jpeg';
+import trip1Img from '../assets/Trip/Trip1.jpeg';
 
 export const events = [
   // CATEGORY: activity
+  { id: 8, category: "activity", title: "Trail 5 Hiking Trip", subtitle: "Grade 9-12 Boys", date: "2025-11-01", image: trip1Img, description: "An adventurous hiking trip to Trail 5 Islamabad to build teamwork and stamina." },
   { id: 1, category: "activity", title: "Annual Sports Day", date: "2026-11-15", image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&q=80&w=800", description: "Annual sports day featuring various athletic competitions." },
   { id: 2, category: "activity", title: "Science Exhibition", date: "2026-10-22", image: "https://images.unsplash.com/photo-1564325724739-bae0bd08762c?auto=format&fit=crop&q=80&w=800", description: "Students showcase innovative science models and projects." },
   { id: 3, category: "activity", title: "Debate Competition", date: "2026-09-10", image: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800", description: "Inter-class debate competition on current global affairs." },

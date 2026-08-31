@@ -76,6 +76,7 @@ const Events = () => {
                         onClick={() => {
                           if (event.id === 6) navigate('/events/calligraphy');
                           if (event.id === 7) navigate('/events/calligraphy-competition');
+                          if (event.id === 8) navigate('/events/trail-5-hike');
                         }}
                         className="group flex gap-4 items-start p-3 -mx-3 rounded-xl hover:bg-navy/5 transition-colors cursor-pointer"
                       >
@@ -141,6 +142,7 @@ const Events = () => {
                 onClick={() => {
                   if (event.id === 6) navigate('/events/calligraphy');
                   if (event.id === 7) navigate('/events/calligraphy-competition');
+                  if (event.id === 8) navigate('/events/trail-5-hike');
                 }}
                 className={`relative rounded-2xl overflow-hidden shadow-sm group cursor-pointer ${
                   idx === 0 || idx === 5 ? 'md:col-span-2 md:row-span-2' : ''
