@@ -32,6 +32,12 @@ const Events = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
   };
 
+  const galleryEvents = [
+    events.find(e => e.id === 6),
+    ...events.filter(e => e.id !== 6 && e.id !== 11).slice(0, 4),
+    events.find(e => e.id === 11)
+  ].filter(Boolean);
+
   return (
     <section id="events" className="py-20 lg:py-28 bg-offwhite">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -138,8 +144,8 @@ const Events = () => {
             <p className="text-gray-500 mt-2">A visual archive of our past activities and achievements.</p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {events.slice(0, 8).map((event, idx) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 grid-flow-dense">
+            {galleryEvents.map((event, idx) => (
               <motion.div 
                 key={`gallery-${event.id}`}
                 initial={{ opacity: 0, scale: 0.9 }}
