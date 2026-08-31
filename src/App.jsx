@@ -8,6 +8,7 @@ import EventDetails from './pages/EventDetails';
 import CalligraphyCompetition from './pages/CalligraphyCompetition';
 import Trail5Trip from './pages/Trail5Trip';
 import ResultDetails from './pages/ResultDetails';
+import CourseCalligraphy from './pages/CourseCalligraphy';
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -37,6 +38,7 @@ function App() {
         <Route path="/events/calligraphy-competition" element={<CalligraphyCompetition />} />
         <Route path="/events/trail-5-hike" element={<Trail5Trip />} />
         <Route path="/events/results/:id" element={<ResultDetails />} />
+        <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
       </Routes>
       <Footer />
       <FloatingWhatsApp />

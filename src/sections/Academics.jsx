@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { courses } from '../data/courses';
 import { BookOpen, Users, Award, Monitor, Palette, PenTool, Globe } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const iconMap = {
   'book-open': BookOpen,
@@ -14,6 +15,8 @@ const iconMap = {
 };
 
 const Academics = () => {
+  const navigate = useNavigate();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
@@ -48,7 +51,10 @@ const Academics = () => {
               <motion.div 
                 key={course.id}
                 variants={itemVariants}
-                className="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30"
+                onClick={() => {
+                  if (course.id === 6) navigate('/courses/calligraphy');
+                }}
+                className={`bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30 ${course.id === 6 ? 'cursor-pointer' : ''}`}
               >
                 {/* Hover Glassmorphism Effect Background */}
                 <div className="absolute inset-0 bg-navy/5 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
