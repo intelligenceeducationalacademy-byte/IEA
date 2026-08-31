@@ -1,17 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import Home from './pages/Home';
-import EventDetails from './pages/EventDetails';
-import CalligraphyCompetition from './pages/CalligraphyCompetition';
-import Trail5Trip from './pages/Trail5Trip';
-import ResultDetails from './pages/ResultDetails';
-import CourseCalligraphy from './pages/CourseCalligraphy';
-import CourseFineArts from './pages/CourseFineArts';
-import CourseComputer from './pages/CourseComputer';
-import CourseEnglish from './pages/CourseEnglish';
+
+const Home = lazy(() => import('./pages/Home'));
+const EventDetails = lazy(() => import('./pages/EventDetails'));
+const CalligraphyCompetition = lazy(() => import('./pages/CalligraphyCompetition'));
+const Trail5Trip = lazy(() => import('./pages/Trail5Trip'));
+const ResultDetails = lazy(() => import('./pages/ResultDetails'));
+const CourseCalligraphy = lazy(() => import('./pages/CourseCalligraphy'));
+const CourseFineArts = lazy(() => import('./pages/CourseFineArts'));
+const CourseComputer = lazy(() => import('./pages/CourseComputer'));
+const CourseEnglish = lazy(() => import('./pages/CourseEnglish'));
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -35,17 +36,19 @@ function App() {
     <div className="relative font-body text-navy-dark bg-offwhite min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <ScrollToHash />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/events/calligraphy" element={<EventDetails />} />
-        <Route path="/events/calligraphy-competition" element={<CalligraphyCompetition />} />
-        <Route path="/events/trail-5-hike" element={<Trail5Trip />} />
-        <Route path="/events/results/:id" element={<ResultDetails />} />
-        <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
-        <Route path="/courses/fine-arts" element={<CourseFineArts />} />
-        <Route path="/courses/computer" element={<CourseComputer />} />
-        <Route path="/courses/english" element={<CourseEnglish />} />
-      </Routes>
+      <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="w-16 h-16 border-4 border-gold border-t-transparent rounded-full animate-spin"></div></div>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/events/calligraphy" element={<EventDetails />} />
+          <Route path="/events/calligraphy-competition" element={<CalligraphyCompetition />} />
+          <Route path="/events/trail-5-hike" element={<Trail5Trip />} />
+          <Route path="/events/results/:id" element={<ResultDetails />} />
+          <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
+          <Route path="/courses/fine-arts" element={<CourseFineArts />} />
+          <Route path="/courses/computer" element={<CourseComputer />} />
+          <Route path="/courses/english" element={<CourseEnglish />} />
+        </Routes>
+      </Suspense>
       <Footer />
       <FloatingWhatsApp />
     </div>

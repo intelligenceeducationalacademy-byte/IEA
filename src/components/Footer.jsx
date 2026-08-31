@@ -33,13 +33,13 @@ const Footer = () => {
               {siteInfo.tagline}. We are dedicated to empowering students with quality education and guiding them towards academic excellence.
             </p>
             <div className="flex gap-4">
-              <a href={siteInfo.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all shadow-sm">
+              <a href={siteInfo.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-all shadow-sm">
                 <Facebook size={18} />
               </a>
-              <a href={siteInfo.socialLinks.tiktok} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm">
+              <a href={siteInfo.socialLinks.tiktok} target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-black hover:text-white transition-all shadow-sm">
                 <TikTok size={18} />
               </a>
-              <a href={siteInfo.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all shadow-sm">
+              <a href={siteInfo.socialLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#25D366] hover:text-white transition-all shadow-sm">
                 <MessageCircle size={18} />
               </a>
             </div>

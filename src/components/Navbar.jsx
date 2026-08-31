@@ -111,6 +111,7 @@ const Navbar = () => {
                 <button 
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="text-white hover:text-gold p-3 bg-white/5 rounded-full transition-colors"
+                  aria-label="Close Menu"
                 >
                   <X size={24} />
                 </button>

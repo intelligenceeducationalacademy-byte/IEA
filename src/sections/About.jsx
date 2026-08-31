@@ -76,6 +76,7 @@ const About = () => {
               <img 
                 src={studentsStudyingImg} 
                 alt="Pakistani Students studying" 
+                loading="lazy"
                 className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
               />
             </div>
@@ -177,6 +178,7 @@ const About = () => {
               <img 
                 src={aboutData.founder.photo} 
                 alt={aboutData.founder.name}
+                loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-dark"></div>
