@@ -15,8 +15,8 @@ export const events = [
   { id: 7, category: "workshop", title: "Calligraphy Competition", date: "2026-08-22", image: caligraphyImg, description: "Watch our students showcase their calligraphy skills in our latest competition." },
 
   // CATEGORY: result
-  { id: 11, category: "result", title: "SSC Results 2026", date: "2026-08-01", image: resultSSC_2026, description: "Outstanding performance by our students in the 2026 SSC Board Examinations." },
-  { id: 12, category: "result", title: "HSSC-1 Results 2025", date: "2025-08-01", image: resultHSSC1_2025, description: "Exceptional achievements in the HSSC-1 Board Examinations of 2025." },
-  { id: 13, category: "result", title: "SSC-1 Results 2023-24", date: "2024-08-01", image: resultSSC1_23_24, description: "Stellar results secured by the SSC-1 batch for the academic year 2023-24." },
-  { id: 14, category: "result", title: "SSC-2 Results 2023-24", date: "2024-08-01", image: resultSSC2_23_24, description: "Brilliant performance by the SSC-2 batch in their final board exams." }
+  { id: 11, category: "result", title: "SSC Results 2026", date: "July 2026", image: resultSSC_2026, description: "Outstanding performance by our students in the 2026 SSC Board Examinations." },
+  { id: 12, category: "result", title: "HSSC-1 Results 2025", date: "July 2025", image: resultHSSC1_2025, description: "Exceptional achievements in the HSSC-1 Board Examinations of 2025." },
+  { id: 13, category: "result", title: "SSC-1 Results 2023-24", date: "July 2023/24", image: resultSSC1_23_24, description: "Stellar results secured by the SSC-1 batch for the academic year 2023-24." },
+  { id: 14, category: "result", title: "SSC-2 Results 2023-24", date: "July 2023/24", image: resultSSC2_23_24, description: "Brilliant performance by the SSC-2 batch in their final board exams." }
 ];
