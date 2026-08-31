@@ -5,13 +5,14 @@ import { aboutData } from '../data/about';
 
 const About = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isFounderExpanded, setIsFounderExpanded] = useState(false);
 
   return (
     <section id="about" className="py-20 bg-offwhite">
       <div className="container mx-auto px-4 max-w-7xl">
         
         {/* 1. OUR SUCCESS STORY */}
-        <div className="flex flex-col lg:flex-row gap-12 items-center mb-24">
+        <div className="flex flex-col lg:flex-row gap-20 lg:gap-12 items-center mb-12 lg:mb-24">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -171,25 +172,34 @@ const About = () => {
         >
           <div className="flex flex-col lg:flex-row">
             {/* Founder Photo */}
-            <div className="w-full lg:w-5/12 relative min-h-[400px] lg:min-h-full">
+            <div className="w-full lg:w-5/12 relative h-80 sm:h-96 lg:h-auto lg:min-h-[500px] bg-navy-dark">
               <img 
                 src={aboutData.founder.photo} 
                 alt={aboutData.founder.name}
                 className="absolute inset-0 w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-dark to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-dark"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/40 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy-dark"></div>
             </div>
             
             {/* Message Content */}
-            <div className="w-full lg:w-7/12 p-8 md:p-12 lg:p-16 text-white flex flex-col justify-center relative">
-              <Quote className="absolute top-8 left-8 md:top-12 md:left-12 w-16 h-16 text-gold/10 -scale-x-100" />
+            <div className="w-full lg:w-7/12 p-8 pt-12 md:p-12 lg:p-16 text-white flex flex-col justify-center relative bg-navy-dark -mt-1 lg:mt-0 z-10">
+              <Quote className="absolute top-12 left-8 md:top-12 md:left-12 w-16 h-16 text-gold/10 -scale-x-100" />
               <div className="relative z-10 pl-4 md:pl-8">
                 <h3 className="text-xl md:text-2xl font-heading text-gold mb-6 font-semibold tracking-widest uppercase">
                   Message from the Founder
                 </h3>
-                <p className="text-xl md:text-2xl text-offwhite leading-relaxed italic mb-10 font-light whitespace-pre-line">
+                <p className={`text-lg md:text-xl text-offwhite leading-relaxed italic mb-4 font-light whitespace-pre-line ${!isFounderExpanded ? 'line-clamp-5 lg:line-clamp-none' : ''}`}>
                   {aboutData.founder.message}
                 </p>
+                <div className="lg:hidden mb-8">
+                  <button 
+                    onClick={() => setIsFounderExpanded(!isFounderExpanded)}
+                    className="text-gold font-semibold text-sm tracking-wider uppercase flex items-center gap-1"
+                  >
+                    {isFounderExpanded ? "Read Less" : "Read More"}
+                    <ChevronRight className={`w-4 h-4 transition-transform ${isFounderExpanded ? '-rotate-90' : 'rotate-90'}`} />
+                  </button>
+                </div>
                 {aboutData.founder.bio && (
                   <>
                     <div className="h-px w-24 bg-gold/40 mb-8"></div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 import logo from '../assets/LOGO.jpeg';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Home, Info, Award, Phone } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -104,12 +104,12 @@ const Navbar = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-navy border-l border-white/10 z-50 lg:hidden shadow-2xl flex flex-col"
+              className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-navy border-l border-white/10 z-50 lg:hidden shadow-2xl flex flex-col"
             >
               <div className="p-4 flex justify-end">
                 <button 
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="text-white hover:text-gold p-2 bg-white/5 rounded-full transition-colors"
+                  className="text-white hover:text-gold p-3 bg-white/5 rounded-full transition-colors"
                 >
                   <X size={24} />
                 </button>
@@ -141,6 +141,25 @@ const Navbar = () => {
           </>
         )}
       </AnimatePresence>
+      {/* Sticky Bottom Nav for Mobile */}
+      <div className="fixed bottom-0 left-0 right-0 bg-navy/95 backdrop-blur-lg border-t border-white/10 z-40 flex justify-around items-center py-2 lg:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.15)] pb-safe">
+        <a href="#home" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+          <Home size={22} />
+          <span className="text-[10px] font-medium mt-1">Home</span>
+        </a>
+        <a href="#about" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+          <Info size={22} />
+          <span className="text-[10px] font-medium mt-1">About</span>
+        </a>
+        <a href="#results" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+          <Award size={22} />
+          <span className="text-[10px] font-medium mt-1">Results</span>
+        </a>
+        <a href="#contact" className="flex flex-col items-center text-offwhite/80 hover:text-gold transition-colors p-2">
+          <Phone size={22} />
+          <span className="text-[10px] font-medium mt-1">Contact</span>
+        </a>
+      </div>
     </>
   );
 };

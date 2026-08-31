@@ -50,12 +50,12 @@ const Results = () => {
         {/* Year Selector Tabs */}
         {availableYears.length > 1 && (
           <div className="flex justify-center mb-12">
-            <div className="inline-flex bg-offwhite p-1 rounded-full shadow-inner border border-gray-200">
+            <div className="flex flex-wrap justify-center gap-2 bg-offwhite p-1.5 rounded-2xl sm:rounded-full shadow-inner border border-gray-200">
               {availableYears.map(year => (
                 <button
                   key={year}
                   onClick={() => setSelectedYear(year)}
-                  className={`px-8 py-2.5 rounded-full text-sm font-bold transition-all duration-300 ${
+                  className={`px-6 py-2 sm:px-8 sm:py-2.5 rounded-full text-sm font-bold transition-all duration-300 flex-grow sm:flex-grow-0 ${
                     selectedYear === year 
                       ? 'bg-navy text-white shadow-md' 
                       : 'text-gray-500 hover:text-navy hover:bg-gray-200/50'
@@ -114,7 +114,7 @@ const Results = () => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3"></div>
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
           
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
             {[
               { icon: <CheckCircle className="text-gold" size={32} />, label: "100% Result" },
               { icon: <GraduationCap className="text-gold" size={32} />, label: "All Students Passed with Excellence" },

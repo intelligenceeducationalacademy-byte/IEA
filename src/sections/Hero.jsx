@@ -80,7 +80,7 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 min-h-[140px] md:min-h-0">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 min-h-[100px] sm:min-h-[140px] md:min-h-0">
               {typedTagline.split('').map((char, index) => (
                 <span key={index} className={getCharClass(char, index)}>{char}</span>
               ))}
@@ -96,10 +96,10 @@ const Hero = () => {
           </motion.p>
 
           {/* CTAs */}
-          <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+          <motion.div variants={itemVariants} className="flex flex-col sm:flex-row flex-wrap gap-4 w-full max-w-sm sm:max-w-none">
             <a 
               href="#enroll" 
-              className="bg-gold hover:bg-gold-light text-navy-dark font-bold text-lg py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1"
+              className="w-full sm:w-auto text-center bg-gold hover:bg-gold-light text-navy-dark font-bold text-lg py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1"
             >
               Enroll Now
             </a>
@@ -107,7 +107,7 @@ const Hero = () => {
               href={siteInfo.socialLinks.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-transparent hover:bg-white/10 text-white font-bold text-lg py-3 px-8 rounded-full border-2 border-white shadow-lg transition-all hover:-translate-y-1"
+              className="w-full sm:w-auto text-center bg-transparent hover:bg-white/10 text-white font-bold text-lg py-3 px-8 rounded-full border-2 border-white shadow-lg transition-all hover:-translate-y-1"
             >
               WhatsApp Us
             </a>
