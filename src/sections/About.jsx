@@ -26,7 +26,7 @@ const About = () => {
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-navy mb-6">
               Our Success Story
             </h2>
-            <p className="text-gray-700 leading-relaxed mb-8 text-lg whitespace-pre-line">
+            <p className="text-gray-700 leading-relaxed mb-8 text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.successStory.split('\n')[0]}</span>
               {aboutData.successStory.split('\n').slice(1).join('\n')}
             </p>
@@ -54,7 +54,7 @@ const About = () => {
                         </div>
                         <div>
                           <h4 className="font-heading font-bold text-navy mb-1">{item.title}</h4>
-                          <p className="text-gray-600 text-sm leading-relaxed">{item.content}</p>
+                          <p className="text-gray-600 text-sm leading-relaxed text-justify">{item.content}</p>
                         </div>
                       </div>
                     ))}
@@ -109,7 +109,7 @@ const About = () => {
               <Lightbulb className="w-8 h-8 text-navy group-hover:text-gold-dark transition-colors" />
             </div>
             <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Vision</h3>
-            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line">
+            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.vision.split('\n')[0]}</span>
               {aboutData.vision.split('\n').slice(1).join('\n')}
             </p>
@@ -127,7 +127,7 @@ const About = () => {
               <Target className="w-8 h-8 text-gold-dark group-hover:text-navy transition-colors" />
             </div>
             <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Mission</h3>
-            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line">
+            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line text-justify">
               <span className="font-bold text-navy block mb-2">{aboutData.mission.split('\n')[0]}</span>
               {aboutData.mission.split('\n').slice(1).join('\n')}
             </p>
@@ -151,11 +151,11 @@ const About = () => {
               <p className="text-offwhite/80">The principles that guide our academic excellence and community building.</p>
             </div>
             <div className="w-full md:w-2/3">
-              <ul className="space-y-6 text-lg md:text-xl">
+              <ul className="space-y-4 md:space-y-6 text-base md:text-xl">
                 {aboutData.coreValues.map((value, index) => (
-                  <li key={index} className="flex items-start gap-4 bg-white/5 p-4 md:p-6 rounded-2xl backdrop-blur-sm border border-white/10">
-                    <div className="mt-2 w-3 h-3 bg-gold rounded-full shrink-0 shadow-[0_0_10px_rgba(212,160,23,0.5)]"></div>
-                    <p className="text-offwhite/95 leading-relaxed font-light">{value}</p>
+                  <li key={index} className="flex items-start gap-3 md:gap-4 bg-white/5 p-4 md:p-6 rounded-2xl backdrop-blur-sm border border-white/10">
+                    <div className="mt-1.5 md:mt-2 w-2.5 h-2.5 md:w-3 md:h-3 bg-gold rounded-full shrink-0 shadow-[0_0_10px_rgba(212,160,23,0.5)]"></div>
+                    <p className="text-offwhite/95 leading-relaxed font-light text-justify">{value}</p>
                   </li>
                 ))}
               </ul>

@@ -5,7 +5,7 @@ export const siteInfo = {
   phone: "0336 5322960",
   address: "Rawalpindi, Pakistan",
   socialLinks: {
-    facebook: "https://facebook.com/IntelligenceEducationalAcademy",
+    facebook: "https://www.facebook.com/share/18TgwFsUDc/",
     whatsapp: "https://wa.me/923365322960"
   },
   whatsappMsg: "Hello, I would like to inquire about the academy.",

@@ -50,7 +50,7 @@ const Hero = () => {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex items-center pt-20"
+      className="relative min-h-[85vh] lg:min-h-screen flex items-center pt-24 lg:pt-20 pb-16 lg:pb-0"
     >
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
@@ -80,7 +80,7 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 min-h-[100px] sm:min-h-[140px] md:min-h-0">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-4 md:mb-6 min-h-[80px] sm:min-h-[100px] md:min-h-0">
               {typedTagline.split('').map((char, index) => (
                 <span key={index} className={getCharClass(char, index)}>{char}</span>
               ))}
@@ -91,7 +91,7 @@ const Hero = () => {
           </motion.div>
 
           {/* Supporting paragraph */}
-          <motion.p variants={itemVariants} className="text-lg md:text-xl text-offwhite/90 mb-10 max-w-2xl leading-relaxed">
+          <motion.p variants={itemVariants} className="text-lg md:text-xl text-offwhite/90 mb-8 md:mb-10 max-w-2xl leading-relaxed">
             {siteInfo.description}
           </motion.p>
 
