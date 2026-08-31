@@ -8,7 +8,7 @@ const Stats = () => {
     { label: "Result", value: siteInfo.stats.resultPercentage },
     { label: "Top Positions", value: siteInfo.stats.topPositions },
     { label: "Years of Excellence", value: siteInfo.stats.yearsOfExcellence },
-    { label: "Students", value: siteInfo.stats.totalStudents }
+    { label: "Alumni", value: siteInfo.stats.totalStudents }
   ];
 
   const containerVariants = {

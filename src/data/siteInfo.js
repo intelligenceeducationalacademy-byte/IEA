@@ -10,9 +10,9 @@ export const siteInfo = {
   },
   whatsappMsg: "Hello, I would like to inquire about the academy.",
   stats: {
-    resultPercentage: "99%",
+    resultPercentage: "100%",
     topPositions: 6,
-    yearsOfExcellence: 5, // EDITABLE
-    totalStudents: "20+",   // EDITABLE
+    yearsOfExcellence: 3, // EDITABLE
+    totalStudents: "100+",   // EDITABLE
   }
 };

@@ -1,9 +1,11 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Target, Lightbulb, ChevronRight, Quote } from 'lucide-react';
 import { aboutData } from '../data/about';
 
 const About = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   return (
     <section id="about" className="py-20 bg-offwhite">
       <div className="container mx-auto px-4 max-w-7xl">
@@ -23,13 +25,42 @@ const About = () => {
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-navy mb-6">
               Our Success Story
             </h2>
-            <p className="text-gray-700 leading-relaxed mb-8 text-lg">
-              {aboutData.successStory}
+            <p className="text-gray-700 leading-relaxed mb-8 text-lg whitespace-pre-line">
+              <span className="font-bold text-navy block mb-2">{aboutData.successStory.split('\n')[0]}</span>
+              {aboutData.successStory.split('\n').slice(1).join('\n')}
             </p>
-            <button className="flex items-center gap-2 text-navy-light font-semibold hover:text-gold transition-colors duration-300 group">
-              Read More
-              <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <button 
+              onClick={() => setIsExpanded(!isExpanded)}
+              className="flex items-center gap-2 text-navy-light font-semibold hover:text-gold transition-colors duration-300 group"
+            >
+              {isExpanded ? "Read Less" : "Read More"}
+              <ChevronRight className={`w-5 h-5 transition-transform duration-300 ${isExpanded ? "rotate-90" : "group-hover:translate-x-1"}`} />
             </button>
+
+            <AnimatePresence>
+              {isExpanded && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="overflow-hidden mt-6"
+                >
+                  <div className="grid gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                    {aboutData.expandedSuccessStory.map((item, index) => (
+                      <div key={index} className="flex gap-4">
+                        <div className="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center shrink-0">
+                           <span className="text-gold font-bold">{index + 1}</span>
+                        </div>
+                        <div>
+                          <h4 className="font-heading font-bold text-navy mb-1">{item.title}</h4>
+                          <p className="text-gray-600 text-sm leading-relaxed">{item.content}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.div>
           
           <motion.div 
@@ -77,8 +108,9 @@ const About = () => {
               <Lightbulb className="w-8 h-8 text-navy group-hover:text-gold-dark transition-colors" />
             </div>
             <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Vision</h3>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              {aboutData.vision}
+            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line">
+              <span className="font-bold text-navy block mb-2">{aboutData.vision.split('\n')[0]}</span>
+              {aboutData.vision.split('\n').slice(1).join('\n')}
             </p>
           </motion.div>
           
@@ -94,8 +126,9 @@ const About = () => {
               <Target className="w-8 h-8 text-gold-dark group-hover:text-navy transition-colors" />
             </div>
             <h3 className="text-2xl font-heading font-bold text-navy mb-4">Our Mission</h3>
-            <p className="text-gray-600 leading-relaxed text-lg">
-              {aboutData.mission}
+            <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-line">
+              <span className="font-bold text-navy block mb-2">{aboutData.mission.split('\n')[0]}</span>
+              {aboutData.mission.split('\n').slice(1).join('\n')}
             </p>
           </motion.div>
         </div>
@@ -154,17 +187,21 @@ const About = () => {
                 <h3 className="text-xl md:text-2xl font-heading text-gold mb-6 font-semibold tracking-widest uppercase">
                   Message from the Founder
                 </h3>
-                <p className="text-xl md:text-2xl text-offwhite leading-relaxed italic mb-10 font-light">
-                  "{aboutData.founder.message}"
+                <p className="text-xl md:text-2xl text-offwhite leading-relaxed italic mb-10 font-light whitespace-pre-line">
+                  {aboutData.founder.message}
                 </p>
-                <div className="h-px w-24 bg-gold/40 mb-8"></div>
-                <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-light">
-                  {aboutData.founder.bio}
-                </p>
+                {aboutData.founder.bio && (
+                  <>
+                    <div className="h-px w-24 bg-gold/40 mb-8"></div>
+                    <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-light whitespace-pre-line">
+                      {aboutData.founder.bio}
+                    </p>
+                  </>
+                )}
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-1 bg-gold rounded-full"></div>
                   <div>
-                    <h4 className="text-xl font-bold font-heading tracking-wide">{aboutData.founder.name}</h4>
+                    <h4 className="text-xl font-bold font-heading tracking-wide text-white">{aboutData.founder.name}</h4>
                     <p className="text-gold/90 text-sm font-semibold tracking-wider uppercase mt-1">{aboutData.founder.title}</p>
                   </div>
                 </div>

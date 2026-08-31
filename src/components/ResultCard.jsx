@@ -31,7 +31,7 @@ const ResultCard = ({ position, rollNo, marks, variants }) => {
   return (
     <motion.div 
       variants={variants}
-      className="relative bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col items-center group overflow-hidden mt-8"
+      className="relative bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 flex flex-col items-center group mt-8"
     >
       {/* Decorative Ribbon/Badge sticking out top */}
       <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-gradient-to-b ${badgeColor} shadow-md border-4 border-white flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300`}>

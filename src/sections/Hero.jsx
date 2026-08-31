@@ -1,8 +1,39 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 
+const useTypewriter = (text, speed = 80) => {
+  const [displayedText, setDisplayedText] = useState('');
+  
+  useEffect(() => {
+    let i = 0;
+    setDisplayedText('');
+    const timer = setInterval(() => {
+      if (i < text.length) {
+        const char = text.charAt(i);
+        setDisplayedText((prev) => prev + char);
+        i++;
+      } else {
+        clearInterval(timer);
+      }
+    }, speed);
+    return () => clearInterval(timer);
+  }, [text, speed]);
+  
+  return displayedText;
+};
+
 const Hero = () => {
+  const typedTagline = useTypewriter(siteInfo.tagline, 80);
+  
+  // Pre-calculate colors for each character to avoid layout shifts during typing
+  const lastDotIndex = siteInfo.tagline.lastIndexOf('·');
+  const getCharClass = (char, index) => {
+    if (char === '·') return "text-gold opacity-50 px-1 md:px-2";
+    if (index > lastDotIndex) return "text-gold";
+    return "text-white";
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -49,13 +80,13 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-2">
-              {siteInfo.tagline.split('·').map((word, index, array) => (
-                <React.Fragment key={index}>
-                  <span className={index === array.length - 1 ? "text-gold" : ""}>{word.trim()}</span>
-                  {index < array.length - 1 && <span className="text-gold opacity-50">·</span>}
-                </React.Fragment>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold text-white leading-tight mb-6 min-h-[140px] md:min-h-0">
+              {typedTagline.split('').map((char, index) => (
+                <span key={index} className={getCharClass(char, index)}>{char}</span>
               ))}
+              {typedTagline.length < siteInfo.tagline.length && (
+                <span className="w-1 h-9 sm:h-10 md:h-14 lg:h-16 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
+              )}
             </h1>
           </motion.div>
 

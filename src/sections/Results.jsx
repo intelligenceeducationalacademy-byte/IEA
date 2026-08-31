@@ -6,7 +6,7 @@ import { Trophy, Star, CheckCircle, GraduationCap, Users } from 'lucide-react';
 
 const Results = () => {
   // Extract unique years for the tabs in descending order
-  const availableYears = [...new Set(results.map(r => r.year))].sort((a, b) => b - a); 
+  const availableYears = [...new Set(results.map(r => r.year))].sort((a, b) => parseInt(b) - parseInt(a)); 
   
   const [selectedYear, setSelectedYear] = useState(availableYears[0]);
   
@@ -100,7 +100,9 @@ const Results = () => {
               <div className="bg-offwhite rounded-2xl py-16 text-center border border-dashed border-gray-300">
                 <Star size={48} className="text-gray-300 mx-auto mb-4" />
                 <h4 className="text-xl font-heading font-bold text-gray-500 mb-2">Results Upcoming</h4>
-                <p className="text-gray-400">The results for this category will be published here once announced.</p>
+                <p className="text-gray-400">
+                  The results for this category will be published here {dataset.year === "2025" ? "when updated" : "once announced"}.
+                </p>
               </div>
             )}
           </div>
