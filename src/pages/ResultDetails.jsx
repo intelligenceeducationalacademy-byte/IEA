@@ -18,7 +18,7 @@ const ResultDetails = () => {
 
   // format date
   const dateObj = new Date(event.date);
-  const formattedDate = isNaN(dateObj.getTime()) ? event.date : dateObj.toLocaleDateString('en-US', {
+  const formattedDate = event.category === 'result' ? event.date : isNaN(dateObj.getTime()) ? event.date : dateObj.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric'

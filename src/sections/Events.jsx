@@ -91,13 +91,13 @@ const Events = () => {
                         <div>
                           <span className="text-gold font-bold text-xs mb-2 block flex items-center">
                             <Calendar className="w-3 h-3 mr-1.5 inline" />
-                            {isNaN(new Date(event.date).getTime()) 
+                            {event.category === 'result' ? event.date : (isNaN(new Date(event.date).getTime()) 
                               ? event.date 
                               : new Date(event.date).toLocaleDateString('en-US', {
                                   month: 'short',
                                   day: 'numeric',
                                   year: 'numeric'
-                                })}
+                                }))}
                           </span>
                           <h4 className="text-navy-dark font-heading font-bold text-[15px] leading-tight mb-1 group-hover:text-navy transition-colors line-clamp-1">
                             {event.title}
