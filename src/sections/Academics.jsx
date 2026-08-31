@@ -53,8 +53,9 @@ const Academics = () => {
                 variants={itemVariants}
                 onClick={() => {
                   if (course.id === 6) navigate('/courses/calligraphy');
+                  else if (course.id === 5) navigate('/courses/fine-arts');
                 }}
-                className={`bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30 ${course.id === 6 ? 'cursor-pointer' : ''}`}
+                className={`bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30 ${course.id === 6 || course.id === 5 ? 'cursor-pointer' : ''}`}
               >
                 {/* Hover Glassmorphism Effect Background */}
                 <div className="absolute inset-0 bg-navy/5 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
