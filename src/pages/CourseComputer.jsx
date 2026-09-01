@@ -1,6 +1,33 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Monitor, CheckCircle, Cpu, FileText, Database } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+
+const COMPUTER_JSON_LD = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Computer & Artificial Intelligence Course',
+    description: 'Master computer fundamentals and AI basics at Intelligence Educational Academy, Rawalpindi. Ideal for ICS students and anyone looking to build future-ready digital skills.',
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Intelligence Educational Academy',
+      sameAs: 'https://study-at-iea.vercel.app/',
+    },
+    url: 'https://study-at-iea.vercel.app/courses/computer',
+    educationalLevel: 'Beginner to Intermediate',
+    teaches: 'Computer Science, Artificial Intelligence, ICS, MS Office, Programming',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://study-at-iea.vercel.app/#academics' },
+      { '@type': 'ListItem', position: 3, name: 'Computer & AI Course', item: 'https://study-at-iea.vercel.app/courses/computer' },
+    ],
+  },
+];
 
 const CourseComputer = () => {
   useEffect(() => {
@@ -9,6 +36,13 @@ const CourseComputer = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Computer & AI Course | Intelligence Educational Academy | Rawalpindi"
+        description="Learn Computer Science & Artificial Intelligence at Intelligence Educational Academy, Rawalpindi. ICS-aligned course covering programming, MS Office, databases & AI basics."
+        canonical="/courses/computer"
+        keywords="computer course Rawalpindi, ICS tuition Rawalpindi, artificial intelligence course, programming classes, computer science academy, IEA computer, Intelligence Educational Academy ICS"
+        jsonLd={COMPUTER_JSON_LD}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <Link to="/#academics" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-8 group">

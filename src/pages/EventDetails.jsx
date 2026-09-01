@@ -2,11 +2,22 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 
 // Import media
 import augustVideo from '../assets/CaligraphyWorkshop1/14 august.mp4';
 import caligraphyVideo from '../assets/CaligraphyWorkshop1/caligraphy.mp4';
 import caligraphyImage from '../assets/Caligraphy Workshop 1.jpeg';
+
+const EVENT_CALLIGRAPHY_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://study-at-iea.vercel.app/#events' },
+    { '@type': 'ListItem', position: 3, name: 'Calligraphy Masterclass', item: 'https://study-at-iea.vercel.app/events/calligraphy' },
+  ],
+};
 
 const EventDetails = () => {
   // Scroll to top on load
@@ -16,6 +27,13 @@ const EventDetails = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Calligraphy Masterclass Workshop | Intelligence Educational Academy | Rawalpindi"
+        description="Watch highlights from the Calligraphy Masterclass Workshop hosted by Intelligence Educational Academy, Rawalpindi — celebrating creativity and the art of beautiful writing."
+        canonical="/events/calligraphy"
+        keywords="calligraphy workshop Rawalpindi, IEA calligraphy event, calligraphy masterclass, Intelligence Educational Academy events"
+        jsonLd={EVENT_CALLIGRAPHY_JSON_LD}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Button */}

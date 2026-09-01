@@ -2,10 +2,21 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 
 // Import media
 import trip1Img from '../assets/Trip/Trip1.jpeg';
 import hikeImg from '../assets/Trip/hike.jpeg';
+
+const TRAIL_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://study-at-iea.vercel.app/#events' },
+    { '@type': 'ListItem', position: 3, name: 'Trail 5 Hike', item: 'https://study-at-iea.vercel.app/events/trail-5-hike' },
+  ],
+};
 
 const Trail5Trip = () => {
   // Scroll to top on load
@@ -15,6 +26,13 @@ const Trail5Trip = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Trail 5 Hike Trip | Intelligence Educational Academy | Rawalpindi"
+        description="Relive the IEA Trail 5 Hike adventure — a memorable student trip organized by Intelligence Educational Academy, Rawalpindi, promoting teamwork and outdoor learning."
+        canonical="/events/trail-5-hike"
+        keywords="Trail 5 hike Rawalpindi, IEA student trip, school hike Rawalpindi, Intelligence Educational Academy events, outdoor learning"
+        jsonLd={TRAIL_JSON_LD}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Button */}

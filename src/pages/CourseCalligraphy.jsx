@@ -2,6 +2,34 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, PenTool, CheckCircle, Palette } from 'lucide-react';
 import caligraphyImg from '../assets/Caligraphy Workshop 1.jpeg'; // Reusing an existing image
+import SEOHead from '../components/SEOHead';
+
+const CALLIGRAPHY_JSON_LD = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Calligraphy Course',
+    description: 'Learn the art of beautiful writing at Intelligence Educational Academy Rawalpindi. Covers basics, letter formation, Arabic & modern styles, layouts, and practical projects.',
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Intelligence Educational Academy',
+      sameAs: 'https://study-at-iea.vercel.app/',
+    },
+    url: 'https://study-at-iea.vercel.app/courses/calligraphy',
+    educationalLevel: 'Beginner to Intermediate',
+    inLanguage: 'ur',
+    teaches: 'Calligraphy, Arabic Script, Modern Calligraphy, Decorative Writing',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://study-at-iea.vercel.app/#academics' },
+      { '@type': 'ListItem', position: 3, name: 'Calligraphy Course', item: 'https://study-at-iea.vercel.app/courses/calligraphy' },
+    ],
+  },
+];
 
 const CourseCalligraphy = () => {
   useEffect(() => {
@@ -10,6 +38,13 @@ const CourseCalligraphy = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Calligraphy Course | Intelligence Educational Academy | Rawalpindi"
+        description="Learn the art of beautiful writing at Intelligence Educational Academy, Rawalpindi. Calligraphy course covers Arabic, modern & decorative styles for all ages. Enroll now!"
+        canonical="/courses/calligraphy"
+        keywords="calligraphy course Rawalpindi, calligraphy classes, Arabic calligraphy, beautiful writing, IEA calligraphy, Intelligence Educational Academy calligraphy"
+        jsonLd={CALLIGRAPHY_JSON_LD}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <Link to="/#academics" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-8 group">

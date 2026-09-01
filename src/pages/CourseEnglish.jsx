@@ -1,6 +1,34 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Globe, CheckCircle, MessageCircle } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+
+const ENGLISH_JSON_LD = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'English Language Course',
+    description: 'Improve spoken and written English at Intelligence Educational Academy, Rawalpindi. Structured English language course covering grammar, conversation, and academic writing.',
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Intelligence Educational Academy',
+      sameAs: 'https://study-at-iea.vercel.app/',
+    },
+    url: 'https://study-at-iea.vercel.app/courses/english',
+    educationalLevel: 'Beginner to Advanced',
+    inLanguage: 'en',
+    teaches: 'English Language, Grammar, Spoken English, Academic Writing, Communication',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://study-at-iea.vercel.app/#academics' },
+      { '@type': 'ListItem', position: 3, name: 'English Language Course', item: 'https://study-at-iea.vercel.app/courses/english' },
+    ],
+  },
+];
 
 const CourseEnglish = () => {
   useEffect(() => {
@@ -9,6 +37,13 @@ const CourseEnglish = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="English Language Course | Intelligence Educational Academy | Rawalpindi"
+        description="Master English language skills at Intelligence Educational Academy, Rawalpindi. Our course covers grammar, spoken English, conversation & academic writing for all levels."
+        canonical="/courses/english"
+        keywords="English language course Rawalpindi, spoken English classes, English grammar, English academy Rawalpindi, IEA English course, Intelligence Educational Academy English"
+        jsonLd={ENGLISH_JSON_LD}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <Link to="/#academics" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-8 group">

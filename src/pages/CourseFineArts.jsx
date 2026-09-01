@@ -1,6 +1,33 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Brush, CheckCircle, Palette } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+
+const FINEARTS_JSON_LD = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'Fine Arts Course',
+    description: 'Explore painting, sketching, and visual arts at Intelligence Educational Academy in Rawalpindi. Fine Arts course for FSc FA students and creative learners of all levels.',
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Intelligence Educational Academy',
+      sameAs: 'https://study-at-iea.vercel.app/',
+    },
+    url: 'https://study-at-iea.vercel.app/courses/fine-arts',
+    educationalLevel: 'Beginner to Intermediate',
+    teaches: 'Fine Arts, Painting, Sketching, Visual Arts, FSc FA',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+      { '@type': 'ListItem', position: 2, name: 'Courses', item: 'https://study-at-iea.vercel.app/#academics' },
+      { '@type': 'ListItem', position: 3, name: 'Fine Arts Course', item: 'https://study-at-iea.vercel.app/courses/fine-arts' },
+    ],
+  },
+];
 
 const CourseFineArts = () => {
   useEffect(() => {
@@ -9,6 +36,13 @@ const CourseFineArts = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Fine Arts Course | Intelligence Educational Academy | Rawalpindi"
+        description="Study Fine Arts at Intelligence Educational Academy, Rawalpindi. Our FSc FA-aligned course covers painting, sketching & visual arts for all skill levels. Enroll today!"
+        canonical="/courses/fine-arts"
+        keywords="fine arts course Rawalpindi, FSc FA tuition, painting course, sketching classes, visual arts Rawalpindi, IEA fine arts, Intelligence Educational Academy fine arts"
+        jsonLd={FINEARTS_JSON_LD}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <Link to="/#academics" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-8 group">

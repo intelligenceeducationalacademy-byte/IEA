@@ -75,7 +75,7 @@ const Hero = () => {
             https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2000&auto=format&fit=crop 2000w
           "
           sizes="100vw"
-          alt="Classroom"
+          alt="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi"
           fetchPriority="high"
           className="w-full h-full object-cover"
         />

@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Calendar, Award } from 'lucide-react';
 import { events } from '../data/events';
+import SEOHead from '../components/SEOHead';
 
 const ResultDetails = () => {
   const { id } = useParams();
@@ -26,6 +27,12 @@ const ResultDetails = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title={`${event.title} | Intelligence Educational Academy | Rawalpindi`}
+        description={`${event.description ? event.description.slice(0, 140) + '...' : `FBISE result details for ${event.title} — Intelligence Educational Academy, Rawalpindi. Academic excellence since 2023.`}`}
+        canonical={`/events/results/${id}`}
+        keywords={`FBISE results Rawalpindi, IEA results, ${event.title}, Intelligence Educational Academy results, exam results Rawalpindi`}
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Button */}

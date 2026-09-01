@@ -2,10 +2,21 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import SEOHead from '../components/SEOHead';
 
 // Import media
 import competitionVideo from '../assets/CalligraphyWorkshop2/Calligraphy2.mp4';
 import caligraphyImage from '../assets/Caligraphy Workshop 1.jpeg';
+
+const COMPETITION_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://study-at-iea.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://study-at-iea.vercel.app/#events' },
+    { '@type': 'ListItem', position: 3, name: 'Calligraphy Competition', item: 'https://study-at-iea.vercel.app/events/calligraphy-competition' },
+  ],
+};
 
 const CalligraphyCompetition = () => {
   // Scroll to top on load
@@ -15,6 +26,13 @@ const CalligraphyCompetition = () => {
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
+      <SEOHead
+        title="Calligraphy Competition | Intelligence Educational Academy | Rawalpindi"
+        description="Highlights from the Calligraphy Competition hosted by Intelligence Educational Academy, Rawalpindi — showcasing student talent and the beauty of handwritten art."
+        canonical="/events/calligraphy-competition"
+        keywords="calligraphy competition Rawalpindi, IEA competition, student calligraphy event, Intelligence Educational Academy competition"
+        jsonLd={COMPETITION_JSON_LD}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Button */}
