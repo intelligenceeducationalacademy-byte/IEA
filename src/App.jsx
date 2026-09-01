@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import AnnouncementPopup from './components/AnnouncementPopup';
 
 const Home = lazy(() => import('./pages/Home'));
 const EventDetails = lazy(() => import('./pages/EventDetails'));
@@ -51,6 +52,7 @@ function App() {
       </Suspense>
       <Footer />
       <FloatingWhatsApp />
+      <AnnouncementPopup />
     </div>
   );
 }
