@@ -224,7 +224,7 @@ export default function AnnouncementPopup() {
           style={{
             pointerEvents:'all',
             width:'100%', maxWidth:'820px',
-            height:'auto', maxHeight:'88vh',
+            minHeight:'580px', maxHeight:'90vh',
             borderRadius:'20px',
             overflow:'hidden',
             display:'flex',
@@ -239,7 +239,8 @@ export default function AnnouncementPopup() {
               flex:'0 0 340px',
               background:'linear-gradient(160deg,#0A1F44 0%,#1A3464 55%,#0D2850 100%)',
               position:'relative',
-              overflow:'hidden',
+              overflowY:'auto',
+              overflowX:'hidden',
               display:'flex',
               flexDirection:'column',
               alignItems:'center',
