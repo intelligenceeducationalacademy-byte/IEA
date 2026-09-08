@@ -47,6 +47,10 @@
     <meta property="og:image:alt" content="Intelligence Educational Academy Logo" />
     <meta property="og:locale" content="en_PK" />
 
+    <!-- Explicit site name for search engines -->
+    <meta name="application-name" content="Intelligence Educational Academy" />
+    <meta name="publisher" content="Intelligence Educational Academy" />
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Intelligence Educational Academy | Rawalpindi" />
@@ -54,35 +58,49 @@
     <meta name="twitter:image" content="https://study-at-iea.vercel.app/og-image.jpg" />
     <meta name="twitter:image:alt" content="Intelligence Educational Academy Logo" />
 
-    <!-- JSON-LD: EducationalOrganization (fallback for pages without Helmet) -->
+    <!-- JSON-LD: WebSite + EducationalOrganization -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Intelligence Educational Academy",
-      "alternateName": "IEA",
-      "url": "https://study-at-iea.vercel.app/",
-      "logo": "https://study-at-iea.vercel.app/og-image.jpg",
-      "image": "https://study-at-iea.vercel.app/og-image.jpg",
-      "description": "Intelligence Educational Academy in Rawalpindi offers FSc, ICS, FA, Computer, Fine Arts, Calligraphy, English Language courses and expert home tuition.",
-      "telephone": "+923365322960",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Rawalpindi",
-        "addressRegion": "Punjab",
-        "addressCountry": "PK"
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Intelligence Educational Academy",
+        "alternateName": "IEA",
+        "url": "https://study-at-iea.vercel.app/",
+        "description": "Intelligence Educational Academy in Rawalpindi — FSc, ICS, FA, Computer, Fine Arts, Calligraphy, English Language courses and home tuition.",
+        "publisher": {
+          "@type": "EducationalOrganization",
+          "name": "Intelligence Educational Academy"
+        }
       },
-      "sameAs": [
-        "https://www.facebook.com/share/18TgwFsUDc/",
-        "https://www.tiktok.com/@adeel_shah1d"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Intelligence Educational Academy",
+        "alternateName": "IEA",
+        "url": "https://study-at-iea.vercel.app/",
+        "logo": "https://study-at-iea.vercel.app/og-image.jpg",
+        "image": "https://study-at-iea.vercel.app/og-image.jpg",
+        "description": "Intelligence Educational Academy in Rawalpindi offers FSc, ICS, FA, Computer, Fine Arts, Calligraphy, English Language courses and expert home tuition.",
         "telephone": "+923365322960",
-        "contactType": "admissions",
-        "availableLanguage": ["English", "Urdu"]
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rawalpindi",
+          "addressRegion": "Punjab",
+          "addressCountry": "PK"
+        },
+        "sameAs": [
+          "https://www.facebook.com/share/18TgwFsUDc/",
+          "https://www.tiktok.com/@adeel_shah1d"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+923365322960",
+          "contactType": "admissions",
+          "availableLanguage": ["English", "Urdu"]
+        }
       }
-    }
+    ]
     </script>
   </head>
   <body>
