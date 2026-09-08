@@ -66,7 +66,7 @@ const TABS = [
 ];
 
 /* ─── countdown helper ──────────────────────────────────── */
-const RESULT_DATE = new Date('2026-09-10T12:30:00+05:00');
+const RESULT_DATE = new Date('2026-09-09T11:30:00+05:00');
 
 function useCountdown(targetDate) {
   const calc = () => {
@@ -511,7 +511,7 @@ export default function AnnouncementPopup() {
                     border:'1px solid rgba(212,160,23,.3)',
                   }}>
                     <span style={{ fontSize:'12px', color:'#92600A', fontFamily:'Inter,sans-serif', fontWeight:'500' }}>Result Announcement Date</span>
-                    <span style={{ marginLeft:'auto', fontSize:'13px', fontWeight:'800', color:'#78350F', fontFamily:'Poppins,sans-serif' }}>10 Sep 2026</span>
+                    <span style={{ marginLeft:'auto', fontSize:'13px', fontWeight:'800', color:'#78350F', fontFamily:'Poppins,sans-serif' }}>9 Sep 2026</span>
                   </div>
                 </div>
               )}
@@ -555,7 +555,7 @@ export default function AnnouncementPopup() {
                   }}>
                     <span style={{ fontSize:'18px' }}>📅</span>
                     <span style={{ fontSize:'12px', color:'#92600A', fontFamily:'Inter,sans-serif', fontWeight:'500' }}>Result Announcement Date</span>
-                    <span style={{ marginLeft:'auto', fontSize:'13px', fontWeight:'800', color:'#78350F', fontFamily:'Poppins,sans-serif' }}>10 Sep 2026</span>
+                    <span style={{ marginLeft:'auto', fontSize:'13px', fontWeight:'800', color:'#78350F', fontFamily:'Poppins,sans-serif' }}>9 Sep 2026</span>
                   </div>
                 </div>
               )}
