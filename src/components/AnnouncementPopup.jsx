@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import announcementImg from '../assets/Announcements/FBISE HSSC 1 ANNOUNCEMENT.jpg';
+import announcementImg from '../assets/HSSC result announce 2026.jpeg';
 
 /* ─── sleek SVG icons ───────────────────────────────────── */
 const IconCheck = ({ color }) => (
@@ -65,12 +65,37 @@ const TABS = [
   { id: 'upcoming', label: 'Upcoming' },
 ];
 
+/* ─── countdown helper ──────────────────────────────────── */
+const RESULT_DATE = new Date('2026-09-10T12:30:00+05:00');
+
+function useCountdown(targetDate) {
+  const calc = () => {
+    const diff = targetDate - Date.now();
+    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0, done: true };
+    const s = Math.floor(diff / 1000);
+    return {
+      days:    Math.floor(s / 86400),
+      hours:   Math.floor((s % 86400) / 3600),
+      minutes: Math.floor((s % 3600)  / 60),
+      seconds: s % 60,
+      done: false,
+    };
+  };
+  const [time, setTime] = useState(calc);
+  useEffect(() => {
+    const id = setInterval(() => setTime(calc()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
 /* ─── component ─────────────────────────────────────────── */
 export default function AnnouncementPopup() {
   const [open,    setOpen]    = useState(false);
   const [closing, setClosing] = useState(false);
   const [tab,     setTab]     = useState('notice');
   const timerRef = useRef(null);
+  const countdown = useCountdown(RESULT_DATE);
 
   useEffect(() => {
     timerRef.current = setTimeout(() => setOpen(true), 900);
@@ -296,14 +321,60 @@ export default function AnnouncementPopup() {
                 <span style={{
                   fontSize:'10px', fontWeight:'700', letterSpacing:'1.2px',
                   color:'#EBB630', fontFamily:'Inter,sans-serif', textTransform:'uppercase',
-                }}>Official Notice</span>
+                }}>Result Announcement</span>
               </div>
             </div>
 
-            {/* tagline below image */}
+            {/* ── Countdown Timer ── */}
+            <div style={{
+              position:'relative', zIndex:1,
+              width:'100%', marginTop:'16px',
+              background:'rgba(255,255,255,.06)',
+              border:'1px solid rgba(212,160,23,.25)',
+              borderRadius:'14px',
+              padding:'12px 10px 10px',
+              flexShrink:0,
+            }}>
+              <p style={{
+                margin:'0 0 8px', textAlign:'center',
+                fontSize:'9px', fontWeight:'700', letterSpacing:'1.4px',
+                color:'#EBB630', fontFamily:'Inter,sans-serif', textTransform:'uppercase',
+              }}>
+                {countdown.done ? '🎉 Result Announced!' : '⏳ Time Until Result'}
+              </p>
+              {countdown.done ? (
+                <p style={{ textAlign:'center', color:'#fff', fontFamily:'Poppins,sans-serif', fontSize:'13px', fontWeight:'700', margin:0 }}>
+                  Result is Live!
+                </p>
+              ) : (
+                <div style={{ display:'flex', gap:'6px', justifyContent:'center' }}>
+                  {[{v: countdown.days, l:'Days'}, {v: countdown.hours, l:'Hrs'}, {v: countdown.minutes, l:'Min'}, {v: countdown.seconds, l:'Sec'}].map(({v, l}) => (
+                    <div key={l} style={{
+                      flex:1, background:'rgba(10,31,68,.55)',
+                      border:'1px solid rgba(212,160,23,.2)',
+                      borderRadius:'8px', padding:'6px 2px',
+                      textAlign:'center',
+                    }}>
+                      <div style={{
+                        fontSize:'18px', fontWeight:'800',
+                        color:'#EBB630', fontFamily:'Poppins,sans-serif',
+                        lineHeight:'1',
+                      }}>{String(v).padStart(2,'0')}</div>
+                      <div style={{
+                        fontSize:'8px', fontWeight:'600', letterSpacing:'.8px',
+                        color:'rgba(235,182,48,.55)', fontFamily:'Inter,sans-serif',
+                        textTransform:'uppercase', marginTop:'3px',
+                      }}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* tagline below timer */}
             <p style={{
-              color:'rgba(235,182,48,.65)', fontSize:'11px',
-              textAlign:'center', margin:'14px 0 0',
+              color:'rgba(235,182,48,.65)', fontSize:'10px',
+              textAlign:'center', margin:'10px 0 0',
               fontFamily:'Inter,sans-serif', lineHeight:'1.5',
               position:'relative', zIndex:1,
             }}>
