@@ -57,7 +57,7 @@ const Contact = () => {
         
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
-          <span className="text-gold font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">GET IN TOUCH</span>
+          <span className="text-gold-dark font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">GET IN TOUCH</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark">
             Contact Us
           </h2>
@@ -133,13 +133,13 @@ const Contact = () => {
               
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <input type="text" name="name" required autoComplete="name" placeholder="Your Name" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                  <input type="text" name="name" aria-label="Your name" required autoComplete="name" placeholder="Your Name" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                 </div>
                 <div>
-                  <input type="text" name="contact" required autoComplete="tel" placeholder="Email or Phone Number" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                  <input type="text" name="contact" aria-label="Email or phone number" required autoComplete="tel" placeholder="Email or Phone Number" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                 </div>
                 <div>
-                  <textarea name="message" required rows="4" placeholder="How can we help you?" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"></textarea>
+                  <textarea name="message" aria-label="Your message" required rows="4" placeholder="How can we help you?" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"></textarea>
                 </div>
                 <button type="submit" disabled={formStatus === 'submitting'} className="w-full bg-navy hover:bg-navy-light text-white font-bold py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70">
                   {formStatus === 'submitting' ? 'Sending...' : (
@@ -152,7 +152,7 @@ const Contact = () => {
 
               {/* Toast Messages */}
               {formStatus === 'success' && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-[#25D366] text-white text-center py-3 rounded-xl font-bold shadow-lg">
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-[#15803d] text-white text-center py-3 rounded-xl font-bold shadow-lg">
                   Message sent successfully!
                 </motion.div>
               )}
@@ -206,7 +206,7 @@ const Contact = () => {
                   <MapPin size={18} className="text-navy" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-xs text-gray-400 font-medium">Our Location</p>
+                  <p className="text-xs text-gray-500 font-medium">Our Location</p>
                   <p className="text-sm font-bold text-navy-dark">{siteInfo.address}</p>
                 </div>
               </div>

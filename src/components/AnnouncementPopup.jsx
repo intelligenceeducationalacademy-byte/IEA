@@ -187,7 +187,7 @@ export default function AnnouncementPopup() {
                 style={{
                   position:'absolute', top:'18px', right:'18px',
                   width:'32px', height:'32px', borderRadius:'50%',
-                  border:'none', background:'#F1F4F8', color:'#64748B',
+                  border:'none', background:'#F1F4F8', color:'#475569',
                   cursor:'pointer', fontSize:'14px', transition:'all .2s',
                   display:'flex', alignItems:'center', justifyContent:'center',
                 }}
@@ -195,7 +195,7 @@ export default function AnnouncementPopup() {
               {/* eyebrow */}
               <p style={{
                 margin:'0 0 6px', fontSize:'12px', fontWeight:'600',
-                color:'#D4A017', letterSpacing:'1.2px',
+                color:'#86620E', letterSpacing:'1.2px',
                 fontFamily:'Inter,sans-serif', textTransform:'uppercase',
               }}>
                 IEA Notice Board
@@ -242,7 +242,7 @@ export default function AnnouncementPopup() {
                       fontFamily:'Inter,sans-serif',
                       transition:'all .2s',
                       background:'transparent',
-                      color: tab === t.id ? '#0A1F44' : '#94A3B8',
+                      color: tab === t.id ? '#0A1F44' : '#64748B',
                       letterSpacing:'0.2px',
                     }}
                   >
@@ -347,7 +347,7 @@ export default function AnnouncementPopup() {
                 className="_skipBtn"
                 style={{
                   background:'none', border:'none', cursor:'pointer',
-                  fontSize:'12px', color:'#94A3B8', fontFamily:'Inter,sans-serif',
+                  fontSize:'12px', color:'#64748B', fontFamily:'Inter,sans-serif',
                   transition:'color .2s', padding:'2px',
                 }}
               >

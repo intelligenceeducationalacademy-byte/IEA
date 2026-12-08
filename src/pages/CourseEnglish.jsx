@@ -59,7 +59,7 @@ const CourseEnglish = () => {
               alt="English Language Course" 
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-navy-dark/70 flex items-center justify-center p-5 md:p-8 text-center">
+            <div className="absolute inset-0 bg-navy-dark/80 flex items-center justify-center p-5 md:p-8 text-center">
               <div>
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">
                   Course Introduction
@@ -67,7 +67,7 @@ const CourseEnglish = () => {
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-heading font-black text-white mb-3 md:mb-4 leading-tight">
                   Grammar & Vocabulary Mastery
                 </h1>
-                <p className="text-base sm:text-xl text-gold font-medium">English Language Course</p>
+                <p className="text-base sm:text-xl text-gold-light font-medium">English Language Course</p>
               </div>
             </div>
           </div>
@@ -102,37 +102,37 @@ const CourseEnglish = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">1.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">1.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Grammar Fundamentals</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Grammar Fundamentals</h3>
                     <p className="text-sm text-gray-600">Tenses, Parts of Speech, Sentence Structure, Punctuation</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">2.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">2.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Vocabulary Building</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Vocabulary Building</h3>
                     <p className="text-sm text-gray-600">Daily use words, Synonyms, Antonyms, Idioms & Phrases</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">3.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">3.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Speaking Skills</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Speaking Skills</h3>
                     <p className="text-sm text-gray-600">Basic conversation, pronunciation, and fluency</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">4.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">4.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Writing Skills</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Writing Skills</h3>
                     <p className="text-sm text-gray-600">Paragraph writing, Letter writing, and Correct sentence formation</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">5.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">5.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Reading & Comprehension</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Reading & Comprehension</h3>
                     <p className="text-sm text-gray-600">Understanding passages and improving reading speed</p>
                   </div>
                 </div>

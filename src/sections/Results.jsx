@@ -39,7 +39,7 @@ const Results = () => {
             <div className="absolute inset-0 bg-gold/20 rounded-full blur-xl animate-pulse"></div>
           </motion.div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-black text-navy-dark mb-3 md:mb-4 tracking-tight leading-tight">
-            100% FBISE <span className="text-gold">2026</span> Result <br />
+            100% FBISE <span className="text-gold-dark">2026</span> Result <br />
             <span className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold text-navy-light">— SSC 1 & 2 —</span>
           </h2>
           <p className="text-sm md:text-xl text-gray-600 font-medium max-w-3xl mx-auto bg-offwhite py-2 px-4 md:px-6 rounded-3xl md:rounded-full inline-block shadow-sm border border-gray-100">
@@ -100,7 +100,7 @@ const Results = () => {
               <div className="bg-offwhite rounded-2xl py-10 md:py-16 px-4 text-center border border-dashed border-gray-300">
                 <Star size={48} className="text-gray-300 mx-auto mb-4" />
                 <h4 className="text-xl font-heading font-bold text-gray-500 mb-2">Results Upcoming</h4>
-                <p className="text-gray-400">
+                <p className="text-gray-500">
                   The results for this category will be published here {dataset.year === "2025" ? "when updated" : "once announced"}.
                 </p>
               </div>

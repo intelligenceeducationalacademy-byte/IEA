@@ -48,10 +48,10 @@ const Footer = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h4 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
+            <h3 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
               Quick Links
               <span className="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-gold"></span>
-            </h4>
+            </h3>
             <ul className="space-y-3">
               {[
                 { name: 'Home', href: '/#home' },
@@ -72,10 +72,10 @@ const Footer = () => {
 
           {/* Column 3: Academics */}
           <div>
-            <h4 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
+            <h3 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
               Academics
               <span className="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-gold"></span>
-            </h4>
+            </h3>
             <ul className="space-y-3">
               {[
                 'Grade 1–8th',
@@ -94,10 +94,10 @@ const Footer = () => {
 
           {/* Column 4: Contact Info */}
           <div className="col-span-2 lg:col-span-1">
-            <h4 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
+            <h3 className="text-lg font-heading font-bold text-white mb-6 relative inline-block">
               Contact Info
               <span className="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-gold"></span>
-            </h4>
+            </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold flex-shrink-0 mt-0.5" />
@@ -122,7 +122,7 @@ const Footer = () => {
           </p>
           <div className="flex gap-4 text-xs sm:text-sm text-offwhite/50">
             <a href="#" className="hover:text-gold transition-colors">Privacy Policy</a>
-            <span className="opacity-30">|</span>
+            <span aria-hidden="true" className="w-px self-stretch bg-white/20"></span>
             <a href="#" className="hover:text-gold transition-colors">Terms of Service</a>
           </div>
         </div>

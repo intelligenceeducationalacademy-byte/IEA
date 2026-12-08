@@ -31,7 +31,7 @@ const Academics = () => {
     <section id="academics" className="py-14 md:py-20 lg:py-28 bg-offwhite relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-8 md:mb-16">
-          <span className="text-gold font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">ACADEMICS</span>
+          <span className="text-gold-dark font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">ACADEMICS</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark">
             Explore Our Classes
           </h2>

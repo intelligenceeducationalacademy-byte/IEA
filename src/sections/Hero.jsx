@@ -102,8 +102,8 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-4 md:mb-6 min-h-[1.2em]">
-              <TypewriterText text={siteInfo.tagline} speed={80} />
+            <h1 className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-4 md:mb-6 min-h-[1.2em]" aria-label={siteInfo.tagline}>
+              <span aria-hidden="true"><TypewriterText text={siteInfo.tagline} speed={80} /></span>
             </h1>
           </motion.div>
 

@@ -60,7 +60,7 @@ const CourseCalligraphy = () => {
               alt="Calligraphy Course" 
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-navy-dark/70 flex items-center justify-center p-5 md:p-8 text-center">
+            <div className="absolute inset-0 bg-navy-dark/80 flex items-center justify-center p-5 md:p-8 text-center">
               <div>
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">
                   Course Introduction
@@ -68,7 +68,7 @@ const CourseCalligraphy = () => {
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-heading font-black text-white mb-3 md:mb-4 leading-tight">
                   Art of Beautiful Writing
                 </h1>
-                <p className="text-base sm:text-xl text-gold font-medium">Calligraphy Course</p>
+                <p className="text-base sm:text-xl text-gold-light font-medium">Calligraphy Course</p>
               </div>
             </div>
           </div>
@@ -103,37 +103,37 @@ const CourseCalligraphy = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">1.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">1.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Basics of Calligraphy</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Basics of Calligraphy</h3>
                     <p className="text-sm text-gray-600">Proper grip, posture, and tools</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">2.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">2.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Letter Formation</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Letter Formation</h3>
                     <p className="text-sm text-gray-600">Clean, balanced, and attractive alphabets</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">3.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">3.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Styles & Techniques</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Styles & Techniques</h3>
                     <p className="text-sm text-gray-600">Modern, Arabic, and decorative calligraphy</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">4.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">4.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Layouts & Design</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Layouts & Design</h3>
                     <p className="text-sm text-gray-600">Headings, borders, and page decoration</p>
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <span className="text-gold font-bold text-xl mr-4">5.</span>
+                  <span className="text-gold-dark font-bold text-xl mr-4">5.</span>
                   <div>
-                    <h4 className="font-bold text-navy-dark mb-1">Practical Projects</h4>
+                    <h3 className="font-bold text-navy-dark mb-1">Practical Projects</h3>
                     <p className="text-sm text-gray-600">Quotes, certificates, cards, and name plates</p>
                   </div>
                 </div>

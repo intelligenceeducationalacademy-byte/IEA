@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Trophy, Medal, Award } from 'lucide-react';
 
 const STYLES = {
-  1: { badge: 'from-yellow-300 via-yellow-500 to-yellow-600', title: 'text-yellow-600', Icon: Trophy, iconColor: 'text-yellow-100' },
+  1: { badge: 'from-yellow-300 via-yellow-500 to-yellow-600', title: 'text-yellow-700', Icon: Trophy, iconColor: 'text-yellow-100' },
   2: { badge: 'from-gray-300 via-gray-400 to-gray-500', title: 'text-gray-500', Icon: Medal, iconColor: 'text-gray-100' },
   3: { badge: 'from-amber-600 via-amber-700 to-amber-800', title: 'text-amber-700', Icon: Award, iconColor: 'text-amber-100' },
 };

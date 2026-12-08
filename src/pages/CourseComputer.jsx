@@ -58,7 +58,7 @@ const CourseComputer = () => {
               alt="Computer & AI Course" 
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-navy-dark/70 flex items-center justify-center p-5 md:p-8 text-center">
+            <div className="absolute inset-0 bg-navy-dark/80 flex items-center justify-center p-5 md:p-8 text-center">
               <div>
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">
                   Course Introduction
@@ -66,7 +66,7 @@ const CourseComputer = () => {
                 <h1 className="text-2xl sm:text-3xl md:text-5xl font-heading font-black text-white mb-3 md:mb-4 leading-tight">
                   From Basics to Future Skills
                 </h1>
-                <p className="text-base sm:text-xl text-gold font-medium">Computer & Artificial Intelligence</p>
+                <p className="text-base sm:text-xl text-gold-light font-medium">Computer & Artificial Intelligence</p>
               </div>
             </div>
           </div>
@@ -104,21 +104,21 @@ const CourseComputer = () => {
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:pl-7">
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">1.</span>
+                      <span className="text-gold-dark font-bold mr-3">1.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">Computer Basics</h4>
                         <p className="text-sm text-gray-600">Hardware, Software, Keyboard & Mouse skills</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">2.</span>
+                      <span className="text-gold-dark font-bold mr-3">2.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">Windows & File Management</h4>
                         <p className="text-sm text-gray-600">Creating folders, saving and organizing files</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">3.</span>
+                      <span className="text-gold-dark font-bold mr-3">3.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">Internet & Email</h4>
                         <p className="text-sm text-gray-600">Safe browsing, research, and email communication</p>
@@ -135,21 +135,21 @@ const CourseComputer = () => {
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:pl-7">
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">4.</span>
+                      <span className="text-gold-dark font-bold mr-3">4.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">MS Word</h4>
                         <p className="text-sm text-gray-600">Typing, formatting, assignments, and certificates</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">5.</span>
+                      <span className="text-gold-dark font-bold mr-3">5.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">MS Excel</h4>
                         <p className="text-sm text-gray-600">Tables, formulas, and data calculations</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">6.</span>
+                      <span className="text-gold-dark font-bold mr-3">6.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">MS PowerPoint</h4>
                         <p className="text-sm text-gray-600">Creating presentations and school projects</p>
@@ -166,28 +166,28 @@ const CourseComputer = () => {
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:pl-7">
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">7.</span>
+                      <span className="text-gold-dark font-bold mr-3">7.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">AI Basics</h4>
                         <p className="text-sm text-gray-600">What is AI and how we use it daily</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">8.</span>
+                      <span className="text-gold-dark font-bold mr-3">8.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">AI Tools for Students</h4>
                         <p className="text-sm text-gray-600">ChatGPT, Image Generators, and learning apps</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">9.</span>
+                      <span className="text-gold-dark font-bold mr-3">9.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">AI for Productivity</h4>
                         <p className="text-sm text-gray-600">Using AI for homework, writing, and presentations</p>
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <span className="text-gold font-bold mr-3">10.</span>
+                      <span className="text-gold-dark font-bold mr-3">10.</span>
                       <div>
                         <h4 className="font-bold text-navy-dark">Digital Ethics</h4>
                         <p className="text-sm text-gray-600">Safe and responsible use of AI with Islamic values</p>

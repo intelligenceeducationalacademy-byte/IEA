@@ -44,7 +44,7 @@ const Events = () => {
         
         {/* Header */}
         <div className="text-center mb-8 md:mb-16">
-          <span className="text-gold font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">HAPPENINGS</span>
+          <span className="text-gold-dark font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">HAPPENINGS</span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark">
             Latest Updates & Events
           </h2>
@@ -109,7 +109,7 @@ const Events = () => {
                             {event.title}
                           </h4>
                           {event.subtitle && (
-                            <div className="text-gold font-bold text-[11px] uppercase tracking-wider mb-1 -mt-0.5">
+                            <div className="text-gold-dark font-bold text-[11px] uppercase tracking-wider mb-1 -mt-0.5">
                               {event.subtitle}
                             </div>
                           )}

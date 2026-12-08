@@ -26,7 +26,7 @@ const HomeTuition = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <span className="text-gold font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">
+            <span className="text-gold-dark font-bold tracking-widest text-xs md:text-sm uppercase mb-2 md:mb-3 block">
               PERSONALIZED LEARNING
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-navy-dark mb-4 md:mb-6 leading-tight">
@@ -46,15 +46,15 @@ const HomeTuition = () => {
             </ul>
 
             <div className="bg-offwhite border border-gray-200 rounded-xl p-4 md:p-5 mb-6 md:mb-8">
-              <h4 className="font-heading font-bold text-navy mb-2">Grades Covered:</h4>
-              <p className="text-gray-600 font-medium text-sm md:text-base">Grade 1–8th <span className="mx-2 md:mx-3 text-gold/60">•</span> Pre-9th / 9th / 10th</p>
+              <h3 className="font-heading font-bold text-navy mb-2">Grades Covered:</h3>
+              <p className="text-gray-600 font-medium text-sm md:text-base">Grade 1–8th <span aria-hidden="true" className="inline-block align-middle w-1.5 h-1.5 rounded-full bg-gold/60 mx-2 md:mx-3"></span> Pre-9th / 9th / 10th</p>
             </div>
 
             <a 
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex sm:inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-[#25D366] hover:bg-[#20b858] text-white font-bold py-3.5 sm:py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1"
+              className="flex sm:inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-[#15803d] hover:bg-[#166534] text-white font-bold py-3.5 sm:py-3 px-8 rounded-full shadow-lg transition-transform hover:-translate-y-1"
             >
               <MessageCircle size={20} />
               Message on WhatsApp
