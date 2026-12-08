@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import AnnouncementPopup from './components/AnnouncementPopup';
+import PageSkeleton from './components/PageSkeleton';
 
 const Home = lazy(() => import('./pages/Home'));
 const EventDetails = lazy(() => import('./pages/EventDetails'));
@@ -37,7 +38,7 @@ function App() {
     <div className="relative font-body text-navy-dark bg-offwhite min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <ScrollToHash />
-      <Suspense fallback={<div className="flex items-center justify-center min-h-screen"><div className="w-16 h-16 border-4 border-gold border-t-transparent rounded-full animate-spin"></div></div>}>
+      <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/events/calligraphy" element={<EventDetails />} />

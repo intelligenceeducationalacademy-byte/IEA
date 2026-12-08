@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Favicon & Manifest -->
     <link rel="icon" type="image/png" href="/src/assets/myFavicon.png" />
@@ -104,7 +104,24 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Instant loader: shown until React mounts and replaces this content -->
+      <style>
+        .iea-boot{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#051024;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        .iea-boot img{width:76px;height:76px;border-radius:50%;border:3px solid #D4A017;object-fit:cover;animation:iea-pulse 1.6s ease-in-out infinite}
+        .iea-boot p{margin:0;color:#EBB630;font-weight:600;font-size:15px;letter-spacing:.4px;text-align:center;padding:0 24px}
+        .iea-boot .bar{width:140px;height:3px;border-radius:3px;background:rgba(212,160,23,.18);overflow:hidden}
+        .iea-boot .bar::after{content:"";display:block;width:40%;height:100%;border-radius:3px;background:#D4A017;animation:iea-slide 1.1s ease-in-out infinite}
+        @keyframes iea-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,160,23,.35)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(212,160,23,0)}}
+        @keyframes iea-slide{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+        @media (prefers-reduced-motion:reduce){.iea-boot img,.iea-boot .bar::after{animation:none}}
+      </style>
+      <div class="iea-boot" role="status" aria-label="Loading">
+        <img src="/src/assets/LOGO.jpeg" alt="" />
+        <p>Intelligence Educational Academy</p>
+        <div class="bar"></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

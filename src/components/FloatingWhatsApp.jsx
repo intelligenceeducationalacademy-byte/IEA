@@ -7,13 +7,13 @@ const FloatingWhatsApp = () => {
       href={siteInfo.socialLinks.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-20 lg:bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 transition-transform duration-300"
+      className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-6 right-4 lg:right-6 z-40 flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-transform duration-300"
       aria-label="Chat on WhatsApp"
     >
       <svg 
         xmlns="http://www.w3.org/2000/svg" 
-        width="28" 
-        height="28" 
+        width="26"
+        height="26"
         fill="currentColor" 
         viewBox="0 0 16 16"
       >

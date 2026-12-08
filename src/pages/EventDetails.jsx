@@ -37,28 +37,28 @@ const EventDetails = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Back Button */}
-        <Link to="/#events" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-8 group">
+        <Link to="/#events" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-5 md:mb-8 group py-1">
           <ArrowLeft className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1" />
           Back to Events
         </Link>
 
         {/* Hero Section */}
-        <div className="bg-white rounded-3xl shadow-xl overflow-hidden mb-16">
-          <div className="h-64 md:h-96 w-full relative">
+        <div className="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden mb-8 md:mb-16">
+          <div className="h-80 md:h-96 w-full relative">
             <img 
               src={caligraphyImage} 
               alt="Calligraphy Workshop" 
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 to-transparent flex items-end">
-              <div className="p-8 md:p-12 text-white w-full">
+            <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-transparent flex items-end">
+              <div className="p-5 sm:p-8 md:p-12 text-white w-full">
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">
                   Workshop
                 </span>
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-heading font-black mb-4">
+                <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-heading font-black text-white drop-shadow-md mb-3 md:mb-4 leading-tight">
                   Calligraphy Masterclass
                 </h1>
-                <div className="flex flex-wrap gap-4 md:gap-8 text-sm md:text-base font-medium text-offwhite/90">
+                <div className="flex flex-wrap gap-x-4 gap-y-2 md:gap-8 text-sm md:text-base font-medium text-offwhite/90">
                   <div className="flex items-center">
                     <Calendar className="w-5 h-5 mr-2 text-gold" />
                     August 14, 2026
@@ -78,16 +78,16 @@ const EventDetails = () => {
         </div>
 
         {/* Content Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-12">
           
           {/* Main Content */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="lg:col-span-2 space-y-6 md:space-y-12">
             
-            <section className="bg-white p-8 md:p-10 rounded-3xl shadow-sm border border-gray-100">
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-navy-dark mb-6 border-b border-gray-100 pb-4">
+            <section className="bg-white p-5 sm:p-8 md:p-10 rounded-2xl md:rounded-3xl shadow-sm border border-gray-100">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-navy-dark mb-4 md:mb-6 border-b border-gray-100 pb-3 md:pb-4">
                 About The Event
               </h2>
-              <div className="prose prose-lg text-gray-600 leading-relaxed max-w-none space-y-4">
+              <div className="prose prose-lg text-gray-600 text-[15px] md:text-base leading-relaxed max-w-none space-y-4">
                 <p>
                   Our calligraphy sessions have always been a cornerstone of artistic expression at the Intelligence Educational Academy. These specialized workshops are designed to help students master the timeless art of beautiful handwriting, enhancing both their focus and their creative abilities.
                 </p>
@@ -98,12 +98,12 @@ const EventDetails = () => {
             </section>
 
             {/* Video 1 */}
-            <section className="bg-navy rounded-3xl p-6 md:p-8 shadow-xl text-white">
-              <h3 className="text-xl md:text-2xl font-heading font-bold text-gold mb-6 flex items-center">
-                <span className="w-8 h-1 bg-gold rounded-full mr-3"></span>
+            <section className="bg-navy rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl text-white">
+              <h3 className="text-lg md:text-2xl font-heading font-bold text-gold mb-4 md:mb-6 flex items-center">
+                <span className="w-6 md:w-8 h-1 bg-gold rounded-full mr-3 shrink-0"></span>
                 14 August Independence Session
               </h3>
-              <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 bg-black aspect-video">
+              <div className="rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 bg-black aspect-video">
                 <video 
                   controls 
                   className="w-full h-full object-contain"
@@ -116,9 +116,9 @@ const EventDetails = () => {
             </section>
 
             {/* Video 2 */}
-            <section className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
-              <h3 className="text-xl md:text-2xl font-heading font-bold text-navy-dark mb-6 flex items-center">
-                <span className="w-8 h-1 bg-navy rounded-full mr-3"></span>
+            <section className="bg-white rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm border border-gray-100">
+              <h3 className="text-lg md:text-2xl font-heading font-bold text-navy-dark mb-4 md:mb-6 flex items-center">
+                <span className="w-6 md:w-8 h-1 bg-navy rounded-full mr-3 shrink-0"></span>
                 Calligraphy Workshop Part 2
               </h3>
               <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-100 bg-black aspect-video">
@@ -136,7 +136,7 @@ const EventDetails = () => {
 
           {/* Sidebar */}
           <div className="space-y-8">
-            <div className="bg-navy-dark text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+            <div className="bg-navy-dark text-white p-6 md:p-8 rounded-2xl md:rounded-3xl shadow-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
               <h3 className="text-xl font-heading font-bold text-gold mb-4">Want to Join?</h3>
               <p className="text-offwhite/80 mb-6 text-sm leading-relaxed">

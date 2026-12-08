@@ -22,7 +22,7 @@ const Stats = () => {
   };
 
   return (
-    <section id="stats" className="relative py-24 lg:py-32 bg-navy-dark overflow-hidden">
+    <section id="stats" className="relative py-14 md:py-24 lg:py-32 bg-navy-dark overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -35,17 +35,17 @@ const Stats = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
           
           {/* Left Side: Title & Description */}
           <div className="lg:w-5/12 text-center lg:text-left">
-            <span className="text-gold font-bold tracking-widest text-sm uppercase mb-4 block">
+            <span className="text-gold font-bold tracking-widest text-xs md:text-sm uppercase mb-3 md:mb-4 block">
               DISCOVER
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-white mb-6 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-extrabold text-white mb-4 md:mb-6 leading-tight">
               {siteInfo.name} <br className="hidden lg:block"/> by the Numbers
             </h2>
-            <p className="text-offwhite/80 text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p className="text-offwhite/80 text-base md:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
               Our consistent academic excellence and dedication to student success reflect our commitment to empowering the next generation.
             </p>
           </div>
@@ -53,7 +53,7 @@ const Stats = () => {
           {/* Right Side: Stats Grid */}
           <div className="lg:w-7/12 w-full">
             <motion.div 
-              className="grid grid-cols-2 gap-4 md:gap-8"
+              className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-8"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"
@@ -63,12 +63,12 @@ const Stats = () => {
                 <motion.div 
                   key={index} 
                   variants={itemVariants}
-                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 text-center hover:bg-white/10 transition-colors duration-300 shadow-xl"
+                  className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl px-3 py-5 sm:p-6 md:p-8 text-center hover:bg-white/10 transition-colors duration-300 shadow-xl"
                 >
-                  <div className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gold mb-3 drop-shadow-md">
+                  <div className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-gold mb-2 md:mb-3 drop-shadow-md">
                     <CountUp end={stat.value} duration={2.5} />
                   </div>
-                  <div className="text-offwhite font-medium text-xs md:text-sm uppercase tracking-widest">
+                  <div className="text-offwhite font-medium text-[11px] sm:text-xs md:text-sm uppercase tracking-wider md:tracking-widest">
                     {stat.label}
                   </div>
                 </motion.div>
