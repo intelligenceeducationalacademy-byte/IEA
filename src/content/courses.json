@@ -1,0 +1,252 @@
+{
+  "courses": [
+    {
+      "id": "calligraphy",
+      "name": "Calligraphy Course",
+      "tagline": "Art of Beautiful Writing",
+      "icon": "pen-tool",
+      "image": "/uploads/caligraphy-workshop-1-4bd06143.webp",
+      "intro": [
+        "Discover the beauty of letters with our **Calligraphy Course** at Intelligence Educational Academy. Calligraphy is more than just writing — it's the art of expressing words with creativity, patience, and elegance.",
+        "This course is designed for students of all ages who want to improve their handwriting, develop artistic skills, and learn different styles of calligraphy. Whether you want to write for school projects, certificates, events, or simply as a hobby, this course will guide you step by step."
+      ],
+      "moduleGroups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "title": "Basics of Calligraphy",
+              "desc": "Proper grip, posture, and tools"
+            },
+            {
+              "title": "Letter Formation",
+              "desc": "Clean, balanced, and attractive alphabets"
+            },
+            {
+              "title": "Styles & Techniques",
+              "desc": "Modern, Arabic, and decorative calligraphy"
+            },
+            {
+              "title": "Layouts & Design",
+              "desc": "Headings, borders, and page decoration"
+            },
+            {
+              "title": "Practical Projects",
+              "desc": "Quotes, certificates, cards, and name plates"
+            }
+          ]
+        }
+      ],
+      "whoCanJoin": "Students from Grade 1 to 10th, teachers, and anyone who loves art and beautiful writing.",
+      "benefits": [
+        "Improve handwriting and presentation skills",
+        "Develop focus, patience, and creativity",
+        "Learn a valuable skill for academic and professional use",
+        "Build confidence in art and design"
+      ],
+      "quote": "At Intelligence Educational Academy, we believe that beautiful writing reflects a beautiful mind. Join our Calligraphy Course and turn your writing into art.",
+      "enrollText": "Enroll Now",
+      "level": "Beginner to Intermediate",
+      "teaches": "Calligraphy, Arabic Script, Modern Calligraphy, Decorative Writing",
+      "seo": {
+        "title": "Calligraphy Course | Intelligence Educational Academy | Rawalpindi",
+        "description": "Learn the art of beautiful writing at Intelligence Educational Academy, Rawalpindi. Calligraphy course covers Arabic, modern & decorative styles for all ages. Enroll now!",
+        "keywords": "calligraphy course Rawalpindi, calligraphy classes, Arabic calligraphy, beautiful writing, IEA calligraphy, Intelligence Educational Academy calligraphy"
+      }
+    },
+    {
+      "id": "fine-arts",
+      "name": "Fine Arts Course",
+      "tagline": "Explore Your Creativity",
+      "icon": "palette",
+      "image": "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&q=80&w=1200",
+      "intro": [
+        "Unleash your imagination with our **Fine Arts Course** at Intelligence Educational Academy. Fine Arts is about expressing ideas, emotions, and beauty through colors, shapes, and creativity.",
+        "This course is designed for students who love to draw, paint, and create. We focus on building strong drawing skills, color sense, and artistic confidence. Whether you want to pursue art as a hobby or develop it as a future skill, this course gives you the right foundation."
+      ],
+      "moduleGroups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "title": "Drawing & Sketching",
+              "desc": "Basic shapes, shading, perspective, and portrait"
+            },
+            {
+              "title": "Painting Techniques",
+              "desc": "Watercolor, poster colors, and mixed media"
+            },
+            {
+              "title": "Design & Composition",
+              "desc": "Layout, balance, and creativity in artwork"
+            },
+            {
+              "title": "Art History & Appreciation",
+              "desc": "Understanding famous artists and styles"
+            },
+            {
+              "title": "Practical Projects",
+              "desc": "Landscapes, still life, calligraphy art, and craft work"
+            }
+          ]
+        }
+      ],
+      "whoCanJoin": "Students from Grade 1 to 10th and anyone who has a passion for art and creativity.",
+      "benefits": [
+        "Develop creativity, imagination, and self-expression",
+        "Improve focus, patience, and fine motor skills",
+        "Build a strong portfolio for school projects and competitions",
+        "Learn to appreciate beauty and culture through art"
+      ],
+      "quote": "At Intelligence Educational Academy, we believe every child is an artist. Join our Fine Arts Course and bring your ideas to life on paper and canvas.",
+      "enrollText": "Enroll Now",
+      "level": "Beginner to Intermediate",
+      "teaches": "Fine Arts, Painting, Sketching, Visual Arts, FSc FA",
+      "seo": {
+        "title": "Fine Arts Course | Intelligence Educational Academy | Rawalpindi",
+        "description": "Study Fine Arts at Intelligence Educational Academy, Rawalpindi. Our FSc FA-aligned course covers painting, sketching & visual arts for all skill levels. Enroll today!",
+        "keywords": "fine arts course Rawalpindi, FSc FA tuition, painting course, sketching classes, visual arts Rawalpindi, IEA fine arts, Intelligence Educational Academy fine arts"
+      }
+    },
+    {
+      "id": "english",
+      "name": "English Language Course",
+      "tagline": "Grammar & Vocabulary Mastery",
+      "icon": "globe",
+      "image": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=1200",
+      "intro": [
+        "Master the English language with confidence at **Intelligence Educational Academy**. Our **English Language Course** is specially designed to strengthen the foundation of English with a strong focus on **Grammar and Vocabulary**.",
+        "This course helps students speak, write, and understand English correctly and fluently. Whether you struggle with tenses, sentence making, or new words, this program will build your skills step by step in a simple and practical way."
+      ],
+      "moduleGroups": [
+        {
+          "title": "",
+          "items": [
+            {
+              "title": "Grammar Fundamentals",
+              "desc": "Tenses, Parts of Speech, Sentence Structure, Punctuation"
+            },
+            {
+              "title": "Vocabulary Building",
+              "desc": "Daily use words, Synonyms, Antonyms, Idioms & Phrases"
+            },
+            {
+              "title": "Speaking Skills",
+              "desc": "Basic conversation, pronunciation, and fluency"
+            },
+            {
+              "title": "Writing Skills",
+              "desc": "Paragraph writing, Letter writing, and Correct sentence formation"
+            },
+            {
+              "title": "Reading & Comprehension",
+              "desc": "Understanding passages and improving reading speed"
+            }
+          ]
+        }
+      ],
+      "whoCanJoin": "Students from Grade 1 to 10th and anyone who wants to improve their English for school, exams, and daily life.",
+      "benefits": [
+        "Build strong Grammar base for exams and board classes",
+        "Increase Vocabulary for better speaking and writing",
+        "Remove hesitation in speaking English",
+        "Improve academic performance in all subjects",
+        "Gain confidence in communication"
+      ],
+      "quote": "At Intelligence Educational Academy, we don't just teach English — we make you think, speak, and write in English.",
+      "enrollText": "Enroll Now",
+      "level": "Beginner to Advanced",
+      "teaches": "English Language, Grammar, Spoken English, Academic Writing, Communication",
+      "seo": {
+        "title": "English Language Course | Intelligence Educational Academy | Rawalpindi",
+        "description": "Master English language skills at Intelligence Educational Academy, Rawalpindi. Our course covers grammar, spoken English, conversation & academic writing for all levels.",
+        "keywords": "English language course Rawalpindi, spoken English classes, English grammar, English academy Rawalpindi, IEA English course, Intelligence Educational Academy English"
+      }
+    },
+    {
+      "id": "computer",
+      "name": "Computer & AI Course",
+      "tagline": "From Basics to Future Skills",
+      "icon": "monitor",
+      "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1200",
+      "intro": [
+        "Get ready for the digital future with our **Computer & AI Course** at Intelligence Educational Academy. This course starts from the very basics of computers and takes students all the way to using **MS Office and Artificial Intelligence tools** like a pro.",
+        "We believe every student should not only know how to use a computer, but also how to use **AI smartly for learning and creativity**. The course is 100% hands-on and designed for beginners."
+      ],
+      "moduleGroups": [
+        {
+          "title": "Module 1: Computer Fundamentals",
+          "items": [
+            {
+              "title": "Computer Basics",
+              "desc": "Hardware, Software, Keyboard & Mouse skills"
+            },
+            {
+              "title": "Windows & File Management",
+              "desc": "Creating folders, saving and organizing files"
+            },
+            {
+              "title": "Internet & Email",
+              "desc": "Safe browsing, research, and email communication"
+            }
+          ]
+        },
+        {
+          "title": "Module 2: MS Office Mastery",
+          "items": [
+            {
+              "title": "MS Word",
+              "desc": "Typing, formatting, assignments, and certificates"
+            },
+            {
+              "title": "MS Excel",
+              "desc": "Tables, formulas, and data calculations"
+            },
+            {
+              "title": "MS PowerPoint",
+              "desc": "Creating presentations and school projects"
+            }
+          ]
+        },
+        {
+          "title": "Module 3: Artificial Intelligence",
+          "items": [
+            {
+              "title": "AI Basics",
+              "desc": "What is AI and how we use it daily"
+            },
+            {
+              "title": "AI Tools for Students",
+              "desc": "ChatGPT, Image Generators, and learning apps"
+            },
+            {
+              "title": "AI for Productivity",
+              "desc": "Using AI for homework, writing, and presentations"
+            },
+            {
+              "title": "Digital Ethics",
+              "desc": "Safe and responsible use of AI with Islamic values"
+            }
+          ]
+        }
+      ],
+      "whoCanJoin": "Students from Grade 4 to 10th and anyone who wants basic to advanced computer + AI skills.",
+      "benefits": [
+        "Learn complete computer skills from zero to MS Office",
+        "Understand and use AI tools for study and creativity",
+        "Improve typing, digital skills, and problem-solving",
+        "Become future-ready for school, college, and careers",
+        "Practice on real computers in every class"
+      ],
+      "quote": "At Intelligence Educational Academy, we don't just teach computers. We teach students to lead with Technology + AI.",
+      "enrollText": "Enroll Now",
+      "level": "Beginner to Intermediate",
+      "teaches": "Computer Science, Artificial Intelligence, ICS, MS Office, Programming",
+      "seo": {
+        "title": "Computer & AI Course | Intelligence Educational Academy | Rawalpindi",
+        "description": "Learn Computer Science & Artificial Intelligence at Intelligence Educational Academy, Rawalpindi. ICS-aligned course covering programming, MS Office, databases & AI basics.",
+        "keywords": "computer course Rawalpindi, ICS tuition Rawalpindi, artificial intelligence course, programming classes, computer science academy, IEA computer, Intelligence Educational Academy ICS"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "popup": {
+    "enabled": true,
+    "delaySeconds": 0.9,
+    "eyebrow": "IEA Notice Board",
+    "heading": "We've Got Important",
+    "highlight": "News For You",
+    "intro": "Stay up-to-date with the latest announcements, recent events & upcoming activities at IEA."
+  },
+  "notices": [],
+  "recent": [
+    {
+      "id": "hssc1-2025",
+      "title": "FBISE HSSC-I Results 2025",
+      "tag": "Declared",
+      "tone": "green",
+      "icon": "check",
+      "description": "Annual exam results are now live on the FBISE official portal.",
+      "until": "",
+      "active": true
+    },
+    {
+      "id": "calligraphy-2025",
+      "title": "Calligraphy Competition 2025",
+      "tag": "Announced",
+      "tone": "amber",
+      "icon": "award",
+      "description": "Winners announced. Certificates will be distributed at a ceremony.",
+      "until": "",
+      "active": true
+    },
+    {
+      "id": "fine-arts-batch-3",
+      "title": "Fine Arts Course — Batch 3",
+      "tag": "Completed",
+      "tone": "blue",
+      "icon": "layers",
+      "description": "New batch registrations opening soon. Stay tuned.",
+      "until": "",
+      "active": true
+    }
+  ],
+  "upcoming": []
+}

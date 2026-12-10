@@ -5,25 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
     <!-- Favicon & Manifest -->
-    <link rel="icon" type="image/png" href="/src/assets/myFavicon.png" />
+    <link rel="icon" type="image/png" href="/src/assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="/og-image.jpg" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#d4a017" />
 
-    <!-- Fonts (preconnect first, then non-render-blocking load) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    </noscript>
+    <!-- Self-hosted fonts (see @font-face in src/index.css). Preloaded so they are ready before
+         React's first render: no font-swap relayouts. Other Poppins weights load on demand. -->
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
+    <link rel="preload" href="/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low" />
 
-    <!-- Primary Meta Tags -->
+    <!-- Primary Meta Tags. Between the seo markers is replaced per page at build time (scripts/prerender.mjs) -->
+    <!--seo:start-->
     <title>Intelligence Educational Academy | Educate · Empower · Excel | Rawalpindi</title>
     <meta name="description" content="Intelligence Educational Academy in Rawalpindi offers FSc, ICS, FA, Computer, Fine Arts, Calligraphy, English Language courses and expert home tuition. Enroll today!" />
     <meta name="keywords" content="Intelligence Educational Academy, IEA Rawalpindi, home tuition Rawalpindi, FSc tuition, ICS tuition, FA tuition, calligraphy course Rawalpindi, fine arts course, computer course, English language course, academy Rawalpindi, private tuition" />
@@ -32,7 +26,7 @@
     <link rel="canonical" href="https://study-at-iea.vercel.app/" />
 
     <!-- Security Meta Tags -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://api.whatsapp.com;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; media-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Open Graph / Facebook -->
@@ -57,6 +51,7 @@
     <meta name="twitter:description" content="Quality education in Rawalpindi — FSc, ICS, FA, Computer, Fine Arts, Calligraphy, English Language and home tuition." />
     <meta name="twitter:image" content="https://study-at-iea.vercel.app/og-image.jpg" />
     <meta name="twitter:image:alt" content="Intelligence Educational Academy Logo" />
+    <!--seo:end-->
 
     <!-- JSON-LD: WebSite + EducationalOrganization -->
     <script type="application/ld+json">

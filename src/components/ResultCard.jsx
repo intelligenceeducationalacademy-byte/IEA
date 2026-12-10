@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Trophy, Medal, Award } from 'lucide-react';
 
 const STYLES = {

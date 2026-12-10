@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 
 const useTypewriter = (text, speed = 80) => {
@@ -7,7 +7,6 @@ const useTypewriter = (text, speed = 80) => {
   
   useEffect(() => {
     let i = 0;
-    setDisplayedText('');
     const timer = setInterval(() => {
       if (i < text.length) {
         const char = text.charAt(i);
@@ -70,13 +69,11 @@ const Hero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800&auto=format&fit=crop" 
-          srcSet="
-            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=600&auto=format&fit=crop 600w,
-            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop 1200w,
-            https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2000&auto=format&fit=crop 2000w
-          "
+          src="/uploads/classroom-hero-1080-b50d778f.webp"
+          srcSet="/uploads/classroom-hero-640-a3cd8a7c.webp 640w, /uploads/classroom-hero-1080-b50d778f.webp 1080w, /uploads/classroom-hero-1600-5500f7a8.webp 1600w"
           sizes="100vw"
+          width="1600"
+          height="1067"
           alt="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi"
           fetchPriority="high"
           className="w-full h-full object-cover"

@@ -1,13 +1,9 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Hero from '../sections/Hero';
-import About from '../sections/About';
-import Stats from '../sections/Stats';
-import Academics from '../sections/Academics';
-import Results from '../sections/Results';
-import Events from '../sections/Events';
-import HomeTuition from '../sections/HomeTuition';
-import Contact from '../sections/Contact';
 import SEOHead from '../components/SEOHead';
+import MotionArea from '../components/MotionArea';
+import { courses } from '../data/courses';
 
 const HOME_JSON_LD = [
   {
@@ -41,10 +37,7 @@ const HOME_JSON_LD = [
       '@type': 'OfferCatalog',
       name: 'Courses & Tuition',
       itemListElement: [
-        { '@type': 'Offer', itemOffered: { '@type': 'Course', name: 'Calligraphy Course' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Course', name: 'Fine Arts Course' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Course', name: 'Computer & AI Course' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Course', name: 'English Language Course' } },
+        ...courses.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Course', name: c.name } })),
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Home Tuition (FSc, ICS, FA)' } },
       ],
     },
@@ -59,7 +52,42 @@ const HOME_JSON_LD = [
   },
 ];
 
+// Everything below the hero: separate downloads, so the first script is small. They are fetched
+// together right after the hero paints and mounted one per task, so no single task blocks for long.
+const LOADERS = [
+  () => import('../sections/About'),
+  () => import('../sections/Stats'),
+  () => import('../sections/Academics'),
+  () => import('../sections/Results'),
+  () => import('../sections/Events'),
+  () => import('../sections/HomeTuition'),
+  () => import('../sections/Contact'),
+];
+const BELOW_FOLD = LOADERS.map((load) => lazy(load));
+
 const Home = () => {
+  const { hash } = useLocation();
+  // Starts with the hero only, same as the pre-rendered HTML; anchor links (/#contact) mount the rest at once below.
+  const [mounted, setMounted] = useState(0);
+
+  useEffect(() => {
+    LOADERS.forEach((load) => load()); // start all downloads in parallel
+  }, []);
+
+  useEffect(() => {
+    if (mounted >= BELOW_FOLD.length) return;
+    let timer;
+    // First batch waits for the hero's first frame; later ones just yield between sections.
+    // An anchor link (/#contact) mounts everything at once so the target exists.
+    const raf = requestAnimationFrame(() => {
+      timer = setTimeout(() => setMounted((n) => (hash ? BELOW_FOLD.length : n + 1)), 0);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
+  }, [mounted, hash]);
+
   return (
     <main className="flex-grow">
       <SEOHead
@@ -69,14 +97,17 @@ const Home = () => {
         keywords="Intelligence Educational Academy, IEA Rawalpindi, home tuition Rawalpindi, FSc tuition, ICS tuition, FA tuition, calligraphy course, fine arts, computer course, English language, academy Rawalpindi"
         jsonLd={HOME_JSON_LD}
       />
+      <MotionArea>
       <Hero />
-      <About />
-      <Stats />
-      <Academics />
-      <Results />
-      <Events />
-      <HomeTuition />
-      <Contact />
+      {/* min-height keeps the footer off-screen while sections are still arriving (no layout shift) */}
+      <div style={{ minHeight: '100vh' }}>
+        {BELOW_FOLD.slice(0, mounted).map((Section, i) => (
+          <Suspense key={i} fallback={null}>
+            <Section />
+          </Suspense>
+        ))}
+      </div>
+      </MotionArea>
     </main>
   );
 };

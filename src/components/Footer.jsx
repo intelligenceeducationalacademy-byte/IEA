@@ -117,7 +117,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-6 md:pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-offwhite/50 text-xs sm:text-sm text-center md:text-left">
+          <p className="text-offwhite/50 text-xs sm:text-sm text-center md:text-left" suppressHydrationWarning>
             &copy; {new Date().getFullYear()} {siteInfo.name}. All rights reserved.
           </p>
           <div className="flex gap-4 text-xs sm:text-sm text-offwhite/50">

@@ -3,29 +3,41 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import AnnouncementPopup from './components/AnnouncementPopup';
 import PageSkeleton from './components/PageSkeleton';
 
-const Home = lazy(() => import('./pages/Home'));
-const EventDetails = lazy(() => import('./pages/EventDetails'));
-const CalligraphyCompetition = lazy(() => import('./pages/CalligraphyCompetition'));
-const Trail5Trip = lazy(() => import('./pages/Trail5Trip'));
+import Home from './pages/Home'; // eager: it's the landing page
+const EventPage = lazy(() => import('./pages/EventPage'));
 const ResultDetails = lazy(() => import('./pages/ResultDetails'));
-const CourseCalligraphy = lazy(() => import('./pages/CourseCalligraphy'));
-const CourseFineArts = lazy(() => import('./pages/CourseFineArts'));
-const CourseComputer = lazy(() => import('./pages/CourseComputer'));
-const CourseEnglish = lazy(() => import('./pages/CourseEnglish'));
+const CoursePage = lazy(() => import('./pages/CoursePage'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+// Opens by itself after a short delay, so it does not need to be in the first download.
+const AnnouncementPopup = lazy(() => import('./components/AnnouncementPopup'));
+// Admin panel: its own chunk, never downloaded by normal visitors.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
   useEffect(() => {
     if (hash) {
-      setTimeout(() => {
-        const element = document.querySelector(hash);
+      // Below-the-fold sections skip rendering until near the viewport (content-visibility in index.css).
+      // Render them all before an anchor jump so their real heights are known and we land on target.
+      document.documentElement.dataset.cvOff = '';
+      // Sections load on demand, so wait (up to ~4s) for the target to appear.
+      let tries = 0;
+      let timer;
+      const go = () => {
+        let element = null;
+        try { element = document.querySelector(hash); } catch { return; }
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+          // Sections above it may still be arriving and push it down: correct once if so.
+          timer = setTimeout(() => {
+            if (Math.abs(element.getBoundingClientRect().top - 72) > 40) element.scrollIntoView({ behavior: 'smooth' });
+          }, 900);
+        } else if (++tries < 40) timer = setTimeout(go, 100);
+      };
+      timer = setTimeout(go, 100);
+      return () => clearTimeout(timer);
     } else {
       window.scrollTo(0, 0);
     }
@@ -34,6 +46,16 @@ const ScrollToHash = () => {
 };
 
 function App() {
+  const { pathname } = useLocation();
+
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-offwhite" />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="relative font-body text-navy-dark bg-offwhite min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
@@ -41,19 +63,17 @@ function App() {
       <Suspense fallback={<PageSkeleton />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/events/calligraphy" element={<EventDetails />} />
-          <Route path="/events/calligraphy-competition" element={<CalligraphyCompetition />} />
-          <Route path="/events/trail-5-hike" element={<Trail5Trip />} />
           <Route path="/events/results/:id" element={<ResultDetails />} />
-          <Route path="/courses/calligraphy" element={<CourseCalligraphy />} />
-          <Route path="/courses/fine-arts" element={<CourseFineArts />} />
-          <Route path="/courses/computer" element={<CourseComputer />} />
-          <Route path="/courses/english" element={<CourseEnglish />} />
+          <Route path="/events/:slug" element={<EventPage />} />
+          <Route path="/courses/:slug" element={<CoursePage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Footer />
       <FloatingWhatsApp />
-      <AnnouncementPopup />
+      <Suspense fallback={null}>
+        <AnnouncementPopup />
+      </Suspense>
     </div>
   );
 }

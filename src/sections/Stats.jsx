@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 import CountUp from '../components/CountUp';
 

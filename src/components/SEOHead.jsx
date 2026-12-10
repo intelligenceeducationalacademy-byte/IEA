@@ -15,6 +15,7 @@ const SITE_NAME = 'Intelligence Educational Academy';
  *   keywords    {string}  Comma-separated keyword list
  *   ogImage     {string}  Absolute URL for OG image (optional, defaults to logo)
  *   jsonLd      {object|object[]}  JSON-LD schema object(s) to inject (optional)
+ *   noindex     {boolean} Keep the page out of search results (404, admin)
  */
 const SEOHead = ({
   title,
@@ -23,6 +24,7 @@ const SEOHead = ({
   keywords,
   ogImage = DEFAULT_OG_IMAGE,
   jsonLd,
+  noindex = false,
 }) => {
   const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
 
@@ -32,8 +34,8 @@ const SEOHead = ({
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="robots" content="index, follow" />
-      <link rel="canonical" href={canonicalUrl} />
+      <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />

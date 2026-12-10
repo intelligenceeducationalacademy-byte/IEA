@@ -7,7 +7,7 @@
  * Run: node scripts/generate-sitemap.js
  */
 
-import { writeFileSync, copyFileSync, existsSync, mkdirSync } from 'fs';
+import { writeFileSync, copyFileSync, existsSync, mkdirSync, readFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -18,16 +18,14 @@ const DIST = resolve(ROOT, 'dist');
 const BASE_URL = 'https://study-at-iea.vercel.app';
 const TODAY = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
 
-// ─── Static routes ───────────────────────────────────────────────────────────
+// ─── Routes: home + every course, event and result page from src/content ─────
+const read = (name) => JSON.parse(readFileSync(resolve(ROOT, "src/content", name + ".json"), "utf8"));
 const routes = [
-  { path: '/',                               priority: '1.0', changefreq: 'weekly'  },
-  { path: '/courses/calligraphy',            priority: '0.8', changefreq: 'monthly' },
-  { path: '/courses/fine-arts',              priority: '0.8', changefreq: 'monthly' },
-  { path: '/courses/computer',               priority: '0.8', changefreq: 'monthly' },
-  { path: '/courses/english',                priority: '0.8', changefreq: 'monthly' },
-  { path: '/events/calligraphy',             priority: '0.7', changefreq: 'monthly' },
-  { path: '/events/calligraphy-competition', priority: '0.7', changefreq: 'monthly' },
-  { path: '/events/trail-5-hike',            priority: '0.6', changefreq: 'yearly'  },
+  { path: "/", priority: "1.0", changefreq: "weekly" },
+  ...read("courses").courses.map((c) => ({ path: `/courses/${c.id}`, priority: "0.8", changefreq: "monthly" })),
+  ...read("events").events.map((e) => e.category === "result"
+    ? { path: `/events/results/${e.id}`, priority: "0.6", changefreq: "yearly" }
+    : { path: `/events/${e.id}`, priority: "0.7", changefreq: "monthly" }),
 ];
 
 // ─── Build sitemap XML ────────────────────────────────────────────────────────

@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import NotFound from './NotFound';
 import { ArrowLeft, Calendar, Award } from 'lucide-react';
-import { events } from '../data/events';
+import { events, eventDateLabel } from '../data/events';
 import SEOHead from '../components/SEOHead';
 
 const ResultDetails = () => {
@@ -11,25 +12,19 @@ const ResultDetails = () => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const event = events.find(e => e.id === parseInt(id));
+  const event = events.find(e => e.id === String(id));
 
   if (!event || event.category !== 'result') {
-    return <Navigate to="/" replace />;
+    return <NotFound />;
   }
 
-  // format date
-  const dateObj = new Date(event.date);
-  const formattedDate = event.category === 'result' ? event.date : isNaN(dateObj.getTime()) ? event.date : dateObj.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
-  });
+  const formattedDate = eventDateLabel(event);
 
   return (
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
       <SEOHead
         title={`${event.title} | Intelligence Educational Academy | Rawalpindi`}
-        description={`${event.description ? event.description.slice(0, 140) + '...' : `FBISE result details for ${event.title} — Intelligence Educational Academy, Rawalpindi. Academic excellence since 2023.`}`}
+        description={`${event.summary ? event.summary.slice(0, 140) + '...' : `FBISE result details for ${event.title} — Intelligence Educational Academy, Rawalpindi. Academic excellence since 2023.`}`}
         canonical={`/events/results/${id}`}
         keywords={`FBISE results Rawalpindi, IEA results, ${event.title}, Intelligence Educational Academy results, exam results Rawalpindi`}
       />
@@ -66,7 +61,7 @@ const ResultDetails = () => {
               Overview
             </h2>
             <p className="text-base md:text-lg text-gray-600 leading-relaxed">
-              {event.description}
+              {event.summary}
             </p>
           </div>
 
@@ -74,6 +69,7 @@ const ResultDetails = () => {
              <img 
                src={event.image} 
                alt={event.title} 
+               fetchPriority="high"
                className="max-w-full h-auto rounded-xl md:rounded-2xl shadow-lg border border-gray-200"
              />
           </div>

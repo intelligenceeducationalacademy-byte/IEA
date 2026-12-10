@@ -1,4 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
+// SVG icons instead of emoji: emoji make the browser hunt for a colour-emoji font, which
+// cost ~300ms of main-thread layout on slower devices when the popup opened.
+import { X, Megaphone, Pin, CalendarDays, ArrowRight } from 'lucide-react';
+import { notices } from '../data/notices';
 
 /* ─── sleek SVG icons ───────────────────────────────────── */
 const IconCheck = ({ color }) => (
@@ -21,42 +25,65 @@ const IconLayers = ({ color }) => (
   </svg>
 );
 
-/* ─── data ──────────────────────────────────────────────── */
-const RESULTS = [
-  {
-    Icon: IconCheck,
-    title: 'FBISE HSSC-I Results 2025',
-    tag: 'Declared',
-    tagColor: '#16a34a',
-    tagBg: 'rgba(22,163,74,0.12)',
-    iconColor: '#16a34a',
-    desc: 'Annual exam results are now live on the FBISE official portal.',
-  },
-  {
-    Icon: IconAward,
-    title: 'Calligraphy Competition 2025',
-    tag: 'Announced',
-    tagColor: '#b45309',
-    tagBg: 'rgba(180,83,9,0.12)',
-    iconColor: '#b45309',
-    desc: 'Winners announced. Certificates will be distributed at a ceremony.',
-  },
-  {
-    Icon: IconLayers,
-    title: 'Fine Arts Course — Batch 3',
-    tag: 'Completed',
-    tagColor: '#1d4ed8',
-    tagBg: 'rgba(29,78,216,0.12)',
-    iconColor: '#1d4ed8',
-    desc: 'New batch registrations opening soon. Stay tuned.',
-  },
-];
+/* ─── data (edited in the admin panel: src/content/notices.json) ─── */
+const TONES = {
+  green: { color: '#15803d', bg: 'rgba(22,163,74,0.12)' },
+  amber: { color: '#b45309', bg: 'rgba(180,83,9,0.12)' },
+  blue:  { color: '#1d4ed8', bg: 'rgba(29,78,216,0.12)' },
+  navy:  { color: '#0A1F44', bg: 'rgba(10,31,68,0.10)' },
+  red:   { color: '#b91c1c', bg: 'rgba(185,28,28,0.10)' },
+};
+const ICONS = { check: IconCheck, award: IconAward, layers: IconLayers };
+const today = () => new Date().toISOString().slice(0, 10);
+// A notice shows while active and not past its "show until" date.
+const isLive = (n) => n.active !== false && (!n.until || n.until >= today());
+const fmtDate = (iso) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+};
+// Only https:// links or same-site paths ("/courses/x"); anything else is dropped.
+const safeHref = (u) => (/^(https:\/\/|\/(?!\/))/.test(u || '') ? u : null);
+
+/* A notice or upcoming item: optional image, date, title, text and link. */
+function NoticeCard({ item }) {
+  const href = safeHref(item.link);
+  const external = href && href.startsWith('https://');
+  return (
+    <article style={{ borderRadius:'14px', background:'#F8F9FB', border:'1px solid #E8EBF0', marginBottom:'12px', overflow:'hidden' }}>
+      {item.image && (
+        <img src={item.image} alt={item.imageAlt || item.title || ''} loading="lazy"
+          style={{ display:'block', width:'100%', height:'auto', maxHeight:'320px', objectFit:'cover', background:'#E8EBF0' }} />
+      )}
+      <div style={{ padding:'14px 16px' }}>
+        {item.date && (
+          <p style={{ margin:'0 0 4px', fontSize:'11px', fontWeight:'700', color:'#86620E', fontFamily:'Inter,sans-serif', letterSpacing:'.4px', textTransform:'uppercase' }}>
+            {fmtDate(item.date)}
+          </p>
+        )}
+        {item.title && (
+          <p style={{ margin:'0 0 4px', fontSize:'14px', fontWeight:'700', color:'#0A1F44', fontFamily:'Poppins,sans-serif' }}>{item.title}</p>
+        )}
+        {item.description && (
+          <p style={{ margin:0, fontSize:'12.5px', color:'#475569', fontFamily:'Inter,sans-serif', lineHeight:'1.55', whiteSpace:'pre-line' }}>{item.description}</p>
+        )}
+        {href && (
+          <a href={href} {...(external ? { target:'_blank', rel:'noopener noreferrer' } : {})}
+            style={{ display:'inline-flex', alignItems:'center', gap:'4px', marginTop:'10px', fontSize:'12.5px', fontWeight:'700', color:'#0A1F44', fontFamily:'Inter,sans-serif', textDecoration:'none' }}>
+            {item.linkLabel || 'Learn more'} <ArrowRight size={14} aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
 
 const TABS = [
   { id: 'notice',   label: 'Notice'   },
   { id: 'results',  label: 'Recent Events' },
   { id: 'upcoming', label: 'Upcoming' },
 ];
+
+const cfg = notices.popup || {};
 
 /* ─── component ─────────────────────────────────────────── */
 export default function AnnouncementPopup() {
@@ -65,8 +92,13 @@ export default function AnnouncementPopup() {
   const [tab,     setTab]     = useState('notice');
   const timerRef = useRef(null);
 
+  const live = (notices.notices || []).filter(isLive);
+  const upcoming = (notices.upcoming || []).filter(isLive);
+  const recent = (notices.recent || []).filter(isLive);
+
   useEffect(() => {
-    timerRef.current = setTimeout(() => setOpen(true), 900);
+    if (cfg.enabled === false) return undefined;
+    timerRef.current = setTimeout(() => setOpen(true), Math.max(0, Number(cfg.delaySeconds ?? 0.9)) * 1000);
     return () => clearTimeout(timerRef.current);
   }, []);
 
@@ -191,14 +223,14 @@ export default function AnnouncementPopup() {
                   cursor:'pointer', fontSize:'14px', transition:'all .2s',
                   display:'flex', alignItems:'center', justifyContent:'center',
                 }}
-              >✕</button>
+              ><X size={16} strokeWidth={2.4} aria-hidden="true" /></button>
               {/* eyebrow */}
               <p style={{
                 margin:'0 0 6px', fontSize:'12px', fontWeight:'600',
                 color:'#86620E', letterSpacing:'1.2px',
                 fontFamily:'Inter,sans-serif', textTransform:'uppercase',
               }}>
-                IEA Notice Board
+                {cfg.eyebrow || 'IEA Notice Board'}
               </p>
               {/* heading */}
               <h2 style={{
@@ -206,17 +238,19 @@ export default function AnnouncementPopup() {
                 fontSize:'clamp(20px,3.2vw,28px)', fontWeight:'700',
                 color:'#0A1F44', lineHeight:'1.2', letterSpacing:'-0.4px',
               }}>
-                We've Got Important<br/>
+                {cfg.heading || "We've Got Important"}<br/>
                 <span style={{
                   background:'linear-gradient(90deg,#D4A017,#A67C12)',
                   WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent',
-                }}>News For You 📢</span>
+                }}>{cfg.highlight || 'News For You'}</span>
+                <Megaphone size="0.85em" color="#D4A017" strokeWidth={2.2} aria-hidden="true"
+                  style={{ display:'inline-block', verticalAlign:'-0.08em', marginLeft:'0.3em' }} />
               </h2>
               <p style={{
                 margin:'0 0 22px', fontSize:'13px', color:'#64748B',
                 fontFamily:'Inter,sans-serif', lineHeight:'1.6',
               }}>
-                Stay up-to-date with the latest announcements, recent events &amp; upcoming activities at IEA.
+                {cfg.intro}
               </p>
 
               {/* ── TABS ── */}
@@ -258,11 +292,12 @@ export default function AnnouncementPopup() {
               {/* ── Notice tab ── */}
               {tab === 'notice' && (
                 <div key="notice" className="_tabContent">
+                  {live.length ? live.map((n) => <NoticeCard key={n.id} item={n} />) : (
                   <div style={{
                     textAlign:'center', padding:'28px 16px', borderRadius:'14px',
                     background:'#F8F9FB', border:'1px dashed #D5DBE5',
                   }}>
-                    <div style={{ fontSize:'26px', marginBottom:'8px' }}>📌</div>
+                    <Pin size={26} color="#86620E" strokeWidth={2} aria-hidden="true" style={{ margin:'0 auto 8px', display:'block' }} />
                     <p style={{ margin:'0 0 4px', fontSize:'14px', fontWeight:'700', color:'#0A1F44', fontFamily:'Poppins,sans-serif' }}>
                       No new notices right now
                     </p>
@@ -270,45 +305,51 @@ export default function AnnouncementPopup() {
                       Important announcements from IEA will appear here. Check back soon!
                     </p>
                   </div>
+                  )}
                 </div>
               )}
 
               {/* ── Recent Events tab ── */}
               {tab === 'results' && (
                 <div key="results" className="_tabContent">
-                  {RESULTS.map((r, i) => (
-                    <div key={i} className="_card" style={cardStyle}>
-                      <div style={{
-                        width:'40px', height:'40px', borderRadius:'10px', flexShrink:0,
-                        background:r.tagBg, display:'flex', alignItems:'center',
-                        justifyContent:'center',
-                      }}>
-                        <r.Icon color={r.iconColor} />
-                      </div>
-                      <div style={{ flex:1, minWidth:0 }}>
-                        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px', flexWrap:'wrap' }}>
-                          <p style={{ margin:'0 0 3px', fontSize:'13px', fontWeight:'700', color:'#0A1F44', fontFamily:'Poppins,sans-serif' }}>{r.title}</p>
-                          <span style={{
-                            fontSize:'10px', fontWeight:'700', color:r.tagColor,
-                            background:r.tagBg, borderRadius:'6px',
-                            padding:'2px 8px', whiteSpace:'nowrap', fontFamily:'Inter,sans-serif',
-                          }}>{r.tag}</span>
+                  {recent.map((r) => {
+                    const tone = TONES[r.tone] || TONES.navy;
+                    const Icon = ICONS[r.icon] || IconCheck;
+                    return (
+                      <div key={r.id} className="_card" style={cardStyle}>
+                        <div style={{
+                          width:'40px', height:'40px', borderRadius:'10px', flexShrink:0,
+                          background:tone.bg, display:'flex', alignItems:'center',
+                          justifyContent:'center',
+                        }}>
+                          <Icon color={tone.color} />
                         </div>
-                        <p style={{ margin:0, fontSize:'12px', color:'#64748B', fontFamily:'Inter,sans-serif', lineHeight:'1.5' }}>{r.desc}</p>
+                        <div style={{ flex:1, minWidth:0 }}>
+                          <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px', flexWrap:'wrap' }}>
+                            <p style={{ margin:'0 0 3px', fontSize:'13px', fontWeight:'700', color:'#0A1F44', fontFamily:'Poppins,sans-serif' }}>{r.title}</p>
+                            {r.tag && <span style={{
+                              fontSize:'10px', fontWeight:'700', color:tone.color,
+                              background:tone.bg, borderRadius:'6px',
+                              padding:'2px 8px', whiteSpace:'nowrap', fontFamily:'Inter,sans-serif',
+                            }}>{r.tag}</span>}
+                          </div>
+                          <p style={{ margin:0, fontSize:'12px', color:'#64748B', fontFamily:'Inter,sans-serif', lineHeight:'1.5' }}>{r.description}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
 
               {/* ── Upcoming tab ── */}
               {tab === 'upcoming' && (
                 <div key="upcoming" className="_tabContent">
+                  {upcoming.length ? upcoming.map((n) => <NoticeCard key={n.id} item={n} />) : (
                   <div style={{
                     textAlign:'center', padding:'28px 16px', borderRadius:'14px',
                     background:'#F8F9FB', border:'1px dashed #D5DBE5',
                   }}>
-                    <div style={{ fontSize:'26px', marginBottom:'8px' }}>📅</div>
+                    <CalendarDays size={26} color="#86620E" strokeWidth={2} aria-hidden="true" style={{ margin:'0 auto 8px', display:'block' }} />
                     <p style={{ margin:'0 0 4px', fontSize:'14px', fontWeight:'700', color:'#0A1F44', fontFamily:'Poppins,sans-serif' }}>
                       New events coming soon
                     </p>
@@ -316,6 +357,7 @@ export default function AnnouncementPopup() {
                       Upcoming workshops and activities will be announced here. Stay tuned!
                     </p>
                   </div>
+                  )}
                 </div>
               )}
             </div>

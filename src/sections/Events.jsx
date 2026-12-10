@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
-import { events } from '../data/events';
+import { events, eventPath, eventDateLabel } from '../data/events';
 import { useNavigate } from 'react-router-dom';
 
 const Events = () => {
@@ -32,10 +32,13 @@ const Events = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.4 } }
   };
 
+  // Gallery: the featured event first, the featured result last, recent others between.
+  const leadEvent = events.find(e => e.featured && e.category !== 'result');
+  const leadResult = events.find(e => e.featured && e.category === 'result');
   const galleryEvents = [
-    events.find(e => e.id === 6),
-    ...events.filter(e => e.id !== 6 && e.id !== 11).slice(0, 4),
-    events.find(e => e.id === 11)
+    leadEvent,
+    ...events.filter(e => e !== leadEvent && e !== leadResult).slice(0, 4),
+    leadResult
   ].filter(Boolean);
 
   return (
@@ -79,12 +82,7 @@ const Events = () => {
                         initial="hidden"
                         animate="visible"
                         exit={{ opacity: 0, height: 0, overflow: "hidden" }}
-                        onClick={() => {
-                          if (event.id === 6) navigate('/events/calligraphy');
-                          else if (event.id === 7) navigate('/events/calligraphy-competition');
-                          else if (event.id === 8) navigate('/events/trail-5-hike');
-                          else if (event.category === 'result') navigate(`/events/results/${event.id}`);
-                        }}
+                        onClick={() => navigate(eventPath(event))}
                         className="group flex gap-3 md:gap-4 items-start p-2 md:p-3 -mx-2 md:-mx-3 rounded-xl hover:bg-navy/5 active:bg-navy/5 transition-colors cursor-pointer"
                       >
                         {/* Thumbnail */}
@@ -97,13 +95,7 @@ const Events = () => {
                         <div className="min-w-0 flex-1">
                           <span className="text-gold-dark font-bold text-xs mb-1 md:mb-2 flex items-center">
                             <Calendar className="w-3 h-3 mr-1.5 inline" />
-                            {event.category === 'result' ? event.date : (isNaN(new Date(event.date).getTime()) 
-                              ? event.date 
-                              : new Date(event.date).toLocaleDateString('en-US', {
-                                  month: 'short',
-                                  day: 'numeric',
-                                  year: 'numeric'
-                                }))}
+                            {eventDateLabel(event)}
                           </span>
                           <h4 className="text-navy-dark font-heading font-bold text-[15px] leading-tight mb-1 group-hover:text-navy transition-colors line-clamp-1">
                             {event.title}
@@ -114,7 +106,7 @@ const Events = () => {
                             </div>
                           )}
                           <p className="text-gray-500 text-xs leading-relaxed line-clamp-2">
-                            {event.description}
+                            {event.summary}
                           </p>
                         </div>
                       </motion.div>
@@ -152,12 +144,7 @@ const Events = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
-                onClick={() => {
-                  if (event.id === 6) navigate('/events/calligraphy');
-                  else if (event.id === 7) navigate('/events/calligraphy-competition');
-                  else if (event.id === 8) navigate('/events/trail-5-hike');
-                  else if (event.category === 'result') navigate(`/events/results/${event.id}`);
-                }}
+                onClick={() => navigate(eventPath(event))}
                 className={`relative rounded-xl md:rounded-2xl overflow-hidden shadow-sm group cursor-pointer ${
                   idx === 0 || idx === 5 ? 'col-span-2 md:row-span-2 aspect-[16/10] md:aspect-square' : 'aspect-[4/3]'
                 }`}

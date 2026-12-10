@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { results } from '../data/results';
 import ResultCard from '../components/ResultCard';
 import { Trophy, Star, CheckCircle, GraduationCap, Users } from 'lucide-react';

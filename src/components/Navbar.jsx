@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
+import MotionArea from './MotionArea';
 import logo from '../assets/LOGO.jpeg';
 import { Menu, X, Home, Info, Award, Phone, BookOpen, ChevronRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -55,7 +56,7 @@ const Navbar = () => {
   const activeHash = isHome ? hash || '#home' : '';
 
   return (
-    <>
+    <MotionArea>
       <nav
         className={`fixed top-0 w-full z-40 transition-all duration-300 ${
           isSolid
@@ -206,7 +207,7 @@ const Navbar = () => {
           );
         })}
       </nav>
-    </>
+    </MotionArea>
   );
 };
 

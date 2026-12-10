@@ -1,6 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { courses } from '../data/courses';
+import { m as motion } from 'framer-motion';
+import { courses, coursePath } from '../data/courses';
 import { BookOpen, Users, Award, Monitor, Palette, PenTool, Globe, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -46,18 +46,13 @@ const Academics = () => {
           viewport={{ once: true, margin: "-50px" }}
         >
           {courses.map((course) => {
-            const IconComponent = iconMap[course.iconName] || BookOpen;
+            const IconComponent = iconMap[course.icon] || BookOpen;
             return (
               <motion.div 
                 key={course.id}
                 variants={itemVariants}
-                onClick={() => {
-                  if (course.id === 6) navigate('/courses/calligraphy');
-                  else if (course.id === 5) navigate('/courses/fine-arts');
-                  else if (course.id === 4) navigate('/courses/computer');
-                  else if (course.id === 7) navigate('/courses/english');
-                }}
-                className={`bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30 active:scale-[0.98] flex flex-col ${[4, 5, 6, 7].includes(course.id) ? 'cursor-pointer' : ''}`}
+                onClick={() => navigate(coursePath(course))}
+                className={`bg-white p-4 sm:p-6 md:p-8 rounded-2xl shadow-sm border border-gray-100 relative group overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2 hover:border-gold/30 active:scale-[0.98] flex flex-col cursor-pointer`}
               >
                 {/* Hover Glassmorphism Effect Background */}
                 <div className="absolute inset-0 bg-navy/5 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
@@ -73,11 +68,11 @@ const Academics = () => {
                     {course.name}
                   </h3>
                   <p className="text-gray-600 leading-relaxed text-xs sm:text-sm">
-                    {course.description}
+                    {course.tagline}
                   </p>
                 </div>
 
-                {[4, 5, 6, 7].includes(course.id) && (
+                {(
                   <span className="relative z-10 mt-3 md:mt-5 inline-flex items-center gap-1 text-xs md:text-sm font-semibold text-gold-dark">
                     View course
                     <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 transition-transform group-hover:translate-x-1" />

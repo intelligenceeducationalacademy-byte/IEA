@@ -1,7 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
-import { siteInfo } from '../data/siteInfo';
 
 const HomeTuition = () => {
   const bulletPoints = [

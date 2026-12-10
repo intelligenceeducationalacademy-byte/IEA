@@ -1,0 +1,208 @@
+{
+  "events": [
+    {
+      "id": "calligraphy",
+      "category": "workshop",
+      "title": "Calligraphy Workshop",
+      "pageTitle": "Calligraphy Masterclass",
+      "subtitle": "14 August Special",
+      "date": "2026-08-14",
+      "dateLabel": "",
+      "location": "IEA Campus",
+      "audience": "Open to All Grades",
+      "image": "/uploads/caligraphy-workshop-1-4bd06143.webp",
+      "featured": true,
+      "summary": "Learn the art of beautiful writing in our interactive workshop.",
+      "aboutTitle": "About The Event",
+      "body": [
+        "Our calligraphy sessions have always been a cornerstone of artistic expression at the Intelligence Educational Academy. These specialized workshops are designed to help students master the timeless art of beautiful handwriting, enhancing both their focus and their creative abilities.",
+        "We recently hosted two major calligraphy events. The first was our special **14 August Calligraphy Session**, celebrating Independence Day through patriotic artistic expression. The second was our advanced **Calligraphy Workshop 2**, where students dove deeper into complex strokes and professional techniques."
+      ],
+      "media": [
+        {
+          "type": "video",
+          "src": "/uploads/videos/14-august-ed7a6d41.mp4",
+          "title": "14 August Independence Session",
+          "poster": "/uploads/caligraphy-workshop-1-4bd06143.webp"
+        },
+        {
+          "type": "video",
+          "src": "/uploads/videos/caligraphy-0cc1eb62.mp4",
+          "title": "Calligraphy Workshop Part 2",
+          "poster": ""
+        }
+      ],
+      "ctaTitle": "Want to Join?",
+      "ctaText": "We frequently host creative workshops to develop our students' extracurricular skills. Enroll today to be part of our next big event!",
+      "seo": {
+        "title": "Calligraphy Masterclass Workshop | Intelligence Educational Academy | Rawalpindi",
+        "description": "Watch highlights from the Calligraphy Masterclass Workshop hosted by Intelligence Educational Academy, Rawalpindi — celebrating creativity and the art of beautiful writing.",
+        "keywords": "calligraphy workshop Rawalpindi, IEA calligraphy event, calligraphy masterclass, Intelligence Educational Academy events"
+      }
+    },
+    {
+      "id": "calligraphy-competition",
+      "category": "workshop",
+      "title": "Calligraphy Competition",
+      "pageTitle": "Calligraphy Competition",
+      "subtitle": "",
+      "date": "2026-08-22",
+      "dateLabel": "",
+      "location": "IEA Campus",
+      "audience": "All Grades",
+      "image": "/uploads/caligraphy-workshop-1-4bd06143.webp",
+      "featured": false,
+      "summary": "Watch our students showcase their calligraphy skills in our latest competition.",
+      "aboutTitle": "About The Competition",
+      "body": [
+        "Following the massive success of our workshops, we hosted an exciting Calligraphy Competition where students put their newfound skills to the test. The event was filled with creativity, focus, and a deep appreciation for the art of beautiful writing.",
+        "Watch the highlights of the competition below and witness the incredible talent displayed by our students!"
+      ],
+      "media": [
+        {
+          "type": "video",
+          "src": "/uploads/videos/calligraphy2-79145297.mp4",
+          "title": "Competition Highlights",
+          "poster": "/uploads/caligraphy-workshop-1-4bd06143.webp"
+        }
+      ],
+      "ctaTitle": "Want to Join?",
+      "ctaText": "We frequently host creative competitions and workshops to develop our students' extracurricular skills. Enroll today to be part of our next big event!",
+      "seo": {
+        "title": "Calligraphy Competition | Intelligence Educational Academy | Rawalpindi",
+        "description": "Highlights from the Calligraphy Competition hosted by Intelligence Educational Academy, Rawalpindi — showcasing student talent and the beauty of handwritten art.",
+        "keywords": "calligraphy competition Rawalpindi, IEA competition, student calligraphy event, Intelligence Educational Academy competition"
+      }
+    },
+    {
+      "id": "trail-5-hike",
+      "category": "activity",
+      "title": "Trail 5 Hiking Trip",
+      "pageTitle": "Trail 5 Hiking Trip",
+      "subtitle": "Grade 9-12 Boys",
+      "date": "2025-11-01",
+      "dateLabel": "",
+      "location": "Trail 5, Islamabad",
+      "audience": "Boys (Grade 9-12)",
+      "image": "/uploads/trip1-8034bf40.webp",
+      "featured": false,
+      "summary": "An adventurous hiking trip to Trail 5 Islamabad to build teamwork and stamina.",
+      "aboutTitle": "About The Trip",
+      "body": [
+        "At Intelligence Educational Academy, we believe that education extends far beyond the four walls of a classroom. Our physical activity programs are designed to build resilience, teamwork, and a strong sense of camaraderie among our students. On November 1, 2025, we organized an exhilarating hiking expedition to the famous Trail 5 in the beautiful Margalla Hills of Islamabad, exclusively for our senior boys from Grades 9 to 12.",
+        "Trail 5 is known for its scenic beauty, refreshing freshwater streams, and moderately challenging terrain, making it the perfect outdoor adventure. The students showed incredible stamina and enthusiasm as they navigated the rocky paths, surrounded by lush greenery and the peaceful sounds of nature. It was a day filled with laughter, shared challenges, and unforgettable memories that strengthened their bonds as peers."
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/uploads/hike-21979a0b.webp",
+          "title": "Highlights from the Hike",
+          "poster": ""
+        }
+      ],
+      "ctaTitle": "Upcoming Trips",
+      "ctaText": "We regularly organize outdoor activities to promote physical fitness and leadership. Be sure to enroll so you don't miss our next adventure!",
+      "seo": {
+        "title": "Trail 5 Hike Trip | Intelligence Educational Academy | Rawalpindi",
+        "description": "Relive the IEA Trail 5 Hike adventure — a memorable student trip organized by Intelligence Educational Academy, Rawalpindi, promoting teamwork and outdoor learning.",
+        "keywords": "Trail 5 hike Rawalpindi, IEA student trip, school hike Rawalpindi, Intelligence Educational Academy events, outdoor learning"
+      }
+    },
+    {
+      "id": "11",
+      "category": "result",
+      "title": "SSC Results 2026",
+      "pageTitle": "",
+      "subtitle": "",
+      "date": "2026-07-01",
+      "dateLabel": "July 2026",
+      "location": "",
+      "audience": "",
+      "image": "/uploads/2026result-b527b772.jpg",
+      "featured": true,
+      "summary": "Outstanding performance by our students in the 2026 SSC Board Examinations.",
+      "aboutTitle": "",
+      "body": [],
+      "media": [],
+      "ctaTitle": "",
+      "ctaText": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    },
+    {
+      "id": "12",
+      "category": "result",
+      "title": "HSSC-1 Results 2025",
+      "pageTitle": "",
+      "subtitle": "",
+      "date": "2025-07-01",
+      "dateLabel": "July 2025",
+      "location": "",
+      "audience": "",
+      "image": "/uploads/2025-hssc1-39541c8d.jpg",
+      "featured": false,
+      "summary": "Exceptional achievements in the HSSC-1 Board Examinations of 2025.",
+      "aboutTitle": "",
+      "body": [],
+      "media": [],
+      "ctaTitle": "",
+      "ctaText": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    },
+    {
+      "id": "13",
+      "category": "result",
+      "title": "SSC-1 Results 2023-24",
+      "pageTitle": "",
+      "subtitle": "",
+      "date": "2024-07-01",
+      "dateLabel": "July 2023/24",
+      "location": "",
+      "audience": "",
+      "image": "/uploads/23-24-ssc1-81b61bd8.jpg",
+      "featured": false,
+      "summary": "Stellar results secured by the SSC-1 batch for the academic year 2023-24.",
+      "aboutTitle": "",
+      "body": [],
+      "media": [],
+      "ctaTitle": "",
+      "ctaText": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    },
+    {
+      "id": "14",
+      "category": "result",
+      "title": "SSC-2 Results 2023-24",
+      "pageTitle": "",
+      "subtitle": "",
+      "date": "2024-07-02",
+      "dateLabel": "July 2023/24",
+      "location": "",
+      "audience": "",
+      "image": "/uploads/23-24-ssc2-30065fe7.jpg",
+      "featured": false,
+      "summary": "Brilliant performance by the SSC-2 batch in their final board exams.",
+      "aboutTitle": "",
+      "body": [],
+      "media": [],
+      "ctaTitle": "",
+      "ctaText": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  ]
+}

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Target, Lightbulb, ChevronRight, Quote } from 'lucide-react';
 import { aboutData } from '../data/about';
-import studentsStudyingImg from '../assets/students_studying.jpg';
 
 const About = () => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -74,7 +73,7 @@ const About = () => {
 
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
               <img
-                src={studentsStudyingImg}
+                src={aboutData.image}
                 alt="Pakistani Students studying"
                 loading="lazy"
                 className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
