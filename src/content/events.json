@@ -1,6 +1,45 @@
 {
   "events": [
     {
+      "id": "trip-to-muree",
+      "category": "activity",
+      "title": "Recreational Trip To Muree",
+      "pageTitle": "Recreational Trip To Muree",
+      "subtitle": "For (Grade 7-12)",
+      "date": "2026-12-05",
+      "dateLabel": "",
+      "location": "Muree",
+      "audience": "Boys (Grade 7-12)",
+      "image": "/uploads/recreational-trip-muree-2026-e588a6d63d.webp",
+      "featured": false,
+      "summary": "A memorable winter trip in the mountains of Muree with rain and snowfall.",
+      "aboutTitle": "About the Trip",
+      "body": [
+        "This winter, Intelligence Educational Academy took its students on a trip to Murree to enjoy the snowfall. On 5-Dec-2026, students from Grade 7-12 spent the day in the snow-covered hills. They played in the snow, walked along Mall Road to the Kashmir point and enjoyed the cold weather together. It was a fun, memorable day that brought our students closer as friends and classmates."
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "/uploads/muree-trip-2026-picture-f480cb97b3.webp",
+          "title": "Highlights",
+          "poster": ""
+        },
+        {
+          "type": "video",
+          "src": "https://res.cloudinary.com/xb6m7ueb/video/upload/v1796986940/iea-videos/gaf7nelshmsboecv9opz.mp4",
+          "title": "Trip Highlights",
+          "poster": "/uploads/whatsapp-image-2026-12-10-at-2-55-26-pm-f66751b827.webp"
+        }
+      ],
+      "ctaTitle": "Upcoming Trips",
+      "ctaText": "We organize outdoor activities to promote physical fitness and leadership. Be sure to enroll so you don't miss our next adventure!",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    },
+    {
       "id": "calligraphy",
       "category": "workshop",
       "title": "Calligraphy Workshop",
