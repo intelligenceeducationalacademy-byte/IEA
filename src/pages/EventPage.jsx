@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { events, eventDateLabel } from '../data/events';
@@ -6,14 +6,21 @@ import SEOHead from '../components/SEOHead';
 import { breadcrumbs, event as eventLd, snippet } from '../seo/structuredData';
 import RichText from '../components/RichText';
 import VideoPlayer from '../components/VideoPlayer';
+import FitImage from '../components/FitImage';
 import NotFound from './NotFound';
 
 const CATEGORY_LABEL = { workshop: 'Workshop', activity: 'Activity', competition: 'Competition', result: 'Result' };
 
 const Media = ({ item, dark, fallbackPoster }) => {
-  const frame = dark
-    ? 'rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 bg-black aspect-video'
-    : 'rounded-2xl overflow-hidden shadow-xl border border-gray-100 bg-black aspect-video';
+  // Photo frames start 16:9 (so the space is reserved) and take the photo's real shape once it loads.
+  const [ratio, setRatio] = useState(null);
+  const imgRef = useRef(null);
+  const measure = (i) => { if (i && i.complete && i.naturalWidth && i.naturalHeight) setRatio(i.naturalWidth / i.naturalHeight); };
+  useEffect(() => { measure(imgRef.current); }, []); // already loaded before React took over (cached photo)
+  // Videos use a 16:9 frame; photos take their own shape, so nothing is cut off.
+  const frame = (dark
+    ? 'rounded-xl md:rounded-2xl overflow-hidden shadow-2xl border-2 border-white/10 bg-black'
+    : 'rounded-2xl overflow-hidden shadow-xl border border-gray-100 bg-black') + (item.type === 'video' ? ' aspect-video' : '');
   return (
     <section className={dark
       ? 'bg-navy rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl text-white'
@@ -28,7 +35,10 @@ const Media = ({ item, dark, fallbackPoster }) => {
         {item.type === 'video' ? (
           <VideoPlayer src={item.src} poster={item.poster} fallbackPoster={fallbackPoster} title={item.title} />
         ) : (
-          <img src={item.src} alt={item.title || ''} title={item.title || ''} loading="lazy" className="w-full h-full object-cover" />
+          <img ref={imgRef} src={item.src} alt={item.title || ''} title={item.title || ''} loading="lazy"
+            onLoad={(e) => measure(e.currentTarget)}
+            style={{ aspectRatio: ratio || 16 / 9 }}
+            className="block w-full h-auto max-h-[85vh] object-contain mx-auto" />
         )}
       </div>
     </section>
@@ -68,7 +78,7 @@ const EventPage = () => {
 
         <div className="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden mb-8 md:mb-16">
           <div className="h-80 md:h-96 w-full relative">
-            {event.image && <img src={event.image} alt={title} title={title} fetchPriority="high" className="w-full h-full object-cover object-center" />}
+            <FitImage src={event.image} alt={title} title={title} loading="eager" fetchPriority="high" />
             <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-transparent flex items-end">
               <div className="p-5 sm:p-8 md:p-12 text-white w-full">
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">

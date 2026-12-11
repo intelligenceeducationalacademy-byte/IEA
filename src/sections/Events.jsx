@@ -3,6 +3,7 @@ import { m as motion, AnimatePresence } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { events, eventPath, eventDateLabel } from '../data/events';
 import { useNavigate } from 'react-router-dom';
+import FitImage from '../components/FitImage';
 
 const Events = () => {
   const navigate = useNavigate();
@@ -87,7 +88,7 @@ const Events = () => {
                       >
                         {/* Thumbnail */}
                         <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 rounded-lg overflow-hidden relative shadow-sm">
-                          <img src={event.image} alt={event.title} title={event.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                          <FitImage src={event.image} alt={event.title} title={event.title} className="group-hover:scale-110 transition-transform duration-500" />
                           <div className="absolute inset-0 bg-navy/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                         </div>
                         
@@ -149,7 +150,7 @@ const Events = () => {
                   idx === 0 || idx === 5 ? 'col-span-2 md:row-span-2 aspect-[16/10] md:aspect-square' : 'aspect-[4/3]'
                 }`}
               >
-                <img src={event.image} alt={event.title} title={event.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <FitImage src={event.image} alt={event.title} title={event.title} className="transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/80 via-navy/10 to-transparent lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2.5 md:p-4">
                   <span className="text-white font-medium text-xs md:text-sm line-clamp-1 lg:translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300">
                     {event.title}
