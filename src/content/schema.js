@@ -1,9 +1,9 @@
 // Rules for every editable content file. Used by the server before saving (api/content.js)
 // and by the admin panel to show problems before you press Save.
 // validate(name, data) -> { value, errors }: value keeps only known fields, trimmed and typed.
+import { isVideoLink } from './video.js';
 
 const IMAGE = /^(\/uploads\/[a-z0-9][a-z0-9._-]*(\/[a-z0-9][a-z0-9._-]*)*\.(webp|jpe?g|png)|https:\/\/[^\s"'<>]+)$/i;
-const VIDEO = /^\/uploads\/videos\/[a-z0-9][a-z0-9._-]*\.mp4$/i;
 const LINK = /^(https:\/\/[^\s"'<>]+|\/(?!\/)[^\s"'<>]*)$/;
 const HTTPS = /^https:\/\/[^\s"'<>]+$/;
 const WHATSAPP = /^https:\/\/(wa\.me|api\.whatsapp\.com)\/[^\s"'<>]*$/;
@@ -202,8 +202,8 @@ export function validate(name, data) {
   // Video items must point at an uploaded .mp4; image items at an image.
   if (name === 'events') {
     value.events.forEach((e, i) => e.media.forEach((m, j) => {
-      const ok = m.type === 'video' ? VIDEO.test(m.src) : IMAGE.test(m.src);
-      if (!ok) errors.push({ path: `events[${i}].media[${j}].src`, message: m.type === 'video' ? 'must be an uploaded .mp4 video' : 'must be an image' });
+      const ok = m.type === 'video' ? isVideoLink(m.src) : IMAGE.test(m.src);
+      if (!ok) errors.push({ path: `events[${i}].media[${j}].src`, message: m.type === 'video' ? 'must be an uploaded video (this site or Cloudinary)' : 'must be an image' });
     }));
   }
   return { value, errors };

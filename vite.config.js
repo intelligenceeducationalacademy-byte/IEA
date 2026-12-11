@@ -11,7 +11,7 @@ import { pathToFileURL } from 'node:url'
 function adminApi() {
   const setup = (mode, load) => (server) => {
     const env = loadEnv(mode, process.cwd(), '')
-    for (const key of ['ADMIN_PASSWORD_HASH', 'SESSION_SECRET', 'GITHUB_TOKEN', 'GITHUB_REPO', 'GITHUB_BRANCH']) {
+    for (const key of ['ADMIN_PASSWORD_HASH', 'SESSION_SECRET', 'GITHUB_TOKEN', 'GITHUB_REPO', 'GITHUB_BRANCH', 'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET']) {
       if (env[key]) process.env[key] = env[key]
     }
     process.env.IEA_CONTENT_STORE = env.GITHUB_TOKEN ? 'github' : 'local'

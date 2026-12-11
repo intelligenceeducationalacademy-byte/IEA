@@ -34,7 +34,35 @@ export const api = {
   load: () => call('GET', '/api/content'),
   save: (files, versions, uploads) => call('POST', '/api/content', { files, versions, uploads }),
   upload: (name, data) => call('POST', '/api/upload', { name, data }),
+  videoSign: () => call('POST', '/api/video-sign', {}),
 };
+
+// Sends a video straight from the browser to Cloudinary (too big to pass through our server).
+// The server only hands out a short-lived signature. Resolves with the video's https link.
+export const VIDEO_MAX_MB = 100;
+export async function uploadVideo(file, onProgress) {
+  if (!/^video\/(mp4|quicktime|webm)$/.test(file.type)) throw new Error('Please choose an MP4, MOV or WebM video.');
+  if (file.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error(`That video is over ${VIDEO_MAX_MB} MB. Shorten it or lower its quality first.`);
+  const sign = await api.videoSign();
+  const form = new FormData();
+  form.append('file', file);
+  for (const k of ['api_key', 'timestamp', 'signature', 'folder', 'allowed_formats']) {
+    form.append(k, String(k === 'api_key' ? sign.apiKey : sign[k]));
+  }
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `https://api.cloudinary.com/v1_1/${encodeURIComponent(sign.cloudName)}/video/upload`);
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress?.(Math.round((e.loaded / e.total) * 100)); };
+    xhr.onerror = () => reject(new Error('Upload failed. Check your internet and try again.'));
+    xhr.onload = () => {
+      let data = null;
+      try { data = JSON.parse(xhr.responseText); } catch { /* not JSON */ }
+      if (xhr.status >= 200 && xhr.status < 300 && data?.secure_url) resolve(data.secure_url);
+      else reject(new Error(data?.error?.message ? `Cloudinary: ${data.error.message}` : `Upload failed (${xhr.status})`));
+    };
+    xhr.send(form);
+  });
+}
 
 // Shrinks a photo in the browser before upload: max 1600px wide, WebP, ~80% quality.
 // Phone photos (5–10 MB) become ~150–400 KB, so pages stay fast.

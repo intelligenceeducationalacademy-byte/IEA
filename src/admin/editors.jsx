@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { CHOICES } from '../content/schema';
-import { AddBtn, Area, DateInput, Field, Grid, IconBtn, ImageInput, ListEditor, NumberInput, Section, Select, StringList, Text, Toggle } from './fields';
+import { AddBtn, Area, DateInput, Field, Grid, IconBtn, ImageInput, ListEditor, NumberInput, Section, Select, StringList, Text, Toggle, VideoInput } from './fields';
 import { slugify, todayISO, uid } from './api';
 
 // field(obj, setObj)('key') -> (value) => setObj({ ...obj, key: value })
@@ -160,10 +160,8 @@ function MediaList({ items = [], onChange, path, videos }) {
                 </Grid>
                 {m.type === 'video' ? (
                   <>
-                    <Select label="Video" value={m.src} onChange={mf('src')} path={`${p}.src`}
-                      options={[{ value: '', label: 'Choose a video…' }, ...videos.map((v) => ({ value: v, label: v.replace('/uploads/videos/', '') }))]}
-                      hint="Videos are too big to upload here. Ask your developer to add new .mp4 files to public/uploads/videos." />
-                    <ImageInput label="Cover picture (optional)" value={m.poster} onChange={mf('poster')} path={`${p}.poster`} nameHint="poster" />
+                    <VideoInput label="Video" value={m.src} onChange={mf('src')} path={`${p}.src`} siteVideos={videos} />
+                    <ImageInput label="Cover picture (optional: Cloudinary videos get one automatically)" value={m.poster} onChange={mf('poster')} path={`${p}.poster`} nameHint="poster" />
                   </>
                 ) : (
                   <ImageInput label="Photo" required value={m.src} onChange={mf('src')} path={`${p}.src`} nameHint="gallery" />

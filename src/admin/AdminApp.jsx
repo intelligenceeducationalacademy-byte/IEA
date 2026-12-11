@@ -191,7 +191,7 @@ function Panel({ expiresAt, onSession, onLoggedOut }) {
 
   const previews = useMemo(() => Object.fromEntries(uploads.map((u) => [u.path, u.url])), [uploads]);
   const videos = useMemo(() => {
-    const all = [...(state?.saved.events?.events || []), ...(state?.draft.events?.events || [])].flatMap((e) => (e.media || []).filter((m) => m.type === 'video' && m.src).map((m) => m.src));
+    const all = [...(state?.saved.events?.events || []), ...(state?.draft.events?.events || [])].flatMap((e) => (e.media || []).filter((m) => m.type === 'video' && m.src?.startsWith('/uploads/videos/')).map((m) => m.src));
     return [...new Set(all)];
   }, [state]);
   const ctx = useMemo(() => ({ previews, errors, addUpload: (u) => setUploads((list) => [...list.filter((x) => x.path !== u.path), u]) }), [previews, errors]);

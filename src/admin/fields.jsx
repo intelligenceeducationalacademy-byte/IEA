@@ -1,6 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, ChevronDown, Copy, ImagePlus, Loader2, Plus, Trash2, X, AlertCircle } from 'lucide-react';
-import { api, prepareImage } from './api';
+import { api, prepareImage, uploadVideo, VIDEO_MAX_MB } from './api';
 import { useAdmin, useError, useHasErrorUnder } from './context';
 
 const inputCls = (err) =>
@@ -180,6 +180,62 @@ export function ImageInput({ label, value, onChange, hint, path, required, nameH
           {!showUrl && value && <p className="truncate text-xs text-gray-500" title={value}>{value}</p>}
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={pick} />
         </div>
+      </div>
+    </Field>
+  );
+}
+
+// ---- video picker: uploads to Cloudinary, or picks a video already on the site ------------
+export function VideoInput({ label, value, onChange, path, siteVideos = [] }) {
+  const error = useError(path);
+  const input = useRef(null);
+  const [progress, setProgress] = useState(null);
+  const [problem, setProblem] = useState('');
+  const [showUrl, setShowUrl] = useState(false);
+  const busy = progress !== null;
+
+  async function pick(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setProblem('');
+    setProgress(0);
+    try {
+      onChange(await uploadVideo(file, setProgress));
+    } catch (err) {
+      setProblem(err.message || 'Upload failed');
+    } finally {
+      setProgress(null);
+    }
+  }
+
+  const options = [{ value: '', label: 'Or choose a video already on the site…' }, ...siteVideos.map((v) => ({ value: v, label: v.replace('/uploads/videos/', '') }))];
+  return (
+    <Field label={label} error={error || problem} hint={`MP4, MOV or WebM up to ${VIDEO_MAX_MB} MB. It is stored on Cloudinary and only downloads when a visitor taps play.`}>
+      <div className={`space-y-2 rounded-xl border border-dashed p-3 ${error ? 'border-red-400' : 'border-gray-300'}`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" disabled={busy} onClick={() => input.current?.click()}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-sm font-semibold text-white hover:bg-navy-light disabled:opacity-60">
+            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+            {busy ? `Uploading… ${progress}%` : value ? 'Replace video' : 'Upload video'}
+          </button>
+          <button type="button" onClick={() => setShowUrl((s) => !s)} className="px-1 text-xs font-medium text-gray-500 underline-offset-2 hover:underline">
+            {showUrl ? 'Hide link' : 'Paste a Cloudinary link'}
+          </button>
+          <input ref={input} type="file" accept="video/mp4,video/quicktime,video/webm" className="hidden" onChange={pick} />
+        </div>
+        {busy && (
+          <div className="h-2 overflow-hidden rounded-full bg-gray-200" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="h-full bg-emerald-600 transition-all" style={{ width: `${progress}%` }} />
+          </div>
+        )}
+        {siteVideos.length > 0 && (
+          <select value={siteVideos.includes(value) ? value : ''} onChange={(e) => e.target.value && onChange(e.target.value)} className={inputCls(false)} aria-label="Videos already on the site">
+            {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        )}
+        {showUrl && <input value={value || ''} onChange={(e) => onChange(e.target.value.trim())} placeholder="https://res.cloudinary.com/…/video/upload/….mp4" className={inputCls(error)} aria-label={`${label} link`} />}
+        {value && !showUrl && <p className="truncate text-xs text-gray-500" title={value}>{value}</p>}
       </div>
     </Field>
   );

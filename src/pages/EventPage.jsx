@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { events, eventDateLabel } from '../data/events';
 import SEOHead from '../components/SEOHead';
 import RichText from '../components/RichText';
+import VideoPlayer from '../components/VideoPlayer';
 import NotFound from './NotFound';
 
 const SITE = 'https://study-at-iea.vercel.app';
@@ -25,10 +26,7 @@ const Media = ({ item, dark, fallbackPoster }) => {
       )}
       <div className={frame}>
         {item.type === 'video' ? (
-          <video controls preload="metadata" className="w-full h-full object-contain" poster={item.poster || fallbackPoster || undefined}>
-            <source src={item.src} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <VideoPlayer src={item.src} poster={item.poster} fallbackPoster={fallbackPoster} title={item.title} />
         ) : (
           <img src={item.src} alt={item.title || ''} loading="lazy" className="w-full h-full object-cover" />
         )}
