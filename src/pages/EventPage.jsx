@@ -26,8 +26,7 @@ const Media = ({ item, dark, fallbackPoster }) => {
       ? 'bg-navy rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-xl text-white'
       : 'bg-white rounded-2xl md:rounded-3xl p-4 sm:p-6 md:p-8 shadow-sm border border-gray-100'}>
       {item.title && (
-        <h3 className={`text-lg md:text-2xl font-heading font-bold mb-4 md:mb-6 flex items-center ${dark ? 'text-gold' : 'text-navy-dark'}`}>
-          <span className={`w-6 md:w-8 h-1 rounded-full mr-3 shrink-0 ${dark ? 'bg-gold' : 'bg-navy'}`}></span>
+        <h3 className={`text-lg md:text-2xl font-heading font-bold mb-4 md:mb-6 ${dark ? 'text-gold' : 'text-navy-dark'}`}>
           {item.title}
         </h3>
       )}
