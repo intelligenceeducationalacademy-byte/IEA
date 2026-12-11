@@ -2,6 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { m as motion } from 'framer-motion';
 import { siteInfo } from '../data/siteInfo';
 
+// Results poster (896×1200). The original file is served unchanged; the 480px copy is for screens that don't need more.
+const HERO_FULL = '/uploads/hero-results-896-5c153127.webp';
+const HERO_SMALL = '/uploads/hero-results-480-c3e4c3d0.webp';
+// Same srcset and sizes on the poster and its blurred background, so the browser downloads one file.
+const HERO_SRCSET = `${HERO_SMALL} 480w, ${HERO_FULL} 896w`;
+const HERO_SIZES = '(min-width: 1024px) 28rem, (min-width: 448px) 26rem, calc(100vw - 2rem)';
+const HERO_ALT = '100% HSSC 2026 result at Intelligence Educational Academy, Rawalpindi: top students with roll numbers and marks';
+
 const useTypewriter = (text, speed = 80) => {
   const [displayedText, setDisplayedText] = useState('');
   
@@ -40,7 +48,7 @@ const TypewriterText = ({ text, speed = 80 }) => {
         </span>
       ))}
       {typedText.length < text.length && (
-        <span className="w-1 h-7 sm:h-9 md:h-11 lg:h-14 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
+        <span className="w-1 h-7 sm:h-9 md:h-11 lg:h-10 xl:h-11 bg-gold animate-pulse ml-2 inline-block align-middle"></span>
       )}
     </>
   );
@@ -64,27 +72,24 @@ const Hero = () => {
   return (
     <section 
       id="home" 
-      className="relative min-h-[88svh] lg:min-h-screen flex items-center pt-24 lg:pt-20 pb-14 lg:pb-0 overflow-hidden"
+      className="relative min-h-[88svh] lg:min-h-screen flex items-center pt-24 lg:pt-24 pb-14 lg:pb-12 overflow-hidden"
     >
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="/uploads/classroom-hero-1080-b50d778f.webp"
-          srcSet="/uploads/classroom-hero-640-a3cd8a7c.webp 640w, /uploads/classroom-hero-1080-b50d778f.webp 1080w, /uploads/classroom-hero-1600-5500f7a8.webp 1600w"
-          sizes="100vw"
-          width="1600"
-          height="1067"
-          alt="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi" title="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi"
-          fetchPriority="high"
-          className="w-full h-full object-cover"
+      {/* Background: the site's navy, with a soft blurred copy of the poster and a gold glow so the two blend */}
+      <div className="absolute inset-0 z-0 bg-navy-dark" aria-hidden="true">
+        <img
+          src={HERO_FULL}
+          srcSet={HERO_SRCSET}
+          sizes={HERO_SIZES}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 select-none pointer-events-none"
         />
-        {/* Navy gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-navy-dark/95 via-navy/85 to-navy-dark/80 sm:to-navy-light/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-navy-dark/95 via-navy-dark/80 to-navy/70"></div>
+        <div className="absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <motion.div 
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-[minmax(0,1fr)_auto] items-center gap-10 lg:gap-14">
+        <motion.div
           className="max-w-4xl"
           variants={containerVariants}
           initial="hidden"
@@ -99,7 +104,7 @@ const Hero = () => {
           
           {/* Headline */}
           <motion.div variants={itemVariants}>
-            <h1 className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-4 md:mb-6 min-h-[1.2em]" aria-label={siteInfo.tagline}>
+            <h1 className="text-[1.75rem] leading-[1.2] sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-5xl font-display font-bold tracking-tight text-white mb-4 md:mb-6 min-h-[1.2em]" aria-label={siteInfo.tagline}>
               <span aria-hidden="true"><TypewriterText text={siteInfo.tagline} speed={80} /></span>
             </h1>
           </motion.div>
@@ -127,6 +132,25 @@ const Hero = () => {
             </a>
           </motion.div>
         </motion.div>
+
+        {/* Results poster: always shown whole (never cropped), sized to fit the screen */}
+        <figure
+          className="relative mx-auto w-full max-w-[26rem] lg:w-[min(28rem,calc((100svh_-_9rem)_*_0.7467))] lg:max-w-none"
+        >
+          <div className="absolute -inset-3 rounded-[1.75rem] bg-gold/25 blur-2xl" aria-hidden="true"></div>
+          <img
+            src={HERO_FULL}
+            srcSet={HERO_SRCSET}
+            sizes={HERO_SIZES}
+            width="896"
+            height="1200"
+            alt={HERO_ALT}
+            title={HERO_ALT}
+            fetchPriority="high"
+            decoding="async"
+            className="relative block w-full h-auto rounded-2xl ring-1 ring-gold/40 shadow-2xl shadow-black/50"
+          />
+        </figure>
       </div>
     </section>
   );
