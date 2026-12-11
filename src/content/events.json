@@ -80,40 +80,6 @@
       }
     },
     {
-      "id": "calligraphy-competition",
-      "category": "workshop",
-      "title": "Calligraphy Competition",
-      "pageTitle": "Calligraphy Competition",
-      "subtitle": "",
-      "date": "2026-08-22",
-      "dateLabel": "",
-      "location": "IEA Campus",
-      "audience": "All Grades",
-      "image": "/uploads/caligraphy-workshop-1-4bd06143.webp",
-      "featured": false,
-      "summary": "Watch our students showcase their calligraphy skills in our latest competition.",
-      "aboutTitle": "About The Competition",
-      "body": [
-        "Following the massive success of our workshops, we hosted an exciting Calligraphy Competition where students put their newfound skills to the test. The event was filled with creativity, focus, and a deep appreciation for the art of beautiful writing.",
-        "Watch the highlights of the competition below and witness the incredible talent displayed by our students!"
-      ],
-      "media": [
-        {
-          "type": "video",
-          "src": "/uploads/videos/calligraphy2-79145297.mp4",
-          "title": "Competition Highlights",
-          "poster": "/uploads/caligraphy-workshop-1-4bd06143.webp"
-        }
-      ],
-      "ctaTitle": "Want to Join?",
-      "ctaText": "We frequently host creative competitions and workshops to develop our students' extracurricular skills. Enroll today to be part of our next big event!",
-      "seo": {
-        "title": "Calligraphy Competition | Intelligence Educational Academy | Rawalpindi",
-        "description": "Highlights from the Calligraphy Competition hosted by Intelligence Educational Academy, Rawalpindi — showcasing student talent and the beauty of handwritten art.",
-        "keywords": "calligraphy competition Rawalpindi, IEA competition, student calligraphy event, Intelligence Educational Academy competition"
-      }
-    },
-    {
       "id": "trail-5-hike",
       "category": "activity",
       "title": "Trail 5 Hiking Trip",
