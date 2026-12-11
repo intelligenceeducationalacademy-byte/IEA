@@ -17,38 +17,38 @@ const TikTok = ({ size = 24, className = "" }) => (
 
 const Contact = () => {
   const [formStatus, setFormStatus] = useState(null);
+  const [errorText, setErrorText] = useState('');
 
-  const handleSubmit = (e) => {
+  // The server (api/contact.js) emails the message to the academy.
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (formStatus === 'submitting') return;
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
     setFormStatus('submitting');
-    
-    const formData = new FormData(e.target);
-    const name = formData.get('name');
-    const contactInfo = formData.get('contact');
-    const message = formData.get('message');
-
-    // Format the message
-    const text = `*New Message from Website*
-*Name:* ${name}
-*Contact:* ${contactInfo}
-*Message:* ${message}`;
-
-    // Append text to the existing WhatsApp link
-    let whatsappUrl = siteInfo.socialLinks.whatsapp;
-    if (whatsappUrl.includes('?')) {
-      whatsappUrl += `&text=${encodeURIComponent(text)}`;
-    } else {
-      whatsappUrl += `?text=${encodeURIComponent(text)}`;
+    let ok = false;
+    let error = '';
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-IEA-Admin': '1' },
+        body: JSON.stringify({ name: data.name, contact: data.contact, message: data.message, website: data.website }),
+      });
+      const j = await r.json().catch(() => null);
+      ok = r.ok && j?.ok;
+      error = j?.error || '';
+    } catch {
+      error = 'No internet connection. Please try again.';
     }
-
-    // Open WhatsApp in a new tab
-    window.open(whatsappUrl, '_blank');
-    
-    // Show success message and reset form
-    setFormStatus('success');
-    e.target.reset();
-
-    setTimeout(() => setFormStatus(null), 5000); // clear toast after 5s
+    if (ok) {
+      form.reset();
+      setFormStatus('success');
+      setTimeout(() => setFormStatus((s) => (s === 'success' ? null : s)), 6000);
+    } else {
+      setErrorText(error || 'Failed to send. Please try again later.');
+      setFormStatus('error');
+      setTimeout(() => setFormStatus((s) => (s === 'error' ? null : s)), 8000);
+    }
   };
 
   return (
@@ -132,14 +132,18 @@ const Contact = () => {
               <h3 className="text-lg md:text-xl font-heading font-bold text-navy-dark mb-4 md:mb-6">Send a Message</h3>
               
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <input type="text" name="name" aria-label="Your name" required autoComplete="name" placeholder="Your Name" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                {/* Bot trap: hidden from people and screen readers; bots fill it in. */}
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
                 </div>
                 <div>
-                  <input type="text" name="contact" aria-label="Email or phone number" required autoComplete="tel" placeholder="Email or Phone Number" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                  <input type="text" name="name" aria-label="Your name" required maxLength={100} autoComplete="name" placeholder="Your Name" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
                 </div>
                 <div>
-                  <textarea name="message" aria-label="Your message" required rows="4" placeholder="How can we help you?" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"></textarea>
+                  <input type="text" name="contact" aria-label="Email or phone number" required maxLength={150} autoComplete="email" placeholder="Email or Phone Number" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" />
+                </div>
+                <div>
+                  <textarea name="message" aria-label="Your message" required maxLength={3000} rows="4" placeholder="How can we help you?" className="w-full bg-white border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none"></textarea>
                 </div>
                 <button type="submit" disabled={formStatus === 'submitting'} className="w-full bg-navy hover:bg-navy-light text-white font-bold py-3.5 px-6 rounded-xl transition-colors flex items-center justify-center gap-2 disabled:opacity-70">
                   {formStatus === 'submitting' ? 'Sending...' : (
@@ -152,13 +156,13 @@ const Contact = () => {
 
               {/* Toast Messages */}
               {formStatus === 'success' && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-[#15803d] text-white text-center py-3 rounded-xl font-bold shadow-lg">
-                  Message sent successfully!
+                <motion.div role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-[#15803d] text-white text-center py-3 px-4 rounded-xl font-bold shadow-lg">
+                  Message sent! We will get back to you soon.
                 </motion.div>
               )}
               {formStatus === 'error' && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-red-500 text-white text-center py-3 rounded-xl font-bold shadow-lg">
-                  Failed to send. Please try again later.
+                <motion.div role="alert" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="absolute bottom-6 left-6 right-6 bg-red-600 text-white text-center py-3 px-4 rounded-xl font-bold shadow-lg">
+                  {errorText}
                 </motion.div>
               )}
             </div>
