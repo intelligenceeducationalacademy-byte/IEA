@@ -3,56 +3,6 @@ import { useLocation } from 'react-router-dom';
 import Hero from '../sections/Hero';
 import SEOHead from '../components/SEOHead';
 import MotionArea from '../components/MotionArea';
-import { courses } from '../data/courses';
-import { geoJsonLd } from '../data/location';
-
-const HOME_JSON_LD = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    name: 'Intelligence Educational Academy',
-    alternateName: 'IEA',
-    url: 'https://study-at-iea.vercel.app/',
-    logo: 'https://study-at-iea.vercel.app/og-image.jpg',
-    image: 'https://study-at-iea.vercel.app/og-image.jpg',
-    description:
-      'Intelligence Educational Academy in Rawalpindi offers FSc, ICS, FA, Computer, Fine Arts, Calligraphy, and English Language courses plus expert home tuition.',
-    telephone: '+923365322960',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Rawalpindi',
-      addressRegion: 'Punjab',
-      addressCountry: 'PK',
-    },
-    ...geoJsonLd,
-    sameAs: [
-      'https://www.facebook.com/share/18TgwFsUDc/',
-      'https://www.tiktok.com/@adeel_shah1d',
-    ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+923365322960',
-      contactType: 'admissions',
-      availableLanguage: ['English', 'Urdu'],
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Courses & Tuition',
-      itemListElement: [
-        ...courses.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Course', name: c.name } })),
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Home Tuition (FSc, ICS, FA)' } },
-      ],
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Intelligence Educational Academy',
-    url: 'https://study-at-iea.vercel.app/',
-    description:
-      'IEA Rawalpindi — quality courses, home tuition, and academic excellence for FSc, ICS, FA students.',
-  },
-];
 
 // Everything below the hero: separate downloads, so the first script is small. They are fetched
 // together right after the hero paints and mounted one per task, so no single task blocks for long.
@@ -94,10 +44,9 @@ const Home = () => {
     <main className="flex-grow">
       <SEOHead
         title="Intelligence Educational Academy | Educate · Empower · Excel | Rawalpindi"
-        description="Intelligence Educational Academy in Rawalpindi offers FSc, ICS, FA, Computer, Fine Arts, Calligraphy & English Language courses plus expert home tuition. Enroll today!"
+        description="Intelligence Educational Academy, Rawalpindi: FSc, ICS & FA tuition, home tuition, and Computer, Fine Arts, Calligraphy & English courses. Enroll today!"
         canonical="/"
         keywords="Intelligence Educational Academy, IEA Rawalpindi, home tuition Rawalpindi, FSc tuition, ICS tuition, FA tuition, calligraphy course, fine arts, computer course, English language, academy Rawalpindi"
-        jsonLd={HOME_JSON_LD}
       />
       <MotionArea>
       <Hero />

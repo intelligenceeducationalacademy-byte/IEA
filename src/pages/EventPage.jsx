@@ -3,11 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, MapPin, Users } from 'lucide-react';
 import { events, eventDateLabel } from '../data/events';
 import SEOHead from '../components/SEOHead';
+import { breadcrumbs, event as eventLd, snippet } from '../seo/structuredData';
 import RichText from '../components/RichText';
 import VideoPlayer from '../components/VideoPlayer';
 import NotFound from './NotFound';
 
-const SITE = 'https://study-at-iea.vercel.app';
 const CATEGORY_LABEL = { workshop: 'Workshop', activity: 'Activity', competition: 'Competition', result: 'Result' };
 
 const Media = ({ item, dark, fallbackPoster }) => {
@@ -52,18 +52,13 @@ const EventPage = () => {
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
       <SEOHead
         title={event.seo?.title || `${title} | Intelligence Educational Academy | Rawalpindi`}
-        description={event.seo?.description || event.summary}
+        description={event.seo?.description || snippet(event.summary || title)}
         canonical={url}
         keywords={event.seo?.keywords || `${title}, IEA events, Intelligence Educational Academy`}
-        jsonLd={{
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-            { '@type': 'ListItem', position: 2, name: 'Events', item: `${SITE}/#events` },
-            { '@type': 'ListItem', position: 3, name: title, item: `${SITE}${url}` },
-          ],
-        }}
+        ogImage={event.image}
+        ogImageAlt={title}
+        ogType="article"
+        jsonLd={[eventLd(event, url), breadcrumbs([['Events', '/#events'], [title, url]])]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link to="/#events" className="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors mb-5 md:mb-8 group py-1">

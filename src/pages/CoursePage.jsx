@@ -3,33 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, BookOpen, PenTool, CheckCircle, Palette, Monitor, Globe, Award, Users } from 'lucide-react';
 import { courses } from '../data/courses';
 import SEOHead from '../components/SEOHead';
+import { breadcrumbs, course as courseLd, snippet } from '../seo/structuredData';
 import RichText from '../components/RichText';
 import NotFound from './NotFound';
 
-const SITE = 'https://study-at-iea.vercel.app';
 const ICONS = { 'pen-tool': PenTool, palette: Palette, monitor: Monitor, globe: Globe, 'book-open': BookOpen, award: Award, users: Users };
 
-const jsonLd = (c) => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Course',
-    name: c.name,
-    description: c.seo?.description || c.tagline,
-    provider: { '@type': 'EducationalOrganization', name: 'Intelligence Educational Academy', sameAs: `${SITE}/` },
-    url: `${SITE}/courses/${c.id}`,
-    ...(c.level ? { educationalLevel: c.level } : {}),
-    ...(c.teaches ? { teaches: c.teaches } : {}),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Courses', item: `${SITE}/#academics` },
-      { '@type': 'ListItem', position: 3, name: c.name, item: `${SITE}/courses/${c.id}` },
-    ],
-  },
-];
+const jsonLd = (c) => [courseLd(c), breadcrumbs([['Courses', '/#academics'], [c.name, `/courses/${c.id}`]])];
 
 const CoursePage = () => {
   const { slug } = useParams();
@@ -51,7 +31,9 @@ const CoursePage = () => {
     <div className="pt-24 pb-20 bg-offwhite min-h-screen">
       <SEOHead
         title={course.seo?.title || `${course.name} | Intelligence Educational Academy | Rawalpindi`}
-        description={course.seo?.description || `${course.name} at Intelligence Educational Academy, Rawalpindi. ${course.tagline}.`}
+        description={course.seo?.description || snippet(`${course.name} at Intelligence Educational Academy, Rawalpindi. ${course.tagline}.`)}
+        ogImage={course.image}
+        ogImageAlt={course.name}
         canonical={`/courses/${course.id}`}
         keywords={course.seo?.keywords || `${course.name} Rawalpindi, Intelligence Educational Academy`}
         jsonLd={jsonLd(course)}
