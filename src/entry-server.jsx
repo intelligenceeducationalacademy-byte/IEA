@@ -15,6 +15,10 @@ export async function render(url) {
         <App />
       </StaticRouter>
     </HelmetProvider>,
+    // Put every finished section straight into the page, in order. Otherwise React moves big sections
+    // to the end and adds small inline scripts to put them back, which the site's security rules
+    // (script-src 'self') block, so the browser would throw that HTML away and draw it again.
+    { progressiveChunkSize: Number.POSITIVE_INFINITY },
   );
   let html = '';
   for await (const chunk of prelude) html += chunk;
