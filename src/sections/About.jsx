@@ -74,7 +74,8 @@ const About = () => {
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
               <img
                 src={aboutData.image}
-                alt="Pakistani Students studying" title="Pakistani Students studying"
+                alt="IEA highlights: 100% HSSC 2026 result, arts and calligraphy workshops, and the student trip to Murree" title="IEA highlights: 100% result, calligraphy workshops and the Murree trip"
+                width={1600} height={1200}
                 loading="lazy"
                 className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
               />
