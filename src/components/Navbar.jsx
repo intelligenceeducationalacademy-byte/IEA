@@ -70,7 +70,7 @@ const Navbar = () => {
             <Link to="/#home" className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <img
                 src={logo}
-                alt="IEA Logo"
+                alt="IEA Logo" title="IEA Logo"
                 className={`rounded-full border-2 border-gold transition-all duration-300 shrink-0 ${
                   isSolid ? 'h-10 w-10' : 'h-11 w-11 lg:h-14 lg:w-14'
                 }`}
@@ -143,7 +143,7 @@ const Navbar = () => {
             >
               <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-white/10">
                 <div className="flex items-center gap-3 min-w-0">
-                  <img src={logo} alt="IEA" className="h-11 w-11 rounded-full border border-gold shrink-0" />
+                  <img src={logo} alt="IEA" title="IEA" className="h-11 w-11 rounded-full border border-gold shrink-0" />
                   <div className="min-w-0">
                     <p className="text-gold font-heading font-bold leading-tight">IEA Rawalpindi</p>
                     <p className="text-offwhite/60 text-xs truncate">Educate · Empower · Excel</p>

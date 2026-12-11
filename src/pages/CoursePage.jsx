@@ -46,7 +46,7 @@ const CoursePage = () => {
 
         <div className="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden mb-8 md:mb-12 border border-gray-100">
           <div className="h-60 sm:h-64 md:h-80 w-full relative">
-            {course.image && <img src={course.image} alt={course.name} fetchPriority="high" className="w-full h-full object-cover" />}
+            {course.image && <img src={course.image} alt={course.name} title={course.name} fetchPriority="high" className="w-full h-full object-cover" />}
             <div className="absolute inset-0 bg-navy-dark/80 flex items-center justify-center p-5 md:p-8 text-center">
               <div>
                 <span className="bg-gold text-navy-dark text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-full mb-4 inline-block">

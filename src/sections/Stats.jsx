@@ -26,8 +26,11 @@ const Stats = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2070&auto=format&fit=crop" 
-          alt="Campus Building" 
+          src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=60&w=1280&auto=format&fit=crop"
+          srcSet="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=60&w=640&auto=format&fit=crop 640w, https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=60&w=1280&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=55&w=1920&auto=format&fit=crop 1920w"
+          sizes="100vw"
+          alt="Graduates throwing their caps in the air"
+          title="Graduates throwing their caps in the air"
           loading="lazy"
           className="w-full h-full object-cover grayscale opacity-30 mix-blend-overlay"
         />

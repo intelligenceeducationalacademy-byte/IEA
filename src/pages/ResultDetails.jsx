@@ -73,7 +73,7 @@ const ResultDetails = () => {
           <div className="p-3 sm:p-6 md:p-10 bg-gray-50 flex justify-center items-center">
              <img 
                src={event.image} 
-               alt={event.title} 
+               alt={event.title} title={event.title} 
                fetchPriority="high"
                className="max-w-full h-auto rounded-xl md:rounded-2xl shadow-lg border border-gray-200"
              />

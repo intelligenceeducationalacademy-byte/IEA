@@ -51,7 +51,7 @@ function NoticeCard({ item }) {
   return (
     <article style={{ borderRadius:'14px', background:'#F8F9FB', border:'1px solid #E8EBF0', marginBottom:'12px', overflow:'hidden' }}>
       {item.image && (
-        <img src={item.image} alt={item.imageAlt || item.title || ''} loading="lazy"
+        <img src={item.image} alt={item.imageAlt || item.title || ''} title={item.imageAlt || item.title || ''} loading="lazy"
           style={{ display:'block', width:'100%', height:'auto', maxHeight:'320px', objectFit:'cover', background:'#E8EBF0' }} />
       )}
       <div style={{ padding:'14px 16px' }}>

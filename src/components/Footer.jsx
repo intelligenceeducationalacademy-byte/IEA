@@ -25,7 +25,7 @@ const Footer = () => {
           {/* Column 1: Brand */}
           <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <img src={logo} alt="IEA Logo" className="h-14 w-14 rounded-full border-2 border-gold bg-white object-cover" />
+              <img src={logo} alt="IEA Logo" title="IEA Logo" className="h-14 w-14 rounded-full border-2 border-gold bg-white object-cover" />
               <h2 className="text-lg md:text-xl font-heading font-bold text-gold leading-tight tracking-wide">
                 Intelligence<br className="hidden lg:block"/> Educational<br/>Academy
               </h2>

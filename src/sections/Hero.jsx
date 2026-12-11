@@ -74,7 +74,7 @@ const Hero = () => {
           sizes="100vw"
           width="1600"
           height="1067"
-          alt="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi"
+          alt="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi" title="Students studying in a classroom at Intelligence Educational Academy, Rawalpindi"
           fetchPriority="high"
           className="w-full h-full object-cover"
         />

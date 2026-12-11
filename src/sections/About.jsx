@@ -74,7 +74,7 @@ const About = () => {
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
               <img
                 src={aboutData.image}
-                alt="Pakistani Students studying"
+                alt="Pakistani Students studying" title="Pakistani Students studying"
                 loading="lazy"
                 className="w-full h-auto object-cover aspect-[4/3] bg-slate-200"
               />
@@ -170,7 +170,7 @@ const About = () => {
             <div className="w-full lg:w-5/12 relative h-72 sm:h-96 lg:h-auto lg:min-h-[500px] bg-navy-dark">
               <img 
                 src={aboutData.founder.photo} 
-                alt={aboutData.founder.name}
+                alt={aboutData.founder.name} title={aboutData.founder.name}
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover object-top grayscale hover:grayscale-0 transition-all duration-700"
               />
