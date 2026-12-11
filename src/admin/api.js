@@ -46,7 +46,7 @@ export async function uploadVideo(file, onProgress) {
   const sign = await api.videoSign();
   const form = new FormData();
   form.append('file', file);
-  for (const k of ['api_key', 'timestamp', 'signature', 'folder', 'allowed_formats']) {
+  for (const k of ['api_key', 'timestamp', 'signature', 'folder', 'allowed_formats', 'eager', 'eager_async']) {
     form.append(k, String(k === 'api_key' ? sign.apiKey : sign[k]));
   }
   return new Promise((resolve, reject) => {

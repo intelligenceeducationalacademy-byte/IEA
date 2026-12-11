@@ -4,6 +4,9 @@
 // iea-videos folder, in mp4/mov/webm format, and expires after one hour.
 import crypto from 'node:crypto';
 import { allowMethods, fail, requireAdmin, sameOrigin, send } from './_lib/http.js';
+import { VIDEO_POSTER, VIDEO_WEB } from '../src/content/video.js';
+
+const EAGER = `${VIDEO_WEB}/mp4|${VIDEO_POSTER}/jpg`;
 
 export function signParams(params, secret) {
   const toSign = Object.keys(params).sort().map((k) => `${k}=${params[k]}`).join('&');
@@ -21,6 +24,14 @@ export default function handler(req, res) {
     return fail(res, 503, 'Video uploads are not set up yet (add the Cloudinary settings in Vercel).');
   }
 
-  const params = { allowed_formats: 'mp4,mov,webm', folder: 'iea-videos', timestamp: Math.floor(Date.now() / 1000) };
+  // eager: Cloudinary builds the web version and the cover picture once, right after upload.
+  // (On the free plan, videos over 40 MB cannot be resized on the fly when someone presses play.)
+  const params = {
+    allowed_formats: 'mp4,mov,webm',
+    eager: EAGER,
+    eager_async: 'true',
+    folder: 'iea-videos',
+    timestamp: Math.floor(Date.now() / 1000),
+  };
   send(res, 200, { ok: true, cloudName, apiKey, signature: signParams(params, secret), ...params });
 }

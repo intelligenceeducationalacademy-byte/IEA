@@ -6,11 +6,16 @@ import { videoPoster, videoUrl } from '../content/video';
 // so pages with videos load as fast as pages without them.
 export default function VideoPlayer({ src, poster, fallbackPoster, title }) {
   const [playing, setPlaying] = useState(false);
+  // If the web-sized copy is not ready yet (Cloudinary is still preparing it), play the original file.
+  const [useOriginal, setUseOriginal] = useState(false);
   const cover = poster || videoPoster(src) || fallbackPoster || '';
+  const url = videoUrl(src);
 
   if (playing) {
     return (
-      <video controls autoPlay playsInline className="w-full h-full object-contain" src={videoUrl(src)} poster={cover || undefined}>
+      <video controls autoPlay playsInline className="w-full h-full object-contain"
+        src={useOriginal ? src : url} poster={cover || undefined}
+        onError={() => { if (!useOriginal && url !== src) setUseOriginal(true); }}>
         Your browser does not support the video tag.
       </video>
     );
