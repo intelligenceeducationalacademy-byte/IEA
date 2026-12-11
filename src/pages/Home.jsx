@@ -4,6 +4,7 @@ import Hero from '../sections/Hero';
 import SEOHead from '../components/SEOHead';
 import MotionArea from '../components/MotionArea';
 import { courses } from '../data/courses';
+import { geoJsonLd } from '../data/location';
 
 const HOME_JSON_LD = [
   {
@@ -23,6 +24,7 @@ const HOME_JSON_LD = [
       addressRegion: 'Punjab',
       addressCountry: 'PK',
     },
+    ...geoJsonLd,
     sameAs: [
       'https://www.facebook.com/share/18TgwFsUDc/',
       'https://www.tiktok.com/@adeel_shah1d',

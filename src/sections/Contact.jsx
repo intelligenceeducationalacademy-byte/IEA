@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { m as motion } from 'framer-motion';
 import { Phone, MapPin, MessageCircle, Send } from 'lucide-react';
 import { siteInfo } from '../data/siteInfo';
+import { mapUrl } from '../data/location';
 
 const Facebook = ({ size = 24, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -215,7 +216,7 @@ const Contact = () => {
                 </div>
               </div>
               <a
-                href="https://maps.app.goo.gl/6XyMxu4if49s1UHZA"
+                href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-bold py-3 px-4 rounded-xl transition-colors text-sm"

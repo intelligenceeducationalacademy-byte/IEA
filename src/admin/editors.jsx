@@ -433,6 +433,8 @@ export function SiteEditor({ data, set }) {
           <Text label="Phone" required value={data.phone} onChange={f('phone')} max={40} path="phone" placeholder="+92 3xx xxxxxxx" />
           <Text label="Address" value={data.address} onChange={f('address')} max={200} path="address" />
         </Grid>
+        <Text label="Map location" value={data.mapLocation} onChange={f('mapLocation')} max={60} path="mapLocation" placeholder="33.59566, 73.01268"
+          hint="Used by the “Open in Google Maps” button. In Google Maps, right-click the academy’s spot and click the numbers at the top to copy them, then paste here." />
       </Section>
       <Section title="Social links and WhatsApp">
         <Grid>

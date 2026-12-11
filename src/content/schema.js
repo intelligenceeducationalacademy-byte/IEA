@@ -9,6 +9,8 @@ const HTTPS = /^https:\/\/[^\s"'<>]+$/;
 const WHATSAPP = /^https:\/\/(wa\.me|api\.whatsapp\.com)\/[^\s"'<>]*$/;
 const SLUG = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+// "latitude, longitude" as Google Maps copies it; latitude -90..90, longitude -180..180.
+const MAP_LOCATION = /^-?(90(\.0+)?|[1-8]?\d(\.\d+)?)\s*,\s*-?(180(\.0+)?|(1[0-7]\d|[1-9]?\d)(\.\d+)?)$/;
 
 export const CHOICES = {
   eventCategory: ['workshop', 'activity', 'competition', 'result'],
@@ -88,6 +90,7 @@ const SCHEMAS = {
     description: text(500),
     phone: str(40, { required: true, pattern: /^[0-9+()\-\s]{6,40}$/, patternMsg: 'must be a phone number' }),
     address: str(200),
+    mapLocation: str(60, { pattern: MAP_LOCATION, patternMsg: 'must be latitude, longitude, e.g. 33.59566, 73.01268' }),
     socialLinks: obj({
       facebook: str(400, { pattern: HTTPS, patternMsg: 'must start with https://' }),
       tiktok: str(400, { pattern: HTTPS, patternMsg: 'must start with https://' }),
