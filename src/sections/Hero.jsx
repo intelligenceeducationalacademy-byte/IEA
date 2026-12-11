@@ -74,21 +74,22 @@ const Hero = () => {
       id="home" 
       className="relative min-h-[88svh] lg:min-h-screen flex items-center pt-24 lg:pt-24 pb-14 lg:pb-12 overflow-hidden"
     >
-      {/* Background: the site's navy, with a soft blurred copy of the poster and a gold glow so the two blend */}
+      {/* Background. Phones/tablets: the poster itself, dimmed, behind the text (the card is hidden there).
+          Desktop: a soft blurred copy of the poster and a gold glow, so the card beside the text blends in. */}
       <div className="absolute inset-0 z-0 bg-navy-dark" aria-hidden="true">
         <img
           src={HERO_FULL}
           srcSet={HERO_SRCSET}
           sizes={HERO_SIZES}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover scale-125 blur-3xl opacity-35 select-none pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-top opacity-30 lg:object-center lg:scale-125 lg:blur-3xl lg:opacity-35 select-none pointer-events-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-navy-dark/95 via-navy-dark/80 to-navy/70"></div>
-        <div className="absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-b lg:bg-gradient-to-r from-navy-dark/90 via-navy-dark/75 to-navy-dark/90 lg:from-navy-dark/95 lg:via-navy-dark/80 lg:to-navy/70"></div>
+        <div className="hidden lg:block absolute -right-24 top-1/4 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-[minmax(0,1fr)_auto] items-center gap-10 lg:gap-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-[minmax(0,1fr)_auto] items-center lg:gap-14">
         <motion.div
           className="max-w-4xl"
           variants={containerVariants}
@@ -135,7 +136,7 @@ const Hero = () => {
 
         {/* Results poster: always shown whole (never cropped), sized to fit the screen */}
         <figure
-          className="relative mx-auto w-full max-w-[26rem] lg:w-[min(28rem,calc((100svh_-_9rem)_*_0.7467))] lg:max-w-none"
+          className="hidden lg:block relative mx-auto lg:w-[min(28rem,calc((100svh_-_9rem)_*_0.7467))]"
         >
           <div className="absolute -inset-3 rounded-[1.75rem] bg-gold/25 blur-2xl" aria-hidden="true"></div>
           <img
