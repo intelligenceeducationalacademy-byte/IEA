@@ -60,10 +60,15 @@ function localStore() {
 
 // ---------------------------------------------------------------- github
 function githubStore() {
-  const token = process.env.GITHUB_TOKEN;
-  const repo = process.env.GITHUB_REPO; // "owner/name"
-  const branch = process.env.GITHUB_BRANCH || 'main';
-  if (!token || !/^[\w.-]+\/[\w.-]+$/.test(repo || '')) throw new StoreError('Saving is not set up on the server yet');
+  const token = String(process.env.GITHUB_TOKEN || '').trim();
+  // "owner/name"; a pasted link like https://github.com/owner/name(.git) is accepted too.
+  const repo = String(process.env.GITHUB_REPO || '').trim()
+    .replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, '');
+  const branch = String(process.env.GITHUB_BRANCH || '').trim() || 'main';
+  if (!token) throw new StoreError('Saving is not set up: GITHUB_TOKEN is missing in the Vercel settings (add it, then Redeploy).');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    throw new StoreError(`Saving is not set up: GITHUB_REPO must look like owner/repo (e.g. intelligenceeducationalacademy-byte/IEA)${repo ? `, not "${repo.slice(0, 80)}"` : ' and is missing'}.`);
+  }
 
   const api = async (method, url, body) => {
     const res = await fetch(`https://api.github.com/repos/${repo}${url}`, {
@@ -81,6 +86,10 @@ function githubStore() {
       const msg = await res.text();
       if (url.startsWith('/git/refs')) throw new ConflictError('branch moved');
       throw new StoreError(`GitHub refused the change (${res.status}): ${msg.slice(0, 200)}`);
+    }
+    if (res.status === 401) throw new StoreError('GitHub refused the token: GITHUB_TOKEN is wrong or expired. Make a new one and update it in Vercel.');
+    if (res.status === 403 || res.status === 404) {
+      throw new StoreError(`GitHub cannot reach ${repo} with this token (${res.status}). Check GITHUB_REPO, and that the token was made on the repo owner's account with access to this repo (Contents: read and write).`);
     }
     if (!res.ok) throw new StoreError(`GitHub request failed (${res.status})`);
     return res.json();
