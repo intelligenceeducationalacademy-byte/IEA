@@ -1,6 +1,6 @@
 {
   "popup": {
-    "enabled": false,
+    "enabled": true,
     "delaySeconds": 0.9,
     "eyebrow": "IEA Notice Board",
     "heading": "We've Got Important",
