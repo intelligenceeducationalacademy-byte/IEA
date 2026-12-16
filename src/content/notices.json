@@ -1,6 +1,6 @@
 {
   "popup": {
-    "enabled": false,
+    "enabled": true,
     "delaySeconds": 0.8,
     "eyebrow": "IEA Notice Board",
     "heading": "New Announcement!",
