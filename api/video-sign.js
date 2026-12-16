@@ -3,7 +3,7 @@
 // The Cloudinary API secret stays on the server; the signature only allows uploads into the
 // iea-videos folder, in mp4/mov/webm format, and expires after one hour.
 import crypto from 'node:crypto';
-import { allowMethods, fail, requireAdmin, sameOrigin, send } from './_lib/http.js';
+import { allowMethods, fail, rateLimit, requireAdmin, sameOrigin, send } from './_lib/http.js';
 import { VIDEO_POSTER, VIDEO_WEB } from '../src/content/video.js';
 
 const EAGER = `${VIDEO_WEB}/mp4|${VIDEO_POSTER}/jpg`;
@@ -14,7 +14,7 @@ export function signParams(params, secret) {
 }
 
 export default function handler(req, res) {
-  if (!allowMethods(req, res, ['POST']) || !sameOrigin(req, res)) return;
+  if (!allowMethods(req, res, ['POST']) || !rateLimit(req, res, 'video-sign', 20) || !sameOrigin(req, res)) return;
   if (!requireAdmin(req, res)) return;
 
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;

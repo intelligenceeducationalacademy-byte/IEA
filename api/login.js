@@ -1,9 +1,9 @@
 // POST /api/login { password } -> sets the session cookie.
 import { authConfig, createSession, sessionCookie, verifyPassword } from './_lib/auth.js';
-import { allowMethods, clearFailures, clientIp, fail, jsonBody, loginBlocked, recordFailure, sameOrigin, send, sleep } from './_lib/http.js';
+import { allowMethods, clearFailures, clientIp, fail, jsonBody, loginBlocked, rateLimit, recordFailure, sameOrigin, send, sleep } from './_lib/http.js';
 
 export default async function handler(req, res) {
-  if (!allowMethods(req, res, ['POST']) || !sameOrigin(req, res)) return;
+  if (!allowMethods(req, res, ['POST']) || !rateLimit(req, res, 'login', 20) || !sameOrigin(req, res)) return;
   const cfg = authConfig();
   if (!cfg.ok) return fail(res, 503, 'Admin login is not set up on the server yet');
 

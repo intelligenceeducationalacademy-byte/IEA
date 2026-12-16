@@ -1,13 +1,13 @@
 // GET  /api/content -> { files, versions, store }      (admin only)
 // POST /api/content { files: {name: data}, versions, uploads? } -> saves after validation (admin only)
 import { CONTENT_FILES, validate } from '../src/content/schema.js';
-import { allowMethods, fail, jsonBody, requireAdmin, sameOrigin, send } from './_lib/http.js';
+import { allowMethods, fail, jsonBody, rateLimit, requireAdmin, sameOrigin, send } from './_lib/http.js';
 import { ConflictError, StoreError, getStore } from './_lib/store.js';
 
 const LABELS = { site: 'site info', about: 'about', notices: 'notice board', events: 'events', results: 'results', courses: 'courses' };
 
 export default async function handler(req, res) {
-  if (!allowMethods(req, res, ['GET', 'POST']) || !sameOrigin(req, res)) return;
+  if (!allowMethods(req, res, ['GET', 'POST']) || !rateLimit(req, res, 'content', 60) || !sameOrigin(req, res)) return;
   if (!requireAdmin(req, res)) return;
 
   let store;

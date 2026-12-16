@@ -14,6 +14,10 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const AnnouncementPopup = lazy(() => import('./components/AnnouncementPopup'));
 // Admin panel: its own chunk, never downloaded by normal visitors.
 const AdminApp = lazy(() => import('./admin/AdminApp'));
+// The admin page lives at a private address (the ADMIN_PATH setting, see scripts/prerender.mjs), which is
+// not written anywhere in this code: the build marks that page's shell with data-app="admin" instead.
+// In `npm run dev` it is simply /admin.
+const IS_ADMIN_PAGE = typeof document !== 'undefined' && document.getElementById('root')?.dataset.app === 'admin';
 
 const ScrollToHash = () => {
   const { hash } = useLocation();
@@ -48,7 +52,7 @@ const ScrollToHash = () => {
 function App() {
   const { pathname } = useLocation();
 
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+  if (IS_ADMIN_PAGE || (import.meta.env.DEV && (pathname === '/admin' || pathname.startsWith('/admin/')))) {
     return (
       <Suspense fallback={<div className="min-h-screen bg-offwhite" />}>
         <AdminApp />

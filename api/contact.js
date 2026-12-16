@@ -5,7 +5,7 @@
 //   CONTACT_TO      optional, default intelligenceeducationalacademy@gmail.com
 //   CONTACT_FROM    optional, default "IEA Website <onboarding@resend.dev>" (works without a domain,
 //                   but then Resend only delivers to the email the Resend account was made with)
-import { allowMethods, clientIp, fail, jsonBody, sameOrigin, send } from './_lib/http.js';
+import { allowMethods, clientIp, fail, jsonBody, rateLimit, sameOrigin, send } from './_lib/http.js';
 
 const DEFAULT_TO = 'intelligenceeducationalacademy@gmail.com';
 const DEFAULT_FROM = 'IEA Website <onboarding@resend.dev>';
@@ -69,7 +69,7 @@ export function buildEmail({ name, contact, message, email }, { to, from }) {
 }
 
 export default async function handler(req, res) {
-  if (!allowMethods(req, res, ['POST']) || !sameOrigin(req, res)) return;
+  if (!allowMethods(req, res, ['POST']) || !rateLimit(req, res, 'contact', 10) || !sameOrigin(req, res)) return;
 
   const key = String(process.env.RESEND_API_KEY || '').trim();
   if (!key) return fail(res, 503, 'The message form is not set up yet. Please call or WhatsApp us instead.');

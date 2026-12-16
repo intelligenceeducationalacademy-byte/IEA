@@ -1,6 +1,6 @@
 // POST /api/upload { name, data (base64) } -> { path, ref }   (admin only)
 // Accepts only real JPEG / PNG / WebP images up to 3 MB. The server picks the file name.
-import { allowMethods, fail, jsonBody, requireAdmin, sameOrigin, send } from './_lib/http.js';
+import { allowMethods, fail, jsonBody, rateLimit, requireAdmin, sameOrigin, send } from './_lib/http.js';
 import { StoreError, getStore, newUploadName } from './_lib/store.js';
 
 const MAX_BYTES = 3 * 1024 * 1024;
@@ -13,7 +13,7 @@ function sniff(buf) {
 }
 
 export default async function handler(req, res) {
-  if (!allowMethods(req, res, ['POST']) || !sameOrigin(req, res)) return;
+  if (!allowMethods(req, res, ['POST']) || !rateLimit(req, res, 'upload', 60) || !sameOrigin(req, res)) return;
   if (!requireAdmin(req, res)) return;
 
   const body = jsonBody(req);

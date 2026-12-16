@@ -54,9 +54,28 @@ export function requireAdmin(req, res) {
   return session;
 }
 
+// On Vercel, x-real-ip and x-forwarded-for are set by Vercel itself (a visitor cannot fake them).
 export function clientIp(req) {
+  const real = String(req.headers['x-real-ip'] || '').trim();
   const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return fwd || req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
+  return (real || fwd || req.socket?.remoteAddress || 'unknown').slice(0, 64);
+}
+
+// ---- general request limit (per server instance) ----
+// Each endpoint allows `limit` requests per minute from one address; more gets 429 "Too many requests".
+const MINUTE = 60 * 1000;
+const hits = new Map();
+export function rateLimit(req, res, name, limit, now = Date.now()) {
+  const key = `${name}|${clientIp(req)}`;
+  let h = hits.get(key);
+  if (!h || now >= h.reset) { h = { count: 0, reset: now + MINUTE }; hits.set(key, h); }
+  h.count += 1;
+  if (hits.size > 10000) { for (const [k, v] of hits) if (now >= v.reset) hits.delete(k); if (hits.size > 10000) hits.clear(); }
+  if (h.count <= limit) return true;
+  const wait = Math.ceil((h.reset - now) / 1000);
+  res.setHeader('Retry-After', String(wait));
+  fail(res, 429, 'Too many requests. Please wait a minute and try again.');
+  return false;
 }
 
 // Body: Vercel parses JSON into req.body; the dev server does the same (see vite.config.js).

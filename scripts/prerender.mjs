@@ -6,11 +6,12 @@
  * Pages come from src/content, so pages added in the admin panel are included on the next build.
  *
  * Output: dist/index.html, dist/courses/<id>.html, dist/events/<id>.html, dist/events/results/<id>.html,
- *         dist/404.html (real 404 status on Vercel), dist/admin.html (plain shell for the admin panel).
+ *         dist/404.html (real 404 status on Vercel), and the admin panel shell (dist/<ADMIN_PATH>.html, or dist/admin.html).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadEnv } from 'vite';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -52,8 +53,24 @@ async function page(url, file) {
   return { url, file, kb: Math.round(out.length / 102.4) / 10 };
 }
 
-// The plain shell (loading screen, no page content) for the admin panel.
-fs.writeFileSync(path.join(DIST, 'admin.html'), template.replace(SEO_RE, '<title>Admin · IEA</title>\n    <meta name="robots" content="noindex, nofollow" />'));
+// The plain shell (loading screen, no page content) for the admin panel, at a private address.
+// ADMIN_PATH (a Vercel setting, or .env.local on this computer), e.g. "iea-office-xxxxxxxx", makes the
+// panel open at /iea-office-xxxxxxxx; /admin is then an ordinary 404. The address is kept out of
+// this public repo and out of the website's JavaScript. Without the setting, the panel stays at /admin.
+const adminPath = String(process.env.ADMIN_PATH || loadEnv('production', ROOT, '').ADMIN_PATH || '').trim().replace(/^\/+|\/+$/g, '').toLowerCase();
+let adminFile = 'admin.html';
+if (adminPath) {
+  if (!/^[a-z0-9][a-z0-9-]{11,63}$/.test(adminPath)) {
+    throw new Error('ADMIN_PATH must be 12-64 lowercase letters, numbers and dashes, e.g. iea-office-k3x9q2m7wd');
+  }
+  adminFile = `${adminPath}.html`;
+  if (fs.existsSync(path.join(DIST, adminFile))) throw new Error(`ADMIN_PATH "${adminPath}" is already a page of the website: pick another`);
+} else {
+  console.warn('⚠️  ADMIN_PATH is not set: the admin panel is at /admin. Add ADMIN_PATH in Vercel to move it to a private address.');
+}
+fs.writeFileSync(path.join(DIST, adminFile), template
+  .replace(SEO_RE, '<title>IEA</title>\n    <meta name="robots" content="noindex, nofollow" />\n    <meta name="referrer" content="no-referrer" />')
+  .replace('<div id="root"', '<div id="root" data-app="admin"'));
 
 const routes = [
   ['/', 'index.html'],

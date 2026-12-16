@@ -30,6 +30,7 @@ export default function AdminApp() {
   usePageSetup();
   const [phase, setPhase] = useState('loading'); // loading | unconfigured | login | panel | offline
   const [expiresAt, setExpiresAt] = useState(null);
+  const [busy, setBusy] = useState(false); // the server said "too many requests"
 
   const check = useCallback(async () => {
     try {
@@ -37,7 +38,8 @@ export default function AdminApp() {
       if (!s.configured) return setPhase('unconfigured');
       setExpiresAt(s.expiresAt);
       setPhase(s.authenticated ? 'panel' : 'login');
-    } catch {
+    } catch (e) {
+      setBusy(e?.status === 429);
       setPhase('offline');
     }
   }, []);
@@ -49,8 +51,8 @@ export default function AdminApp() {
       {phase === 'loading' && <Centered><Loader2 className="h-8 w-8 animate-spin text-navy" /></Centered>}
       {phase === 'offline' && (
         <Centered>
-          <Card title="Cannot reach the server">
-            <p className="text-sm text-gray-600">The admin panel needs its server functions. Check your connection, then try again.</p>
+          <Card title={busy ? 'Too many requests' : 'Cannot reach the server'}>
+            <p className="text-sm text-gray-600">{busy ? 'Please wait a minute, then try again.' : 'The admin panel needs its server functions. Check your connection, then try again.'}</p>
             <button onClick={check} className="mt-4 rounded-lg bg-navy px-4 py-2 font-semibold text-white">Try again</button>
           </Card>
         </Centered>
