@@ -1,13 +1,26 @@
 {
   "popup": {
     "enabled": false,
-    "delaySeconds": 0.9,
+    "delaySeconds": 0.8,
     "eyebrow": "IEA Notice Board",
-    "heading": "We've Got Important",
+    "heading": "New Announcement!",
     "highlight": "News For You",
     "intro": "Stay up-to-date with the latest announcements, recent events & upcoming activities at IEA."
   },
-  "notices": [],
+  "notices": [
+    {
+      "id": "notice-mxqcw3bxnuin",
+      "title": "Revision & Test Series Session",
+      "description": "",
+      "image": "/uploads/test-series-notice-52476f2a42.webp",
+      "imageAlt": "",
+      "link": "",
+      "linkLabel": "",
+      "date": "2026-12-16",
+      "until": "2027-01-15",
+      "active": true
+    }
+  ],
   "recent": [
     {
       "id": "hssc1-2025",
