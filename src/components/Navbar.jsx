@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { m as motion, AnimatePresence } from 'framer-motion';
 import MotionArea from './MotionArea';
 import logo from '../assets/LOGO.jpeg';
-import { Menu, X, Home, Info, Award, Phone, BookOpen, ChevronRight } from 'lucide-react';
+import { Menu, X, Home, Info, Award, Phone, BookOpen, ChevronRight, Bell } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { openNoticeBoard } from '../lib/noticeBoard';
 
 const navLinks = [
   { name: 'Home', to: '/#home' },
@@ -95,6 +96,15 @@ const Navbar = () => {
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
                 </Link>
               ))}
+              <button
+                type="button"
+                onClick={openNoticeBoard}
+                className="text-offwhite hover:text-gold transition-colors font-medium text-sm relative group inline-flex items-center gap-1.5"
+              >
+                <Bell size={15} aria-hidden="true" />
+                Notices
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all group-hover:w-full"></span>
+              </button>
             </div>
 
             {/* CTA */}
@@ -170,6 +180,14 @@ const Navbar = () => {
                     <ChevronRight size={18} className="text-white/30" />
                   </Link>
                 ))}
+                <button
+                  type="button"
+                  className="w-full flex items-center justify-between text-base text-offwhite hover:text-gold active:bg-white/5 font-medium px-3 py-3.5 rounded-xl transition-colors"
+                  onClick={() => { setIsMobileMenuOpen(false); openNoticeBoard(); }}
+                >
+                  <span className="inline-flex items-center gap-2"><Bell size={18} className="text-gold" aria-hidden="true" />Notice Board</span>
+                  <ChevronRight size={18} className="text-white/30" />
+                </button>
               </nav>
 
               <div className="p-5 border-t border-white/10 pb-safe">

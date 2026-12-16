@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 // cost ~300ms of main-thread layout on slower devices when the popup opened.
 import { X, Megaphone, Pin, CalendarDays, ArrowRight } from 'lucide-react';
 import { notices } from '../data/notices';
+import { onNoticeBoardOpen } from '../lib/noticeBoard';
 
 /* ─── sleek SVG icons ───────────────────────────────────── */
 const IconCheck = ({ color }) => (
@@ -101,6 +102,14 @@ export default function AnnouncementPopup() {
     timerRef.current = setTimeout(() => setOpen(true), Math.max(0, Number(cfg.delaySeconds ?? 0.9)) * 1000);
     return () => clearTimeout(timerRef.current);
   }, []);
+
+  // The "Notices" button in the menu opens it at any time, even when it does not open by itself.
+  useEffect(() => onNoticeBoardOpen(() => {
+    clearTimeout(timerRef.current);
+    setClosing(false);
+    setTab('notice');
+    setOpen(true);
+  }), []);
 
   const close = () => {
     setClosing(true);
